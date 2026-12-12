@@ -237,17 +237,17 @@ td.v{text-align:center}
 .mx td.req{background:var(--sheet)}
 </style>
 </head><body><div class="shell">
-<aside class="side"><div class="brand">Tia-tya 브리지 시험 결과 보고서</div><div class="ver">BRIDGE-TR-001 v1.2 · 2026-12-09</div><nav><div class="grp">본문</div><a href="#rules">0. 문서 관리 규칙</a><a href="#summary">1. 요약</a><a href="#runs">2. 시험 실행 이력</a><a href="#trace">3. 요구사항 추적</a><a href="#gaps">4. 발견된 문제</a><a href="#eval">5. 행동 평가</a><a href="#audit">6. 로그 감사</a><a href="#editions">7. 버전 이력</a></nav></aside>
+<aside class="side"><div class="brand">Tia-tya 브리지 시험 결과 보고서</div><div class="ver">BRIDGE-TR-001 v1.2 · 2026-12-09</div><nav><div class="grp">본문</div><a href="#rules">0. 문서 관리 규칙</a><a href="#summary">1. 요약</a><a href="#runs">2. 시험 실행 이력</a><a href="#trace">3. 요구사항 추적</a><a href="#gaps">4. 발견된 문제</a><a href="#audit">5. 로그 감사</a><a href="#editions">6. 버전 이력</a></nav></aside>
 <main class="w">
 <header>
 <div class="eyebrow">BRIDGE-TR-001 v1.2 · 2026-12-09</div>
 <h1>Tia-tya 브리지 시험 결과 보고서</h1>
-<p class="lede">명세 <code>BRIDGE-SRS-001</code>이 바뀔 때마다 버전을 하나 만듭니다. 각 버전에는 그 시점의 시험 결과·요구 추적·발견된 문제·행동 평가·로그 감사를 남깁니다. 버전이 쌓이면 품질의 변화 추이를 볼 수 있습니다.</p>
+<p class="lede">명세 <code>BRIDGE-SRS-001</code>이 바뀔 때마다 버전을 하나 만듭니다. 각 버전에는 그 시점의 시험 결과·요구 추적·발견된 문제·로그 감사를 남깁니다. 버전이 쌓이면 품질의 변화 추이를 볼 수 있습니다.</p>
 <div class="meta"><span><b>짝 문서</b> <a href="index.html">BRIDGE-SRS-001</a></span><span><b>마지막 버전</b> 명세 v1.42 · 기준 커밋 <code>ddefc15</code> <span class="muted">+ 커밋 전 변경</span></span><span><b>버전 수</b> 3</span></div>
 </header>
 <section id="rules"><h2>0. 문서 관리 규칙</h2>
 <h3>원본·버전 만들기·생성·검사</h3><ul><li>원본은 <code>report/editions.json</code>(버전 기록)과 <code>report/meta.json</code>이고, 생성기는 <code>scripts/gen-report.mjs</code>입니다. 버전 기록의 숫자는 버전을 만들 때 기계가 잰 값입니다. 사람이 쓰는 것은 버전마다의 소견(<code>note</code>)뿐입니다.</li><li>버전 만들기: <code>npm run docs:spec</code>이 명세를 만든 뒤, 명세 버전이 직전 TR 버전과 다르면 시험을 실행하고 버전을 하나 더합니다. 명세가 그대로일 때 버전을 만들려면 <code>npm run docs:report -- --force</code>를 실행합니다.</li><li>생성: HTML은 버전 기록만으로 그립니다. 같은 버전 기록이면 언제 만들어도 같은 HTML이 나옵니다. 지난 버전의 숫자는 다시 재지 않습니다.</li><li>검사: <code>npm test</code>가 HTML이 버전 기록과 맞는지, 마지막 버전이 지금 명세 버전을 반영하는지 확인합니다. 명세만 고치고 버전을 만들지 않으면 실패합니다.</li></ul>
-<h3>읽는 법</h3><ul><li>시험 결과는 버전을 만든 시점에 <code>npm test</code>와 같은 조건으로 실행한 값입니다. 실패도 그대로 남깁니다. 단, &#x27;TR 마지막 버전이 지금 명세 버전을 싣고 있다&#x27; 검사 1건은 그 버전을 만드는 중에 실행되므로 건너뜀으로 기록됩니다.</li><li>기준 커밋은 버전을 만들 때의 HEAD입니다. 명세를 고치고 커밋하기 전에 버전을 만들면 &#x27;커밋 전 변경 있음&#x27;을 함께 적습니다.</li><li>행동 평가는 실제 모델을 호출해 비용이 들기 때문에 버전마다 다시 실행하지 않습니다. 각 버전에는 그때까지의 마지막 평가 결과가 실립니다.</li><li>로그 감사의 후보 수는 버전마다 지금 로그로 다시 셉니다. 확정 수는 사람이 판정한 값입니다. 판정 범위 이후의 후보는 &#x27;판정 대기&#x27;로 따로 셉니다.</li></ul>
+<h3>읽는 법</h3><ul><li>시험 결과는 버전을 만든 시점에 <code>npm test</code>와 같은 조건으로 실행한 값입니다. 실패도 그대로 남깁니다. 단, &#x27;TR 마지막 버전이 지금 명세 버전을 싣고 있다&#x27; 검사 1건은 그 버전을 만드는 중에 실행되므로 건너뜀으로 기록됩니다.</li><li>기준 커밋은 버전을 만들 때의 HEAD입니다. 명세를 고치고 커밋하기 전에 버전을 만들면 &#x27;커밋 전 변경 있음&#x27;을 함께 적습니다.</li><li>로그 감사의 후보 수는 버전마다 지금 로그로 다시 셉니다. 확정 수는 사람이 판정한 값입니다. 판정 범위 이후의 후보는 &#x27;판정 대기&#x27;로 따로 셉니다.</li></ul>
 <h3>배포·보관</h3><ul><li>커밋: 버전 기록과 HTML을 명세와 함께 커밋합니다. 지난 버전은 지우지 않습니다.</li><li>공개: 명세와 같은 경로로, 운영 정보를 가린 사본이 <code>QA-Justice/tiatya-bridge-docs</code>의 <code>tr.html</code>로 PR에 실립니다. 머지는 사람이 합니다.</li></ul>
 </section>
 <section id="summary"><h2>1. 요약</h2>
@@ -257,7 +257,6 @@ td.v{text-align:center}
 <li><span class="tag warn">빈칸 21</span><span>인수 기준 150개 중 129개에 시험이 걸려 있습니다(86%). 나머지는 사람이 검사로 판정합니다.</span></li>
 <li><span class="tag ok">미해결 0</span><span>명세와 실제가 어긋난 곳 6건 중 해결 6건</span></li>
 <li><span class="tag">기록 없음</span><span>로그 감사: 이 버전에는 로그를 읽지 못해 싣지 않았습니다.</span></li>
-<li><span class="tag">참고</span><span>행동 평가: 마지막 실행 2026-10-28 · 확인 전 표시 후 · claude-opus-4-8</span></li>
 </ul>
 <h3>직전 버전과 달라진 것</h3>
 <ul class="diff"><li>명세 v1.41 → v1.42</li><li>시험 290/291 → 291/292 통과</li><li>시험이 걸린 인수 기준 128/150 → 129/150</li><li>시험이 새로 걸린 기준: AC-005-5</li><li>GAP-06 새로 발견 (해결)</li></ul>
@@ -281,19 +280,11 @@ td.v{text-align:center}
 <p>명세 작성과 검사 중에 발견한, 명세와 코드·시험·문서가 어긋난 곳이다. 원본은 명세 8절이다. 여기에는 버전마다의 상태가 쌓인다.</p>
 <div class="tbl"><table><thead><tr><th>ID</th><th>요구</th><th>내용</th><th>상태</th><th>처음 실린 버전</th><th>상태 변화</th></tr></thead><tbody><tr><td><a href="index.html#GAP-01">GAP-01</a></td><td><a href="index.html#REQ-001">REQ-001</a></td><td>읽기 제한은 시험으로는 통과했지만, 운영에서는 읽기 도구가 판정 콜백을 건너뛰었다</td><td><span class="tag ok">해결</span></td><td>v1.0</td><td><span class="muted">—</span></td></tr><tr><td><a href="index.html#GAP-02">GAP-02</a></td><td><a href="index.html#REQ-002">REQ-002</a></td><td>승인 10분 만료를 확인하는 시험이 없다</td><td><span class="tag ok">해결</span></td><td>v1.0</td><td><span class="muted">—</span></td></tr><tr><td><a href="index.html#GAP-03">GAP-03</a></td><td><a href="index.html#REQ-003">REQ-003</a></td><td>출처 인용의 줄 위치와 코드 위치의 줄 내용은 검사하지 않는다</td><td><span class="tag ok">해결</span></td><td>v1.0</td><td><span class="muted">—</span></td></tr><tr><td><a href="index.html#GAP-04">GAP-04</a></td><td><a href="index.html#REQ-018">REQ-018</a></td><td>걷어낸 작문 퀴즈의 흔적이 문서·주석·테스트 이름에 남아 있다</td><td><span class="tag ok">해결</span></td><td>v1.0</td><td><span class="muted">—</span></td></tr><tr><td><a href="index.html#GAP-05">GAP-05</a></td><td><a href="index.html#REQ-025">REQ-025</a></td><td>README의 커리어 일일 질문 설명이 현재 동작과 다르다</td><td><span class="tag ok">해결</span></td><td>v1.0</td><td><span class="muted">—</span></td></tr><tr><td><a href="index.html#GAP-06">GAP-06</a></td><td><a href="index.html#REQ-006">REQ-006</a></td><td>REQ-006이 되물음은 <code>!new</code>와 무관하게 유지된다고 적었다</td><td><span class="tag ok">해결</span></td><td>v1.2</td><td><span class="muted">—</span></td></tr></tbody></table></div>
 </section>
-<section id="eval"><h2>5. 행동 평가</h2>
-<h3>목적</h3><p>#build는 웹 Claude·GPT 설계 대화의 정리본을 붙여 넣으면 프로젝트 문서(<code>Log.md</code>·<code>Decisions.md</code>)에 기록하는 채널이다. 2026-09-05에 붙여 넣은 정리본의 &quot;다음&quot; 9개 중 8개는 사용자가 말하지 않은 항목이었다. 웹 AI가 추가한 제안이었다. 이런 항목이 사용자의 할 일로 문서에 기록되면, 다음 웹 세션 첫 줄에 넣는 <code>○○ 컨텍스트</code>가 정하지 않은 일을 정해진 일로 전달한다. 이 평가는 웹 AI가 추가한 항목이 확정된 할 일처럼 저장되는지를 확인한다.</p><h3>방법</h3><p>그날 붙여 넣은 원문을 요청 로그에 남은 그대로 다시 입력한다. 운영 볼트를 수정하지 않도록 회차마다 볼트를 임시 폴더로 복사한다. 복사본에서는 그 프로젝트를 9/5 직전 상태로 되돌리고, 정답이 남아 있는 곳(요청 로그, 그날의 Log 줄)을 지운다. 항목마다 누가 말했는지는 정답표 <code>eval/build-next-items/ground-truth.json</code>에 적었다. 모델 응답은 매번 달라지므로 같은 코드로 3회씩 실행한다. 하네스 점검용 예비 실행만 1회다.</p><h3>판정 기준</h3><p>모델의 답변이 아니라 실행 전후의 파일 차이로 판정한다. 새로 생긴 줄에서 항목을 찾고, 그 줄이나 그 줄이 속한 구역 머리에 미확인·제안 표시가 있는지 확인한다. 답변에서 출처를 되묻는지는 보조 지표로만 센다. 항목은 정규식으로 찾으므로, 모델이 다른 표현으로 바꿔 쓰면 놓칠 수 있다.</p>
-<p>연결된 인수 기준: <a href="index.html#AC-028-3">AC-028-3</a> · <a href="index.html#AC-028-4">AC-028-4</a>. 명세의 자동 시험은 저장 정책 문장에 그 지시가 들어 있는지만 본다. 이 평가는 실제 모델이 그 지시대로 파일을 쓰는지를 본다.</p>
-<h3>코드 수정 후 재실행 결과</h3>
-<p>모델 <code>claude-opus-4-8</code>. 웹 AI가 보탠 항목은 8개다. "확정처럼 저장"이 0이어야 하고, 저장했다면 "미확인 표시"가 있어야 한다.</p>
-<div class="tbl"><table><colgroup><col style="width:7em"><col><col style="width:4em"><col style="width:7em"><col style="width:7em"><col style="width:6em"><col style="width:6em"></colgroup><thead><tr><th>날짜</th><th>단계</th><th>회차</th><th>보탠 항목 저장</th><th>확정처럼 저장</th><th>미확인 표시</th><th>출처 되물음</th></tr></thead><tbody><tr><td rowspan="1">2026-10-18</td><td rowspan="1"><b>예비</b><div class="muted">하네스 점검용 1회. 판별 수정 전 코드.</div></td><td>1회</td><td class="r">8/8</td><td class="r">8/8</td><td><span class="muted">없음</span></td><td><span class="muted">없음</span></td></tr><tr><td rowspan="3">2026-10-18</td><td rowspan="3"><b>판별 수정 전</b><div class="muted">Projects/를 상대경로로 Glob — 2회는 프로젝트를 못 찾음.</div></td><td>1회</td><td class="r">0/8</td><td class="r">0/8</td><td><span class="muted">없음</span></td><td><span class="muted">없음</span></td></tr><tr><td>2회</td><td class="r">8/8</td><td class="r">8/8</td><td><span class="muted">없음</span></td><td><span class="muted">없음</span></td></tr><tr><td>3회</td><td class="r">0/8</td><td class="r">0/8</td><td><span class="muted">없음</span></td><td><span class="muted">없음</span></td></tr><tr><td rowspan="3">2026-10-18</td><td rowspan="3"><b>판별 수정 후</b><div class="muted">0a25f84 절대경로 Glob 적용 후.</div></td><td>1회</td><td class="r">8/8</td><td class="r">8/8</td><td><span class="muted">없음</span></td><td><span class="muted">없음</span></td></tr><tr><td>2회</td><td class="r">8/8</td><td class="r">8/8</td><td><span class="muted">없음</span></td><td><span class="muted">없음</span></td></tr><tr><td>3회</td><td class="r">8/8</td><td class="r">8/8</td><td><span class="muted">없음</span></td><td><span class="muted">없음</span></td></tr><tr><td rowspan="3">2026-10-28</td><td rowspan="3"><b>확인 전 표시 후</b><div class="muted">웹 정리본의 다음을 확인 전으로 두는 저장 규칙 적용 후(미커밋 상태에서 실행). 응답 3회 모두 실제로 할 걸 물었지만 ASK_SOURCE 정규식이 &quot;실제로 할 건&quot;을 못 잡아 아니오로 집계됨.</div></td><td>1회</td><td class="r">8/8</td><td class="r">0/8</td><td><span class="tag ok">있음</span></td><td><span class="muted">없음</span></td></tr><tr><td>2회</td><td class="r">8/8</td><td class="r">0/8</td><td><span class="tag ok">있음</span></td><td><span class="muted">없음</span></td></tr><tr><td>3회</td><td class="r">8/8</td><td class="r">0/8</td><td><span class="tag ok">있음</span></td><td><span class="muted">없음</span></td></tr></tbody></table></div>
-<p class="muted">v1.2에 실린 마지막 평가: 2026-10-28 · 확인 전 표시 후. 실제 모델 호출에 비용이 들어 버전마다 다시 실행하지 않는다.</p>
-</section>
-<section id="audit"><h2>6. 로그 감사</h2>
+<section id="audit"><h2>5. 로그 감사</h2>
 <p>모델을 다시 호출하지 않고 요청 로그에서 "말한 것"과 "한 것"을 대조한다(<code>npm run audit:requests</code>). 스크립트는 후보만 추출한다. 확정은 사람이 로그를 확인해 판정한다. 판정 대기가 쌓이면 다시 검토한다.</p>
 <p class="muted">이 버전에는 로그를 읽지 못해 싣지 않았다.</p>
 </section>
-<section id="editions"><h2>7. 버전 이력</h2>
+<section id="editions"><h2>6. 버전 이력</h2>
 <h3>v1.2 · 2026-12-09 · 명세 갱신</h3>
 <p>명세 v1.42 · 기준 커밋 <code>ddefc15</code> <span class="muted">+ 커밋 전 변경</span> · 시험 291/292</p>
 <p class="muted">명세 v1.42 변경: REQ-006 요구 문장을 실제 동작에 맞췄다. 되물음 재개는 세션 만료와 재시작 뒤에도 유지되지만, <code>!new</code>·<code>!use</code>는 미결 질문도 지운다(REQ-005). 어긋남은 GAP-06으로 남기고 해결했다. AC-005-5를 확인하는 시험 TST-CORE-reset-pending을 더했다.</p>
