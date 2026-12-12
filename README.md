@@ -7,7 +7,7 @@ Discord 개인 에이전트 Tia-tya의 브리지 서버(tiatya-bridge) 문서를
 |---|---|---|
 | BRIDGE-SRS-001 요구사항 명세 | 요구 → 기능 → 인수 기준 → 시험을 ID로 추적할 수 있게 관리합니다. | https://qa-justice.github.io/tiatya-bridge-docs/ |
 | BRIDGE-TR-001 시험 결과 보고서 | 명세 버전이 바뀔 때마다 테스트를 실행하고 결과 보고서를 업데이트합니다.<br>시험 결과, 요구 추적, 발견된 불일치는 업데이트할 때마다 새로 측정합니다. <br> 행동 평가와 로그 감사는 비정기적으로 하고, 보고서에는 마지막으로 한 결과가 그대로 실립니다. | https://qa-justice.github.io/tiatya-bridge-docs/tr.html |
-| 아키텍처 도식 | 요청 처리 흐름, 쓰기 권한, 퀴즈 복습 주기 같은 동작을 그림으로 보여 줍니다. 명세의 요구·기능 카드에서 해당 도식으로 이동할 수 있습니다. | `architecture/` (명세 카드의 **도식** 칸에서 연결) |
+| 아키텍처 도식 | 요청 처리 흐름, 쓰기 권한, 퀴즈 복습 주기 같은 동작을 그림으로 보여 줍니다. 명세의 요구·기능 카드에서 해당 도식으로 이동할 수 있습니다. | https://qa-justice.github.io/tiatya-bridge-docs/architecture/ |
 
 ## 생성 방식
 
