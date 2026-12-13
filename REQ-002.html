@@ -1,0 +1,198 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<title>REQ-002 폴더 트리 변경 승인 · Tia-tya Bridge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F6F3;color:#1B1B1A;font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#2452C7;text-decoration:none}a:hover{color:#163A99;text-decoration:underline}
+code,pre,.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
+.top{background:#FFFFFF;border-bottom:1px solid #E3E2DD;padding:0 24px;position:sticky;top:0;z-index:5}
+.top-in{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
+.brand{font-weight:600;color:#1B1B1A;font-size:15px}
+.menu{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.menu a{padding:6px 10px;border-radius:6px;color:#4A4A47}
+.menu a:hover{background:#F6F6F3;text-decoration:none}
+.menu a[aria-current]{background:#EEF2FC;color:#1F46AD;font-weight:500}
+.menu .sep{width:1px;height:20px;background:#E3E2DD;margin:0 6px}
+.grow{flex:1 1 120px}
+.search{display:flex;align-items:center;gap:8px;border:1px solid #D6D5CF;border-radius:8px;padding:0 10px;height:36px;background:#FFFFFF;min-width:240px;margin:0}
+.search input{border:0;outline:0;flex:1;font:inherit;background:transparent;color:#1B1B1A}
+.sr{position:absolute;left:-9999px}
+.badge{font-size:12px;color:#5C5B57;border:1px solid #D6D5CF;border-radius:6px;padding:4px 8px}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 24px 48px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.toc{flex:1 1 220px;max-width:240px;background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;padding:10px 8px 12px;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.toc .head{padding:4px 10px 8px;border-bottom:1px solid #EFEEEA}
+.toc .head b{display:block;font-weight:600}
+.toc .ver{font-size:12px;color:#5C5B57}
+.toc .grp{padding:10px 10px 2px;font-size:12px;color:#5C5B57;font-weight:500}
+.toc a{display:block;padding:5px 10px;border-radius:6px;color:#1B1B1A;font-size:13px}
+.toc a.sub{padding-left:22px;color:#4A4A47;font-size:12.5px}
+.toc a:hover{background:#F6F6F3;text-decoration:none}
+.toc .foot{padding:10px 10px 0;margin-top:8px;border-top:1px solid #EFEEEA;font-size:12px;color:#5C5B57}
+.main{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.crumb{font-size:13px;color:#5C5B57}
+.title-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+h1{margin:0;font-size:24px;font-weight:600}
+h1 .id{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:18px;color:#5C5B57}
+.lede{margin:8px 0 0;color:#3D3C39;max-width:820px}
+.card{background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;padding:16px 20px}
+.card>h2{margin:0 0 10px;font-size:16px;font-weight:600}
+h3{margin:18px 0 8px;font-size:14px;font-weight:600}
+p{margin:8px 0}
+.part{font-size:12px;font-weight:600;color:#5C5B57;letter-spacing:.04em;margin-top:8px}
+.chip{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:500;white-space:nowrap;background:#EFEEEA;color:#3D3C39}
+.chip.ok{background:#E6F4EC;color:#16653E}
+.chip.bad{background:#FDE8E4;color:#A3290F}
+.chip.warn{background:#FDF1E2;color:#8A4308}
+.chip.info{background:#EEF2FC;color:#1F46AD}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.muted{color:#6B6A66}
+.tbl{overflow-x:auto;margin:8px 0}
+table.t{width:100%;border-collapse:separate;border-spacing:0;background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;overflow:clip}
+.t th,.t td{padding:8px 10px;border-bottom:1px solid #EFEEEA;vertical-align:top;text-align:left;font-weight:400}
+.t thead th{font-size:12px;font-weight:500;color:#5C5B57;background:#FAFAF8;border-bottom:1px solid #E3E2DD}
+.t tbody tr:last-child td{border-bottom:0}
+dl.kv{display:grid;grid-template-columns:10em 1fr;gap:10px 16px;margin:0}
+dl.kv dt{font-weight:500;color:#3D3C39}
+dl.kv dd{margin:0}
+details.fold{border:1px solid #E3E2DD;border-radius:10px;margin:8px 0;background:#FFFFFF}
+details.fold>summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+details.fold>.body{padding:0 14px 12px}
+.foot-ver{font-size:12px;color:#5C5B57;padding:8px 0}
+@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}}
+
+.rid{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6A66}
+.cref{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B6A66;margin-top:4px;word-break:break-all}
+.q{color:#4A4A47;font-size:13px;border-left:3px solid #E3E2DD;padding-left:10px;margin-top:4px}
+.q.warn{border-color:#E8A653}
+.t td.no,.t th.no{color:#6B6A66;font-variant-numeric:tabular-nums;width:3.2em}
+td.idc,td.id{white-space:nowrap}
+.t tr.hl>td,.t tbody.hl>tr>td{background:#FFF8EC}
+.grp-tbl>tbody+tbody>tr:first-child>td{border-top:2px solid #E3E2DD}
+.grp-tbl td.acc>div{color:#4A4A47;font-size:13px;margin-top:4px}
+.chip.zero{opacity:.35}.chip b{margin-left:5px;font-weight:600}
+.axrow{display:grid;grid-template-columns:9.5em 1fr;gap:12px;align-items:baseline;padding:4px 0}
+.axrow>.chip{justify-self:start}
+.axchips{display:flex;flex-wrap:wrap;gap:4px}
+.warnt{color:#8A4308;font-weight:500}
+.cmds{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.chmeta{font-size:13px;color:#3D3C39;margin-top:8px}
+.kindfilter{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.kindfilter button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid #D6D5CF;border-radius:999px;background:#FFFFFF;color:#3D3C39;cursor:pointer}
+.kindfilter button.on{border-color:#2452C7;background:#EEF2FC;color:#1F46AD;font-weight:500}
+.sig{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:8px}
+.sig li{display:flex;gap:10px;align-items:baseline}
+.note{border-left:3px solid #E8A653;padding:4px 12px;margin:8px 0;background:#FFF8EC}
+.kpis{display:flex;flex-wrap:wrap;gap:10px}
+.kpi{flex:1 1 120px;border:1px solid #E3E2DD;border-radius:10px;background:#FFFFFF;padding:10px 14px}
+.kpi .k{font-size:12px;color:#5C5B57}.kpi .v{font-size:22px;font-weight:600;line-height:1.3}
+.kpi.warn{border-left:4px solid #E8A653}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.flow .step{flex:1 1 130px;border:1px solid #E3E2DD;border-radius:10px;padding:10px 12px;background:#FFFFFF}
+.flow .step .k{font-size:12px;color:#5C5B57}.flow .step .v{font-size:20px;font-weight:600}
+.flow .step .s{font-size:12.5px;color:#3D3C39}
+.flow .arr{align-self:center;color:#6B6A66}
+.toc .sgrp{padding:8px 10px 2px;font-size:12px;color:#3D3C39;font-weight:500}
+.toc a[aria-current]{background:#EEF2FC;color:#1F46AD;font-weight:500}
+.toc .dot{color:#C26A12;margin-left:4px}
+.mini{border:1px solid #E3E2DD;border-radius:10px;padding:10px 14px;margin:8px 0}
+.mini .h{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.mini .s{font-size:13px;color:#3D3C39;margin-top:4px}
+td.mk{text-align:center;white-space:nowrap;font-size:13px}
+.mk.ok{color:#16653E}.mk.bad{color:#A3290F}.mk.warn{color:#8A4308}.mk.none{color:#9A9993}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:#5C5B57}
+.hist{display:grid;grid-template-columns:7em 1fr;gap:6px 14px;font-size:13.5px}
+pre.src{margin:8px 0;background:#FAFAF8;border:1px solid #E3E2DD;border-radius:8px;padding:8px 0;overflow-x:auto;font-size:12.5px;line-height:1.55}
+pre.src span{display:block;padding:0 12px;white-space:pre}
+pre.src span.as{background:#FDF6D8}
+pre.src i{display:inline-block;width:3.2em;color:#9A9993;font-style:normal;user-select:none}
+div.ev{display:grid;gap:4px;font-size:12.5px}
+div.ev>div{display:grid;grid-template-columns:7.5em 1fr;gap:6px;align-items:baseline}
+div.ev .m{font-family:'IBM Plex Mono',monospace;color:#5C5B57}
+div.ev code.ev{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+div.ev .vs{color:#5C5B57;margin:0 4px}
+.results a{display:grid;grid-template-columns:minmax(9em,auto) 1fr auto;gap:12px;padding:8px 10px;border-bottom:1px solid #EFEEEA;color:#1B1B1A}
+.results a:hover{background:#F6F6F3;text-decoration:none}
+.results b{font-family:'IBM Plex Mono',monospace;font-weight:500;color:#2452C7;font-size:13px}
+.results .sn{display:block;font-size:12.5px;color:#5C5B57}
+.results .kd{font-size:12px;color:#5C5B57;white-space:nowrap}
+mark.hit{background:#FDE68A;color:inherit;border-radius:2px}
+figure{margin:12px 0;border:1px solid #E3E2DD;border-radius:10px;padding:14px;background:#FFFFFF}
+figure h3{margin:0 0 8px}
+figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
+.dgwrap{overflow-x:auto}
+.dg{display:block;width:100%;min-width:760px;height:auto}
+.dg text{font-family:'IBM Plex Sans KR',system-ui,sans-serif}
+.dg-group{fill:none;stroke:#D6D5CF;stroke-dasharray:4 4}
+.dg-glabel{font-size:12px;font-weight:600;fill:#6B6A66}
+.dg-box{fill:#FAFAF8;stroke:#D6D5CF;stroke-width:1.2}
+.dg-n.focus .dg-box{fill:#EEF2FC;stroke:#2452C7;stroke-width:2}
+.dg-n.tone-ok>.dg-box{fill:#E6F4EC;stroke:#9FD1B3}
+.dg-n.tone-warn>.dg-box{fill:#FDF1E2;stroke:#F0C58C}
+.dg-n.tone-crit>.dg-box{fill:#FDE8E4;stroke:#F0A897}
+.dg-n.tone-ok>.dg-t{fill:#16653E}.dg-n.tone-warn>.dg-t{fill:#8A4308}.dg-n.tone-crit>.dg-t{fill:#A3290F}
+.dg-n.tone-card>.dg-box{fill:#FFFFFF}
+.dg-n.tone-step>.dg-box{fill:#FFFFFF;stroke:#2452C7;stroke-width:1.6}
+.dg a:hover .dg-box{stroke:#2452C7}
+.dg-t{font-size:13.5px;font-weight:600;fill:#1B1B1A}
+.dg-s{font-size:12px;fill:#3D3C39}
+.dg-edge{fill:none;stroke:#6B6A66;stroke-width:1.4}
+.dg-edge.dashed{stroke-dasharray:5 4}
+.dg-head{fill:#6B6A66}
+.dg-el{font-size:11.5px;fill:#3D3C39;paint-order:stroke;stroke:#FFFFFF;stroke-width:4px;stroke-linejoin:round}
+</style>
+</head><body>
+<header class="top"><div class="top-in">
+<a class="brand" href="index.html">Tia-tya Bridge</a>
+<nav class="menu" aria-label="주요 보기"><a href="REQ-001.html" aria-current="page">요구</a><a href="matrix.html">추적 매트릭스</a><a href="plan.html">계획</a><a href="risk.html">위험</a><a href="gaps.html">결함</a><a href="eval.html">행동 평가</a><a href="versions.html">버전</a><span class="sep" aria-hidden="true"></span><a href="system.html">시스템</a><a href="docs.html">문서</a></nav>
+<div class="grow"></div>
+<form class="search" action="search.html" role="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A66" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><label class="sr" for="q">검색</label><input id="q" name="q" placeholder="REQ-001, FN-GUARD-01, GAP-08"></form>
+<span class="badge mono" title="마지막 테스트 결과 보고서 판">기준 v1.8 · 12-13</span>
+</div></header>
+<div class="wrap">
+<aside class="toc" aria-label="요구 목록"><div class="head"><b>요구 36</b><div class="ver mono">기준 156 · 테스트 290</div></div><nav><div class="grp">공통 · 요구 15</div><div class="sgrp">요청 처리</div><a class="sub" href="REQ-004.html"><span class="mono">REQ-004</span> 허용 사용자·중복 방지·차례 처리<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-005.html"><span class="mono">REQ-005</span> 대화 세션 이어가기와 리셋<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-006.html"><span class="mono">REQ-006</span> 되물음을 기억했다가 이어서 처리</a><a class="sub" href="REQ-007.html"><span class="mono">REQ-007</span> 답변 전달과 저장 문서 표시<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-008.html"><span class="mono">REQ-008</span> 모델 공급자 선택<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><div class="sgrp">쓰기 경계</div><a class="sub" href="REQ-001.html"><span class="mono">REQ-001</span> 채널별 쓰기 경계</a><a class="sub" href="REQ-002.html" aria-current="page"><span class="mono">REQ-002</span> 폴더 트리 변경 승인</a><div class="sgrp">기록·통계</div><a class="sub" href="REQ-009.html"><span class="mono">REQ-009</span> 요청·명령·피드백 기록<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-010.html"><span class="mono">REQ-010</span> `!stats` 사용 통계</a><a class="sub" href="REQ-011.html"><span class="mono">REQ-011</span> `!improve` 개선 리포트<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><div class="sgrp">운영</div><a class="sub" href="REQ-012.html"><span class="mono">REQ-012</span> 오류를 다음 행동으로 안내</a><a class="sub" href="REQ-013.html"><span class="mono">REQ-013</span> 기동 시 예약 채널 점검</a><div class="sgrp">예약 작업</div><a class="sub" href="REQ-015.html"><span class="mono">REQ-015</span> 주간 다이제스트<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-016.html"><span class="mono">REQ-016</span> 예약 작업의 시각 규칙<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><div class="sgrp">문서 검사</div><a class="sub" href="REQ-003.html"><span class="mono">REQ-003</span> 문서 드리프트를 테스트가 잡는다</a><div class="grp">채널 · 요구 21</div><a class="sub" href="REQ-017.html"><span class="mono">REQ-017</span> #translate</a><a class="sub" href="REQ-018.html"><span class="mono">REQ-018</span> #translate</a><a class="sub" href="REQ-019.html"><span class="mono">REQ-019</span> #translate</a><a class="sub" href="REQ-020.html"><span class="mono">REQ-020</span> #translate</a><a class="sub" href="REQ-021.html"><span class="mono">REQ-021</span> #translate<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-032.html"><span class="mono">REQ-032</span> #schedule</a><a class="sub" href="REQ-033.html"><span class="mono">REQ-033</span> #schedule</a><a class="sub" href="REQ-034.html"><span class="mono">REQ-034</span> #schedule</a><a class="sub" href="REQ-035.html"><span class="mono">REQ-035</span> #schedule</a><a class="sub" href="REQ-036.html"><span class="mono">REQ-036</span> #schedule</a><a class="sub" href="REQ-037.html"><span class="mono">REQ-037</span> #schedule</a><a class="sub" href="REQ-030.html"><span class="mono">REQ-030</span> #recipe</a><a class="sub" href="REQ-031.html"><span class="mono">REQ-031</span> #recipe</a><a class="sub" href="REQ-024.html"><span class="mono">REQ-024</span> #career</a><a class="sub" href="REQ-025.html"><span class="mono">REQ-025</span> #career</a><a class="sub" href="REQ-026.html"><span class="mono">REQ-026</span> #career</a><a class="sub" href="REQ-029.html"><span class="mono">REQ-029</span> #inventory</a><a class="sub" href="REQ-028.html"><span class="mono">REQ-028</span> #build</a><a class="sub" href="REQ-027.html"><span class="mono">REQ-027</span> #namecard<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-023.html"><span class="mono">REQ-023</span> #organize</a><a class="sub" href="REQ-022.html"><span class="mono">REQ-022</span> #general<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a></nav>
+<div class="foot"><span class="dot">●</span> 테스트 없는 인수 기준이 있는 요구</div></aside>
+<main class="main">
+<section id="req">
+<nav class="crumb" aria-label="위치"><a href="REQ-001.html">요구</a> › 공통 › 쓰기 경계 › <a href="#REQ-002">REQ-002</a></nav>
+<div class="title-row"><h1 id="REQ-002"><span class="id">REQ-002</span> 폴더 트리 변경 승인</h1><span class="chip ok">v1.8 통과</span></div>
+<div class="chips" style="margin-top:8px"><span class="chip info">공통</span><span class="chip">보안</span><span class="chip">필수</span><span class="chip ok">구현됨</span><span class="chip ok">검토: 확인</span></div>
+<p class="lede">새 폴더를 만드는 쓰기는 사용자가 <code>!approve</code>로 승인한 뒤 10분 동안만 할 수 있다. 이미 있는 폴더 안에는 승인 없이 쓸 수 있다.</p>
+
+<div class="card" style="margin-top:12px"><div class="part">이 요구에서 이어지는 것</div><div class="flow" aria-label="이 요구에서 이어지는 것"><div class="step"><div class="k">기능</div><div class="v">1</div><div class="s">이행 동작 5개</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">인수 기준</div><div class="v">6</div><div class="s">6개 모두 테스트 있음</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">결정적 테스트</div><div class="v">16</div><div class="s">v1.8 16/16 통과</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">행동 평가</div><div class="v">2</div><div class="s">위험 <a href="plan.html#R6">R6</a> 경유</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">결함</div><div class="v">1</div><div class="s">모두 해결</div></div></div></div>
+</section>
+<section id="req-body" class="card"><h2>요구 문장과 규칙</h2>
+<dl class="kv">
+<dt>요구 문장</dt><dd>시스템은 새 폴더를 만드는 쓰기를 기본으로 차단해야 한다. 사용자가 <code>!approve</code>로 승인하면 그 뒤 10분 동안만 허용해야 한다. 차단할 때는 새로 생길 폴더를 알리고 승인을 요청해야 한다.</dd>
+<dt>근거</dt><dd>쓰기 경계(REQ-001)는 쓰는 위치만 제한하고 폴더 구조의 변화는 제한하지 못한다. 모델이 요청마다 새 폴더를 만들면 볼트 구조가 사람이 모르는 사이에 늘어난다. 늘어난 구조는 되돌리기 어렵다. 그래서 파일 쓰기는 허용하고 <b>새 디렉터리 생성만</b> 사람 승인을 받게 했다. 승인은 10분 동안만 유효하다. 한 번의 승인이 영구 권한이 되지 않게 하기 위해서다.</dd>
+<dt>사용 예</dt><dd>볼트 루트 바로 아래에 <code>새폴더/메모.md</code>를 쓰려 하면 거절되고, 봇이 어느 폴더가 생기는지 알리며 승인을 요청한다.</dd>
+<dt>적용 범위</dt><dd>모든 채널의 <code>Write</code>·<code>Edit</code> 도구 호출. 판정 대상은 대상 경로 때문에 새로 생기는 첫 디렉터리이며, 기존 폴더 아래 하위폴더는 대상이 아니다.</dd>
+<dt>출처</dt><dd><div><a href="docs-sources.html#SRC-001">SRC-001</a> <code>README.md:46</code><div class="q">Tia-tya 밖 또는 Tia-tya 루트 바로 아래에 <b>새 폴더</b>를 만드는 쓰기는 코드에서 차단된다. 에이전트는 변경 전/후 전체 트리를 보여주고 사용자의 <code>!approve</code>를 받아야만 진행할 수 있다 (10분 유효).</div></div><div><a href="docs-sources.html#SRC-004">SRC-004</a> <code>src/agent.js:500</code><div class="q">structureApproved=false면 새 폴더를 만드는 쓰기(트리 변경)는 차단된다 (!approve로 10분 허용).</div></div><div><a href="docs-sources.html#SRC-004">SRC-004</a> <code>src/agent.js:501</code><div class="q">structureApproved에는 () =&gt; boolean을 넘길 수 있고, 그러면 툴 호출 시점에 승인 여부를 다시 본다.</div></div></dd>
+
+<dt>도식</dt><dd><a class="dgl" href="architecture/tia-tya-runtime.architecture.html">Tia-tya 전체 런타임 구조</a><br><a class="dgl" href="architecture/write-permission.workflow.html">파일 쓰기 권한·새 폴더 승인·게시 분리</a></dd>
+<dt>외부 인터페이스</dt><dd><a href="system-env.html#IF-04">IF-04</a> Obsidian 볼트(파일시스템)</dd>
+<dt>상태</dt><dd><span class="chip ok">구현됨</span> <span class="chip ok">문서 근거</span> <span class="chip ok">검토: 확인</span> <span class="muted">2026-12-09</span></dd>
+
+</dl>
+<h3>세부 규칙 <span class="muted">소프트웨어 요구 4</span></h3><div class="tbl"><table class="t" style="min-width:63em"><colgroup><col style="width:4em"><col style="width:10em"><col style="width:9em"><col><col><col style="width:8em"><col style="width:12em"></colgroup><thead><tr><th>No.</th><th>ID</th><th>대상</th><th>규칙</th><th>예시</th><th>인수 기준</th><th>코드 위치</th></tr></thead><tbody><tr><td class="no">1</td><td class="idc"><span id="RULE-002-1">RULE-002-1</span></td><td>판정 대상</td><td>대상 경로가 만드는 첫 새 디렉터리가 쓰기 루트 바로 아래이거나 쓰기 루트 밖일 때만 승인을 요구한다. 기존 폴더 아래의 하위 폴더는 승인 없이 쓴다.</td><td><code>Tia-tya/Projects/새프로젝트/Log.md</code>는 <code>Projects</code>가 이미 있으면 승인이 필요 없다.</td><td><a href="#AC-002-1">AC-002-1</a> <a href="#AC-002-2">AC-002-2</a></td><td><div class="cref"><span title="function firstNewDirFor(targetAbs) {">src/structure-guard.js:23</span> · <span title="export function structureApprovalNeededFor">src/structure-guard.js:43</span></div></td></tr><tr><td class="no">2</td><td class="idc"><span id="RULE-002-2">RULE-002-2</span></td><td>승인 재평가</td><td>승인 여부는 요청 시작 시점에 고정하지 않는다. 쓰기 도구를 호출하는 시점에 다시 읽는다. 요청 처리 중에 사용자가 <code>!approve</code>를 입력하면 그 요청에 바로 적용된다.</td><td>거절 → 사용자가 <code>!approve</code> → 같은 요청의 다음 쓰기 호출이 통과한다.</td><td><a href="#AC-002-4">AC-002-4</a></td><td><div class="cref"><span title="if (!resolveApproval(structureApproved)) {">src/agent.js:528</span></div></td></tr><tr><td class="no">3</td><td class="idc"><span id="RULE-002-3">RULE-002-3</span></td><td>대소문자</td><td>대소문자만 다른 형제 디렉터리는 볼트 밖으로 취급한다. 리눅스 파일 시스템은 대소문자를 구분한다.</td><td><code>tiatya-vault</code> 옆의 <code>Tiatya-Vault</code>는 같은 폴더가 아니다.</td><td><a href="#AC-002-3">AC-002-3</a></td><td><div class="cref"><span title="function normalizeForCompare(p) {">src/structure-guard.js:7</span> · <span title="function isInside(root, target) {">src/structure-guard.js:15</span></div></td></tr><tr><td class="no">4</td><td class="idc"><span id="RULE-002-4">RULE-002-4</span></td><td>승인 유효 시간</td><td>승인은 그 채널에서 10분간 유효하다. 10분이 지나면 다시 차단한다.</td><td><code>!approve</code> 후 11분 뒤의 새 폴더 쓰기는 다시 거절된다.</td><td><a href="#AC-002-6">AC-002-6</a></td><td><div class="cref"><span title="const TTL_MS = 10 * 60_000;">src/approvals.js:7</span></div></td></tr></tbody></table></div>
+<p class="muted"><a href="matrix.html#m-REQ-002">추적 매트릭스에서 보기</a></p>
+</section>
+<section id="req-fns" class="card"><h2>이 요구를 이행하는 기능 <span class="muted">1</span></h2>
+<div class="mini"><div class="h"><a href="FN-GUARD-02.html" class="mono">FN-GUARD-02</a><b>새 폴더 승인 판정</b><span class="chip ok">구현됨</span><span class="muted">동작 5 · <code>src/agent.js</code> <code>src/structure-guard.js</code> <code>src/approvals.js</code></span></div>
+<div class="s">쓰기가 허용된 경로여도 그 쓰기로 새 폴더가 생기면, 승인 없이는 거절하고 어느 폴더가 생기는지 알리며 <code>!approve</code>를 요청한다.</div><div class="s muted">기능에 적힌 테스트 16 · 이 요구의 기준에 걸린 테스트 16 · 그중 기능 목록에 없는 것 0</div></div>
+</section>
+<section id="req-acs" class="card"><h2>인수 기준과 테스트 <span class="muted">6</span></h2>
+<div class="tbl"><table class="t" style="min-width:49em"><colgroup><col style="width:4em"><col style="width:10em"><col><col style="width:7em"><col></colgroup><thead><tr><th>No.</th><th>ID</th><th>판정 문장</th><th>검증 방법</th><th>테스트</th></tr></thead><tbody><tr><td class="no">1</td><td class="idc"><span id="AC-002-1">AC-002-1</span></td><td>기존 폴더 아래에 하위 폴더를 만드는 쓰기는 승인 없이 통과해야 한다(볼트 안, 볼트 밖 쓰기 루트 모두).</td><td><span class="chip">테스트</span></td><td><div><a href="TST-SG-sub.html">TST-SG-sub</a> 새 폴더 판정: 볼트 안 기존 폴더 아래 하위 폴더는 승인이 필요 없다<div class="q">an existing sub-folder under the vault needs no approval <code>test/structure-guard.test.js</code></div></div><div><a href="TST-SG-subroot.html">TST-SG-subroot</a> 새 폴더 판정: 볼트 밖 쓰기 루트의 기존 폴더 아래 하위 폴더도 승인이 필요 없다<div class="q">a new sub-folder under an existing folder inside a non-vaultPath write root needs no approval <code>test/structure-guard.test.js</code></div></div></td></tr><tr><td class="no">2</td><td class="idc"><span id="AC-002-2">AC-002-2</span></td><td>쓰기 루트 바로 아래에 새 폴더를 만드는 쓰기는 승인을 요구해야 한다(볼트, 볼트 밖 쓰기 루트 모두).</td><td><span class="chip">테스트</span></td><td><div><a href="TST-SG-top.html">TST-SG-top</a> 새 폴더 판정: 볼트 루트 바로 아래 새 폴더는 승인이 필요하다<div class="q">a brand-new top-level folder directly under the vault needs approval <code>test/structure-guard.test.js</code></div></div><div><a href="TST-SG-toproot.html">TST-SG-toproot</a> 새 폴더 판정: 볼트 밖 쓰기 루트 바로 아래 새 폴더도 승인이 필요하다<div class="q">a brand-new top-level folder directly under a non-vaultPath write root still needs approval <code>test/structure-guard.test.js</code></div></div></td></tr><tr><td class="no">3</td><td class="idc"><span id="AC-002-3">AC-002-3</span></td><td>대소문자만 다른 형제 디렉터리는 볼트 밖으로 판정되어야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-SG-case.html">TST-SG-case</a> 새 폴더 판정: 대소문자만 다른 형제 폴더는 볼트 밖으로 본다<div class="q">a differently-cased sibling directory is treated as outside the vault (case-sensitive on Linux) <code>test/structure-guard.test.js</code></div></div></td></tr><tr><td class="no">4</td><td class="idc"><span id="AC-002-4">AC-002-4</span></td><td>승인 여부를 함수로 넘기면 도구 호출 시점에 다시 평가되어야 한다. 불리언으로 넘기는 기존 호출자도 그대로 동작해야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-GUARD-reeval.html">TST-GUARD-reeval</a> 폴더 승인: 요청 처리 중에 친 !approve가 그 요청에서 바로 통한다<div class="q">canUseTool re-evaluates a function approval at call time (mid-request !approve) <code>test/agent.test.js</code></div></div><div><a href="TST-GUARD-bool.html">TST-GUARD-bool</a> 폴더 승인: 승인을 참/거짓 값으로 넘기는 기존 호출도 그대로 동작한다<div class="q">canUseTool still accepts a plain boolean approval (snapshot callers) <code>test/agent.test.js</code></div></div></td></tr><tr><td class="no">5</td><td class="idc"><span id="AC-002-5">AC-002-5</span></td><td>프롬프트의 승인 블록은 승인 상태에 따라 달라져야 한다. 미승인이면 <code>!approve</code>를 요청해야 한다. 승인 상태이면 만료 시각을 알리고 진행을 허락해야 한다. 만료 시각을 모르면 시각 없이 승인 사실만 알려야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-GUARD-blk-ask.html">TST-GUARD-blk-ask</a> 폴더 승인 안내: 미승인이면 모델에게 !approve를 요청하라고 알린다<div class="q">structureApprovalBlock asks for !approve when not approved <code>test/agent.test.js</code></div></div><div><a href="TST-GUARD-blk-ok.html">TST-GUARD-blk-ok</a> 폴더 승인 안내: 승인 상태면 만료 시각과 함께 진행하라고 알린다<div class="q">structureApprovalBlock tells the model to proceed, with the expiry time, when approved <code>test/agent.test.js</code></div></div><div><a href="TST-GUARD-blk-noexp.html">TST-GUARD-blk-noexp</a> 폴더 승인 안내: 만료 시각을 몰라도 승인 사실은 알린다<div class="q">structureApprovalBlock still reports approval when no expiry is known <code>test/agent.test.js</code></div></div></td></tr><tr><td class="no">6</td><td class="idc"><span id="AC-002-6">AC-002-6</span></td><td>승인 후 10분이 지나면 승인이 만료되어야 한다. 만료 뒤에는 새 폴더 쓰기가 다시 거절되어야 한다.<div class="q warn">만료 시각과 같은 순간은 아직 유효하다(비교가 <code>&gt;</code>다). 테스트가 이 경계를 고정한다.</div></td><td><span class="chip">테스트</span></td><td><div><a href="TST-APPR-none.html">TST-APPR-none</a> 승인 만료: 승인한 적 없는 채널은 미승인이다<div class="q">승인한 적 없는 채널은 미승인이다 <code>test/approvals.test.js</code></div></div><div><a href="TST-APPR-window.html">TST-APPR-window</a> 승인 만료: 10분 직전과 정각 10분까지는 유효하다<div class="q">승인은 10분 동안 유효하고 정확히 10분까지 유효하다 <code>test/approvals.test.js</code></div></div><div><a href="TST-APPR-expire.html">TST-APPR-expire</a> 승인 만료: 10분이 지나면 만료되고 되살아나지 않는다<div class="q">10분이 지나면 승인이 만료되고 다시 물어도 살아나지 않는다 <code>test/approvals.test.js</code></div></div><div><a href="TST-APPR-renew.html">TST-APPR-renew</a> 승인 만료: 다시 승인하면 그 시점부터 10분이다<div class="q">만료 뒤 다시 승인하면 그 시점부터 10분이다 <code>test/approvals.test.js</code></div></div><div><a href="TST-APPR-channel.html">TST-APPR-channel</a> 승인 만료: 한 채널의 승인이 다른 채널로 번지지 않는다<div class="q">한 채널의 승인은 다른 채널로 번지지 않는다 <code>test/approvals.test.js</code></div></div><div><a href="TST-APPR-gate.html">TST-APPR-gate</a> 승인 만료: 11분 뒤 같은 게이트가 새 폴더 쓰기를 다시 거절한다<div class="q">승인 후 11분이 지나면 같은 게이트가 새 폴더 쓰기를 다시 거절한다 <code>test/approvals.test.js</code></div></div></td></tr></tbody></table></div>
+<h3 id="req-editions">버전별 결과</h3><div class="legend"><span><span class="mk ok">●</span> 연결 테스트 전부 통과</span><span><span class="mk warn">◐</span> 일부 테스트만 그 버전에 있음</span><span><span class="mk bad">✕</span> 실패한 테스트 있음</span><span><span class="mk none">–</span> 그 버전에 테스트 없음</span></div><div class="legend"><span><span class="mk warn">◆</span> 이 요구의 결함이 처음 실린 버전</span></div>
+<div class="tbl"><table class="t"><thead><tr><th>인수 기준</th><th>테스트</th><th>위험</th><th class="n">v1.0</th><th class="n">v1.1</th><th class="n">v1.2</th><th class="n">v1.3</th><th class="n">v1.4</th><th class="n">v1.5</th><th class="n">v1.6</th><th class="n">v1.7</th><th class="n">v1.8</th></tr></thead><tbody><tr><td class="idc"><a href="#AC-002-1">AC-002-1</a></td><td class="n">2</td><td>R6</td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc"><a href="#AC-002-2">AC-002-2</a></td><td class="n">2</td><td>R6</td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc"><a href="#AC-002-3">AC-002-3</a></td><td class="n">1</td><td>R6</td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc"><a href="#AC-002-4">AC-002-4</a></td><td class="n">2</td><td>R6</td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc"><a href="#AC-002-5">AC-002-5</a></td><td class="n">3</td><td>R6</td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc"><a href="#AC-002-6">AC-002-6</a></td><td class="n">6</td><td>R6</td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc">결함</td><td></td><td></td><td class="mk warn" title="GAP-02">◆</td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td></tr></tbody></table></div>
+<p class="muted">각 칸은 지금 기준에 걸린 테스트가 그 버전에서 어떻게 끝났는지다. 비교 기록(실제값·기대값)은 테스트 화면에 있다.</p>
+</section>
+<section id="req-history" class="card"><h2>이력</h2><div class="hist"><div class="mono">v1.0 · 11-01</div><div>테스트 16건으로 시작했다. 16건 통과. <a href="GAP-02.html">GAP-02</a> 처음 실렸다.</div><div class="mono">v1.1 ~ v1.8</div><div class="muted">이 요구의 테스트 결과에 변화가 없다.</div></div></section>
+<section id="req-gaps" class="card"><h2>결함 <span class="muted">1</span></h2><div class="mini"><div class="h"><a href="GAP-02.html" class="mono">GAP-02</a><span class="chip ok">해결</span><span class="muted">명세 대조 · <code>a4ce9bd</code> · 2026-10-18</span></div>
+<div class="s">승인 10분 만료를 확인하는 테스트가 없다</div><div class="s muted">회귀 테스트 <a href="TST-APPR-window.html">TST-APPR-window</a> <a href="TST-APPR-expire.html">TST-APPR-expire</a> <a href="TST-APPR-renew.html">TST-APPR-renew</a> <a href="TST-APPR-channel.html">TST-APPR-channel</a> <a href="TST-APPR-gate.html">TST-APPR-gate</a></div></div></section>
+<div class="foot-ver mono">BRIDGE-SRS-001 v1.46 · 2026-12-13</div>
+</main>
+</div></body></html>

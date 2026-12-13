@@ -1,0 +1,197 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<title>REQ-034 일정 표 기록·백필·당일 리마인드 · Tia-tya Bridge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F6F3;color:#1B1B1A;font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#2452C7;text-decoration:none}a:hover{color:#163A99;text-decoration:underline}
+code,pre,.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
+.top{background:#FFFFFF;border-bottom:1px solid #E3E2DD;padding:0 24px;position:sticky;top:0;z-index:5}
+.top-in{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
+.brand{font-weight:600;color:#1B1B1A;font-size:15px}
+.menu{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.menu a{padding:6px 10px;border-radius:6px;color:#4A4A47}
+.menu a:hover{background:#F6F6F3;text-decoration:none}
+.menu a[aria-current]{background:#EEF2FC;color:#1F46AD;font-weight:500}
+.menu .sep{width:1px;height:20px;background:#E3E2DD;margin:0 6px}
+.grow{flex:1 1 120px}
+.search{display:flex;align-items:center;gap:8px;border:1px solid #D6D5CF;border-radius:8px;padding:0 10px;height:36px;background:#FFFFFF;min-width:240px;margin:0}
+.search input{border:0;outline:0;flex:1;font:inherit;background:transparent;color:#1B1B1A}
+.sr{position:absolute;left:-9999px}
+.badge{font-size:12px;color:#5C5B57;border:1px solid #D6D5CF;border-radius:6px;padding:4px 8px}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 24px 48px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.toc{flex:1 1 220px;max-width:240px;background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;padding:10px 8px 12px;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.toc .head{padding:4px 10px 8px;border-bottom:1px solid #EFEEEA}
+.toc .head b{display:block;font-weight:600}
+.toc .ver{font-size:12px;color:#5C5B57}
+.toc .grp{padding:10px 10px 2px;font-size:12px;color:#5C5B57;font-weight:500}
+.toc a{display:block;padding:5px 10px;border-radius:6px;color:#1B1B1A;font-size:13px}
+.toc a.sub{padding-left:22px;color:#4A4A47;font-size:12.5px}
+.toc a:hover{background:#F6F6F3;text-decoration:none}
+.toc .foot{padding:10px 10px 0;margin-top:8px;border-top:1px solid #EFEEEA;font-size:12px;color:#5C5B57}
+.main{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.crumb{font-size:13px;color:#5C5B57}
+.title-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+h1{margin:0;font-size:24px;font-weight:600}
+h1 .id{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:18px;color:#5C5B57}
+.lede{margin:8px 0 0;color:#3D3C39;max-width:820px}
+.card{background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;padding:16px 20px}
+.card>h2{margin:0 0 10px;font-size:16px;font-weight:600}
+h3{margin:18px 0 8px;font-size:14px;font-weight:600}
+p{margin:8px 0}
+.part{font-size:12px;font-weight:600;color:#5C5B57;letter-spacing:.04em;margin-top:8px}
+.chip{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:500;white-space:nowrap;background:#EFEEEA;color:#3D3C39}
+.chip.ok{background:#E6F4EC;color:#16653E}
+.chip.bad{background:#FDE8E4;color:#A3290F}
+.chip.warn{background:#FDF1E2;color:#8A4308}
+.chip.info{background:#EEF2FC;color:#1F46AD}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.muted{color:#6B6A66}
+.tbl{overflow-x:auto;margin:8px 0}
+table.t{width:100%;border-collapse:separate;border-spacing:0;background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;overflow:clip}
+.t th,.t td{padding:8px 10px;border-bottom:1px solid #EFEEEA;vertical-align:top;text-align:left;font-weight:400}
+.t thead th{font-size:12px;font-weight:500;color:#5C5B57;background:#FAFAF8;border-bottom:1px solid #E3E2DD}
+.t tbody tr:last-child td{border-bottom:0}
+dl.kv{display:grid;grid-template-columns:10em 1fr;gap:10px 16px;margin:0}
+dl.kv dt{font-weight:500;color:#3D3C39}
+dl.kv dd{margin:0}
+details.fold{border:1px solid #E3E2DD;border-radius:10px;margin:8px 0;background:#FFFFFF}
+details.fold>summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+details.fold>.body{padding:0 14px 12px}
+.foot-ver{font-size:12px;color:#5C5B57;padding:8px 0}
+@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}}
+
+.rid{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6A66}
+.cref{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B6A66;margin-top:4px;word-break:break-all}
+.q{color:#4A4A47;font-size:13px;border-left:3px solid #E3E2DD;padding-left:10px;margin-top:4px}
+.q.warn{border-color:#E8A653}
+.t td.no,.t th.no{color:#6B6A66;font-variant-numeric:tabular-nums;width:3.2em}
+td.idc,td.id{white-space:nowrap}
+.t tr.hl>td,.t tbody.hl>tr>td{background:#FFF8EC}
+.grp-tbl>tbody+tbody>tr:first-child>td{border-top:2px solid #E3E2DD}
+.grp-tbl td.acc>div{color:#4A4A47;font-size:13px;margin-top:4px}
+.chip.zero{opacity:.35}.chip b{margin-left:5px;font-weight:600}
+.axrow{display:grid;grid-template-columns:9.5em 1fr;gap:12px;align-items:baseline;padding:4px 0}
+.axrow>.chip{justify-self:start}
+.axchips{display:flex;flex-wrap:wrap;gap:4px}
+.warnt{color:#8A4308;font-weight:500}
+.cmds{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.chmeta{font-size:13px;color:#3D3C39;margin-top:8px}
+.kindfilter{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.kindfilter button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid #D6D5CF;border-radius:999px;background:#FFFFFF;color:#3D3C39;cursor:pointer}
+.kindfilter button.on{border-color:#2452C7;background:#EEF2FC;color:#1F46AD;font-weight:500}
+.sig{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:8px}
+.sig li{display:flex;gap:10px;align-items:baseline}
+.note{border-left:3px solid #E8A653;padding:4px 12px;margin:8px 0;background:#FFF8EC}
+.kpis{display:flex;flex-wrap:wrap;gap:10px}
+.kpi{flex:1 1 120px;border:1px solid #E3E2DD;border-radius:10px;background:#FFFFFF;padding:10px 14px}
+.kpi .k{font-size:12px;color:#5C5B57}.kpi .v{font-size:22px;font-weight:600;line-height:1.3}
+.kpi.warn{border-left:4px solid #E8A653}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.flow .step{flex:1 1 130px;border:1px solid #E3E2DD;border-radius:10px;padding:10px 12px;background:#FFFFFF}
+.flow .step .k{font-size:12px;color:#5C5B57}.flow .step .v{font-size:20px;font-weight:600}
+.flow .step .s{font-size:12.5px;color:#3D3C39}
+.flow .arr{align-self:center;color:#6B6A66}
+.toc .sgrp{padding:8px 10px 2px;font-size:12px;color:#3D3C39;font-weight:500}
+.toc a[aria-current]{background:#EEF2FC;color:#1F46AD;font-weight:500}
+.toc .dot{color:#C26A12;margin-left:4px}
+.mini{border:1px solid #E3E2DD;border-radius:10px;padding:10px 14px;margin:8px 0}
+.mini .h{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.mini .s{font-size:13px;color:#3D3C39;margin-top:4px}
+td.mk{text-align:center;white-space:nowrap;font-size:13px}
+.mk.ok{color:#16653E}.mk.bad{color:#A3290F}.mk.warn{color:#8A4308}.mk.none{color:#9A9993}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:#5C5B57}
+.hist{display:grid;grid-template-columns:7em 1fr;gap:6px 14px;font-size:13.5px}
+pre.src{margin:8px 0;background:#FAFAF8;border:1px solid #E3E2DD;border-radius:8px;padding:8px 0;overflow-x:auto;font-size:12.5px;line-height:1.55}
+pre.src span{display:block;padding:0 12px;white-space:pre}
+pre.src span.as{background:#FDF6D8}
+pre.src i{display:inline-block;width:3.2em;color:#9A9993;font-style:normal;user-select:none}
+div.ev{display:grid;gap:4px;font-size:12.5px}
+div.ev>div{display:grid;grid-template-columns:7.5em 1fr;gap:6px;align-items:baseline}
+div.ev .m{font-family:'IBM Plex Mono',monospace;color:#5C5B57}
+div.ev code.ev{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+div.ev .vs{color:#5C5B57;margin:0 4px}
+.results a{display:grid;grid-template-columns:minmax(9em,auto) 1fr auto;gap:12px;padding:8px 10px;border-bottom:1px solid #EFEEEA;color:#1B1B1A}
+.results a:hover{background:#F6F6F3;text-decoration:none}
+.results b{font-family:'IBM Plex Mono',monospace;font-weight:500;color:#2452C7;font-size:13px}
+.results .sn{display:block;font-size:12.5px;color:#5C5B57}
+.results .kd{font-size:12px;color:#5C5B57;white-space:nowrap}
+mark.hit{background:#FDE68A;color:inherit;border-radius:2px}
+figure{margin:12px 0;border:1px solid #E3E2DD;border-radius:10px;padding:14px;background:#FFFFFF}
+figure h3{margin:0 0 8px}
+figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
+.dgwrap{overflow-x:auto}
+.dg{display:block;width:100%;min-width:760px;height:auto}
+.dg text{font-family:'IBM Plex Sans KR',system-ui,sans-serif}
+.dg-group{fill:none;stroke:#D6D5CF;stroke-dasharray:4 4}
+.dg-glabel{font-size:12px;font-weight:600;fill:#6B6A66}
+.dg-box{fill:#FAFAF8;stroke:#D6D5CF;stroke-width:1.2}
+.dg-n.focus .dg-box{fill:#EEF2FC;stroke:#2452C7;stroke-width:2}
+.dg-n.tone-ok>.dg-box{fill:#E6F4EC;stroke:#9FD1B3}
+.dg-n.tone-warn>.dg-box{fill:#FDF1E2;stroke:#F0C58C}
+.dg-n.tone-crit>.dg-box{fill:#FDE8E4;stroke:#F0A897}
+.dg-n.tone-ok>.dg-t{fill:#16653E}.dg-n.tone-warn>.dg-t{fill:#8A4308}.dg-n.tone-crit>.dg-t{fill:#A3290F}
+.dg-n.tone-card>.dg-box{fill:#FFFFFF}
+.dg-n.tone-step>.dg-box{fill:#FFFFFF;stroke:#2452C7;stroke-width:1.6}
+.dg a:hover .dg-box{stroke:#2452C7}
+.dg-t{font-size:13.5px;font-weight:600;fill:#1B1B1A}
+.dg-s{font-size:12px;fill:#3D3C39}
+.dg-edge{fill:none;stroke:#6B6A66;stroke-width:1.4}
+.dg-edge.dashed{stroke-dasharray:5 4}
+.dg-head{fill:#6B6A66}
+.dg-el{font-size:11.5px;fill:#3D3C39;paint-order:stroke;stroke:#FFFFFF;stroke-width:4px;stroke-linejoin:round}
+</style>
+</head><body>
+<header class="top"><div class="top-in">
+<a class="brand" href="index.html">Tia-tya Bridge</a>
+<nav class="menu" aria-label="주요 보기"><a href="REQ-001.html" aria-current="page">요구</a><a href="matrix.html">추적 매트릭스</a><a href="plan.html">계획</a><a href="risk.html">위험</a><a href="gaps.html">결함</a><a href="eval.html">행동 평가</a><a href="versions.html">버전</a><span class="sep" aria-hidden="true"></span><a href="system.html">시스템</a><a href="docs.html">문서</a></nav>
+<div class="grow"></div>
+<form class="search" action="search.html" role="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A66" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><label class="sr" for="q">검색</label><input id="q" name="q" placeholder="REQ-001, FN-GUARD-01, GAP-08"></form>
+<span class="badge mono" title="마지막 테스트 결과 보고서 판">기준 v1.8 · 12-13</span>
+</div></header>
+<div class="wrap">
+<aside class="toc" aria-label="요구 목록"><div class="head"><b>요구 36</b><div class="ver mono">기준 156 · 테스트 290</div></div><nav><div class="grp">공통 · 요구 15</div><div class="sgrp">요청 처리</div><a class="sub" href="REQ-004.html"><span class="mono">REQ-004</span> 허용 사용자·중복 방지·차례 처리<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-005.html"><span class="mono">REQ-005</span> 대화 세션 이어가기와 리셋<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-006.html"><span class="mono">REQ-006</span> 되물음을 기억했다가 이어서 처리</a><a class="sub" href="REQ-007.html"><span class="mono">REQ-007</span> 답변 전달과 저장 문서 표시<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-008.html"><span class="mono">REQ-008</span> 모델 공급자 선택<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><div class="sgrp">쓰기 경계</div><a class="sub" href="REQ-001.html"><span class="mono">REQ-001</span> 채널별 쓰기 경계</a><a class="sub" href="REQ-002.html"><span class="mono">REQ-002</span> 폴더 트리 변경 승인</a><div class="sgrp">기록·통계</div><a class="sub" href="REQ-009.html"><span class="mono">REQ-009</span> 요청·명령·피드백 기록<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-010.html"><span class="mono">REQ-010</span> `!stats` 사용 통계</a><a class="sub" href="REQ-011.html"><span class="mono">REQ-011</span> `!improve` 개선 리포트<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><div class="sgrp">운영</div><a class="sub" href="REQ-012.html"><span class="mono">REQ-012</span> 오류를 다음 행동으로 안내</a><a class="sub" href="REQ-013.html"><span class="mono">REQ-013</span> 기동 시 예약 채널 점검</a><div class="sgrp">예약 작업</div><a class="sub" href="REQ-015.html"><span class="mono">REQ-015</span> 주간 다이제스트<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-016.html"><span class="mono">REQ-016</span> 예약 작업의 시각 규칙<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><div class="sgrp">문서 검사</div><a class="sub" href="REQ-003.html"><span class="mono">REQ-003</span> 문서 드리프트를 테스트가 잡는다</a><div class="grp">채널 · 요구 21</div><a class="sub" href="REQ-017.html"><span class="mono">REQ-017</span> #translate</a><a class="sub" href="REQ-018.html"><span class="mono">REQ-018</span> #translate</a><a class="sub" href="REQ-019.html"><span class="mono">REQ-019</span> #translate</a><a class="sub" href="REQ-020.html"><span class="mono">REQ-020</span> #translate</a><a class="sub" href="REQ-021.html"><span class="mono">REQ-021</span> #translate<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-032.html"><span class="mono">REQ-032</span> #schedule</a><a class="sub" href="REQ-033.html"><span class="mono">REQ-033</span> #schedule</a><a class="sub" href="REQ-034.html" aria-current="page"><span class="mono">REQ-034</span> #schedule</a><a class="sub" href="REQ-035.html"><span class="mono">REQ-035</span> #schedule</a><a class="sub" href="REQ-036.html"><span class="mono">REQ-036</span> #schedule</a><a class="sub" href="REQ-037.html"><span class="mono">REQ-037</span> #schedule</a><a class="sub" href="REQ-030.html"><span class="mono">REQ-030</span> #recipe</a><a class="sub" href="REQ-031.html"><span class="mono">REQ-031</span> #recipe</a><a class="sub" href="REQ-024.html"><span class="mono">REQ-024</span> #career</a><a class="sub" href="REQ-025.html"><span class="mono">REQ-025</span> #career</a><a class="sub" href="REQ-026.html"><span class="mono">REQ-026</span> #career</a><a class="sub" href="REQ-029.html"><span class="mono">REQ-029</span> #inventory</a><a class="sub" href="REQ-028.html"><span class="mono">REQ-028</span> #build</a><a class="sub" href="REQ-027.html"><span class="mono">REQ-027</span> #namecard<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-023.html"><span class="mono">REQ-023</span> #organize</a><a class="sub" href="REQ-022.html"><span class="mono">REQ-022</span> #general<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a></nav>
+<div class="foot"><span class="dot">●</span> 테스트 없는 인수 기준이 있는 요구</div></aside>
+<main class="main">
+<section id="req">
+<nav class="crumb" aria-label="위치"><a href="REQ-001.html">요구</a> › #schedule › <a href="#REQ-034">REQ-034</a></nav>
+<div class="title-row"><h1 id="REQ-034"><span class="id">REQ-034</span> 일정 표 기록·백필·당일 리마인드</h1><span class="chip ok">v1.8 통과</span></div>
+<div class="chips" style="margin-top:8px"><span class="chip info">#schedule</span><span class="chip">기능</span><span class="chip">필수</span><span class="chip ok">구현됨</span><span class="chip ok">검토: 확인</span></div>
+<p class="lede">확정된 약속은 브리지가 직접 <code>70-Life/Schedule.md</code> 표 끝에 한 번만 추가한다. <code>!sync</code>는 웹에서 확정한 약속과 막힌 시간을 모두 가져온다. 매일 08:00 오늘 약속이 있으면 알린다.</p>
+<div class="chmeta">일반 대화 일정 등록·조회와 &#x27;약속을 잡아요&#x27; 연동(<code>!accept</code>·<code>!decline</code>·<code>!sync</code>·<code>!check</code>·<code>!busy</code>) · 모델 sonnet · 쓰기 <code>VAULT_PATH</code> · 명령 <code>!accept</code> <code>!decline</code> <code>!sync</code> <code>!check</code> <code>!busy</code> <code>!free</code> · 연동 &#x27;약속을 잡아요&#x27;(Supabase PostgREST) <a href="https://invitation-delta-ten.vercel.app/" target="_blank" rel="noopener" title="서비스">↗</a> · Google Calendar API · <a href="system-channels.html#CH-07">CH-07</a></div>
+<div class="card" style="margin-top:12px"><div class="part">이 요구에서 이어지는 것</div><div class="flow" aria-label="이 요구에서 이어지는 것"><div class="step"><div class="k">기능</div><div class="v">1</div><div class="s">이행 동작 2개</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">인수 기준</div><div class="v">4</div><div class="s">4개 모두 테스트 있음</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">결정적 테스트</div><div class="v">10</div><div class="s">v1.8 10/10 통과</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">행동 평가</div><div class="v">0</div><div class="s">걸린 위험 없음</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">결함</div><div class="v">0</div><div class="s">없음</div></div></div></div>
+</section>
+<section id="req-body" class="card"><h2>요구 문장과 규칙</h2>
+<dl class="kv">
+<dt>요구 문장</dt><dd>시스템은 확정 약속을 모델 없이 표의 마지막에 append해야 한다. 행 끝 주석 마커(공백 구분)로 같은 약속이 두 번 쌓이지 않게 해야 한다. <code>!sync</code>는 내 host_id의 확정·완료 약속을 모두 가져와 새 행만 더하고 REQ-037의 외부 막힘도 대조해야 한다. <code>!sync</code> 뒤에는 캘린더를 동기화해야 한다. 당일 리마인드는 표에서 오늘 날짜 행만 골라 보내야 하고, 없으면 보내지 않아야 한다. 표 파서는 서식 도구가 마커를 쪼개도 행을 잃지 않아야 한다. #schedule 에이전트는 표를 파일의 마지막 블록으로 유지해야 한다. 에이전트는 외부 서비스 마커를 수정하지 않고, 조회 중에는 쓰지 않아야 한다.</dd>
+<dt>근거</dt><dd>확정 사실의 기록을 모델에 맡기지 않는다. 값이 모두 정해져 있어 모델을 부를 이유도 없다. 마커 구분자로 <code>|</code>를 썼을 때 표 서식 도구가 주석을 세 칸으로 나눠 모든 행이 파싱에서 빠졌다(2026-08-08). 리마인드는 약속이 있는 날에만 보낸다. 매일 &quot;약속 없음&quot;을 보내면 읽지 않게 된다.</dd>
+<dt>사용 예</dt><dd>08:00에 &quot;⏰ 오늘의 약속 (2026-10-24) — 18:00 — <b>동아리</b> · 홍대&quot;가 전송된다. 약속이 없는 날은 아무것도 보내지 않는다.</dd>
+<dt>적용 범위</dt><dd>#schedule과 <code>70-Life/Schedule.md</code>. 이 표는 대화로 관리하는 일반 약속과 같은 표다.</dd>
+<dt>출처</dt><dd><div><a href="docs-sources.html#SRC-001">SRC-001</a> <code>README.md:273</code><div class="q">확정하면 <code>70-Life/Schedule.md</code> 표에 행이 하나 append된다 (브리지가 직접 쓴다 — 모델의 성실함에 기록을</div></div><div><a href="docs-sources.html#SRC-001">SRC-001</a> <code>README.md:322</code><div class="q"><b>행 끝 마커(<code>&lt;!-- invitation: id 날짜 슬롯 --&gt;</code>)의 구분자는 공백이다.</b> <code>|</code>를 쓰면 마크다운 표의 열</div></div><div><a href="docs-sources.html#SRC-001">SRC-001</a> <code>README.md:283</code><div class="q"><b>약속 당일 리마인드</b>: 매일 <b>08:00</b>(KST)에 <code>Schedule.md</code>에서 오늘 날짜 행을 골라 <code>#schedule</code>에 알린다</div></div></dd>
+
+<dt>도식</dt><dd><a class="dgl" href="architecture/direct-approval.sequence.html">direct 초대 승인 흐름</a><br><a class="dgl" href="architecture/group-status.lifecycle.html">초대 모임 상태 생명주기</a></dd>
+<dt>외부 인터페이스</dt><dd><a href="system-env.html#IF-05">IF-05</a> &#x27;약속을 잡아요&#x27;(Supabase PostgREST) <a href="https://invitation-delta-ten.vercel.app/" target="_blank" rel="noopener" title="서비스">↗</a></dd>
+<dt>상태</dt><dd><span class="chip ok">구현됨</span> <span class="chip ok">문서 근거</span> <span class="chip ok">검토: 확인</span> <span class="muted">2026-12-12</span></dd>
+
+</dl>
+<h3>세부 규칙 <span class="muted">소프트웨어 요구 5</span></h3><div class="tbl"><table class="t" style="min-width:63em"><colgroup><col style="width:4em"><col style="width:10em"><col style="width:9em"><col><col><col style="width:8em"><col style="width:12em"></colgroup><thead><tr><th>No.</th><th>ID</th><th>대상</th><th>규칙</th><th>예시</th><th>인수 기준</th><th>코드 위치</th></tr></thead><tbody><tr><td class="no">1</td><td class="idc"><span id="RULE-034-1">RULE-034-1</span></td><td>기록</td><td>파일이 없으면 머리말과 표 헤더를 만든다. 같은 (모임, 날짜, 슬롯) 마커가 있으면 건너뛴다(옛 <code>|</code> 형식 포함). 없으면 한 행을 append한다. 기록이 실패해도 확정은 되돌리지 않는다.</td><td><code>| 2026-10-24 | 저녁 | 동아리 | 홍대 | 약속을 잡아요 | 2026-10-17 | &lt;!-- invitation: &lt;id&gt; 2026-10-24 dinner --&gt;</code></td><td><a href="#AC-034-1">AC-034-1</a></td><td><div class="cref"><span title="export async function appendConfirmedAppointment({ groupId, name, date, slot, place }, now = new Date()) {">src/schedule-log.js:118</span> · <span title="return `&lt;!-- invitation: ${groupId} ${date} ${slot} --&gt;`;">src/schedule-log.js:34</span></div></td></tr><tr><td class="no">2</td><td class="idc"><span id="RULE-034-2">RULE-034-2</span></td><td>`!sync`</td><td>내 host_id의 confirmed·done이고 날짜가 있는 약속을 가져온다. 새 행만 세고, 중복은 알리지 않고 건너뛴다. 새로 가져온 약속이 없어도 캘린더 동기화는 실행한다.</td><td>&quot;📥 확정 약속 12건 중 2건을 새로 가져왔어요&quot;</td><td><a href="#AC-034-2">AC-034-2</a></td><td><div class="cref"><span title="export async function syncConfirmedAppointments(writeRow, api = client()) {">src/schedule-watch.js:89</span> · <span title="// 백필이 0건이어도 동기화한다">src/index.js:413</span></div></td></tr><tr><td class="no">3</td><td class="idc"><span id="RULE-034-3">RULE-034-3</span></td><td>표 파싱</td><td>날짜로 시작하는 6칸 이상의 행만 읽는다. 주석은 줄 어디에 있든 제거한다. 마커의 모임 ID를 행에 싣는다. 서식 도구가 마커를 쪼갠 행도 읽는다.</td><td>헤더·구분선·날짜가 깨진 행은 건너뛴다.</td><td><a href="#AC-034-3">AC-034-3</a></td><td><div class="cref"><span title="export function parseScheduleTable(markdown) {">src/schedule-remind.js:22</span></div></td></tr><tr><td class="no">4</td><td class="idc"><span id="RULE-034-4">RULE-034-4</span></td><td>리마인드</td><td>오늘(KST) 행만 골라 시간·약속·장소를 알린다. 장소가 하이픈이면 생략한다. 오늘 약속이 없거나 표가 없으면 보내지 않는다.</td><td>&quot;⏰ <b>오늘의 약속</b> (2026-10-24)&quot;</td><td><a href="#AC-034-4">AC-034-4</a></td><td><div class="cref"><span title="export async function sendScheduleReminder(client, options = {}) {">src/schedule-remind.js:82</span> · <span title="export function formatReminder(rows, today) {">src/schedule-remind.js:67</span></div></td></tr><tr><td class="no">5</td><td class="idc"><span id="RULE-034-5">RULE-034-5</span></td><td>에이전트 규칙</td><td>#schedule 에이전트는 표를 파일의 마지막 블록으로 둔다. 브리지가 쓴 행의 마커는 수정하지 않는다. 약속을 잡아요 행의 날짜·시간은 바꾸지 않는다. 조회 중에는 쓰지 않는다.</td><td>&quot;이번 주에 뭐 있지?&quot;는 읽기만 한다.</td><td><span class="muted">—</span></td><td><div class="cref"><span title="so the table MUST stay the last block of the file.">src/agent.js:334</span></div></td></tr></tbody></table></div>
+<p class="muted"><a href="matrix.html#m-REQ-034">추적 매트릭스에서 보기</a></p>
+</section>
+<section id="req-fns" class="card"><h2>이 요구를 이행하는 기능 <span class="muted">1</span></h2>
+<div class="mini"><div class="h"><a href="FN-SCHED-03.html" class="mono">FN-SCHED-03</a><b>일정 표 기록·백필·리마인드</b><span class="chip ok">구현됨</span><span class="muted">동작 2 · <code>src/index.js</code> <code>src/schedule-remind.js</code></span></div>
+<div class="s">확정 약속을 표에 한 번만 쓰고, <code>!sync</code>로 백필하며, 매일 아침 오늘 약속을 알린다.</div><div class="s muted">기능에 적힌 테스트 10 · 이 요구의 기준에 걸린 테스트 10 · 그중 기능 목록에 없는 것 0</div></div>
+</section>
+<section id="req-acs" class="card"><h2>인수 기준과 테스트 <span class="muted">4</span></h2>
+<div class="tbl"><table class="t" style="min-width:49em"><colgroup><col style="width:4em"><col style="width:10em"><col><col style="width:7em"><col></colgroup><thead><tr><th>No.</th><th>ID</th><th>판정 문장</th><th>검증 방법</th><th>테스트</th></tr></thead><tbody><tr><td class="no">1</td><td class="idc"><span id="AC-034-1">AC-034-1</span></td><td>확정 약속은 표 마지막에 append되어야 한다. 같은 약속은 두 번 쌓이지 않아야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-SCHED-append.html">TST-SCHED-append</a> 일정 표 기록: 확정 약속은 표 끝에 붙고 같은 약속은 두 번 쌓이지 않는다<div class="q">확정 약속은 표 마지막에 append되고 같은 약속은 두 번 쌓이지 않는다 <code>test/invitation.test.js</code></div></div></td></tr><tr><td class="no">2</td><td class="idc"><span id="AC-034-2">AC-034-2</span></td><td>확정 약속 조회는 내 host_id의 confirmed·done 중 날짜 있는 행만 가져와야 한다. 백필은 새 행만 세고 중복은 알리지 않고 건너뛰어야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-SCHED-confirmed.html">TST-SCHED-confirmed</a> !sync 백필: 내 host_id의 확정·완료 약속만 날짜 있는 행으로 가져온다<div class="q">confirmedAppointments는 내 host_id의 confirmed·done만 가져오고 날짜 없는 행을 버린다 <code>test/invitation.test.js</code></div></div><div><a href="TST-SCHED-sync.html">TST-SCHED-sync</a> !sync 백필: 새 행만 세고 이미 있는 약속은 조용히 건너뛴다<div class="q">syncConfirmedAppointments는 새 행만 세고 중복은 조용히 건너뛴다 <code>test/invitation.test.js</code></div></div></td></tr><tr><td class="no">3</td><td class="idc"><span id="AC-034-3">AC-034-3</span></td><td>표 파서는 새 11열 스키마와 옛 6열 행을 읽고 마커의 groupId를 실어야 한다. 서식 도구가 마커를 쪼개도 행을 잃지 않아야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-SCHED-table.html">TST-SCHED-table</a> 일정 표 파싱: 데이터 행만 뽑고 마커·헤더·깨진 행은 버린다<div class="q">parseScheduleTable은 데이터 행만 뽑고 마커·헤더·깨진 행을 버린다 <code>test/schedule-remind.test.js</code></div></div><div><a href="TST-SCHED-table-v2.html">TST-SCHED-table-v2</a> 일정 표 파싱: 새 11열 스키마의 범위·분류·블록·설명을 읽는다<div class="q">parseScheduleTable은 새 11열 스키마의 범위·분류·블록·설명을 읽는다 <code>test/schedule-remind.test.js</code></div></div><div><a href="TST-SCHED-table-marker.html">TST-SCHED-table-marker</a> 일정 표 파싱: 행 끝 마커의 모임 ID를 행에 싣는다<div class="q">parseScheduleTable은 invitation 마커의 groupId를 행에 싣는다 <code>test/schedule-remind.test.js</code></div></div><div><a href="TST-SCHED-table-split.html">TST-SCHED-table-split</a> 일정 표 파싱: 서식 도구가 마커를 여러 칸으로 쪼개도 행을 잃지 않는다<div class="q">표 서식 도구가 마커를 여러 칸으로 쪼개도 행을 잃지 않는다 <code>test/schedule-remind.test.js</code></div></div></td></tr><tr><td class="no">4</td><td class="idc"><span id="AC-034-4">AC-034-4</span></td><td>리마인드는 오늘 약속만 보내야 한다. 약속이 없는 날과 표가 없을 때는 보내지 않아야 한다. 하이픈 장소는 생략해야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-SCHED-remind-today.html">TST-SCHED-remind-today</a> 약속 리마인드: 오늘 약속만 보내고 없는 날은 침묵한다<div class="q">sendScheduleReminder는 오늘 약속만 보내고, 없는 날은 침묵한다 <code>test/schedule-remind.test.js</code></div></div><div><a href="TST-SCHED-remind-nofile.html">TST-SCHED-remind-nofile</a> 약속 리마인드: 일정 표가 없으면 보내지 않는다<div class="q">sendScheduleReminder는 Schedule.md가 없으면 보내지 않는다 <code>test/schedule-remind.test.js</code></div></div><div><a href="TST-SCHED-remind-place.html">TST-SCHED-remind-place</a> 약속 리마인드: 만날 곳이 하이픈이면 생략한다<div class="q">formatReminder는 만날 곳이 하이픈이면 생략한다 <code>test/schedule-remind.test.js</code></div></div></td></tr></tbody></table></div>
+<h3 id="req-editions">버전별 결과</h3><div class="legend"><span><span class="mk ok">●</span> 연결 테스트 전부 통과</span><span><span class="mk warn">◐</span> 일부 테스트만 그 버전에 있음</span><span><span class="mk bad">✕</span> 실패한 테스트 있음</span><span><span class="mk none">–</span> 그 버전에 테스트 없음</span></div><div class="legend"><span><span class="mk warn">◆</span> 이 요구의 결함이 처음 실린 버전</span></div>
+<div class="tbl"><table class="t"><thead><tr><th>인수 기준</th><th>테스트</th><th>위험</th><th class="n">v1.0</th><th class="n">v1.1</th><th class="n">v1.2</th><th class="n">v1.3</th><th class="n">v1.4</th><th class="n">v1.5</th><th class="n">v1.6</th><th class="n">v1.7</th><th class="n">v1.8</th></tr></thead><tbody><tr><td class="idc"><a href="#AC-034-1">AC-034-1</a></td><td class="n">1</td><td><span class="muted">—</span></td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc"><a href="#AC-034-2">AC-034-2</a></td><td class="n">2</td><td><span class="muted">—</span></td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc"><a href="#AC-034-3">AC-034-3</a></td><td class="n">4</td><td><span class="muted">—</span></td><td class="mk warn" title="v1.0 · 2026-11-01">◐</td><td class="mk warn" title="v1.1 · 2026-12-09">◐</td><td class="mk warn" title="v1.2 · 2026-12-09">◐</td><td class="mk warn" title="v1.3 · 2026-12-12">◐</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc"><a href="#AC-034-4">AC-034-4</a></td><td class="n">3</td><td><span class="muted">—</span></td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc">결함</td><td></td><td></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td></tr></tbody></table></div>
+<p class="muted">각 칸은 지금 기준에 걸린 테스트가 그 버전에서 어떻게 끝났는지다. 비교 기록(실제값·기대값)은 테스트 화면에 있다.</p>
+</section>
+<section id="req-history" class="card"><h2>이력</h2><div class="hist"><div class="mono">v1.0 · 11-01</div><div>테스트 9건으로 시작했다. 9건 통과.</div><div class="mono">v1.1 ~ v1.3</div><div class="muted">이 요구의 테스트 결과에 변화가 없다.</div><div class="mono">v1.4 · 12-12</div><div>테스트 9 → 10건.</div><div class="mono">v1.5 ~ v1.8</div><div class="muted">이 요구의 테스트 결과에 변화가 없다.</div></div></section>
+<section id="req-gaps" class="card"><h2>결함 <span class="muted">0</span></h2><p class="muted">없다.</p></section>
+<div class="foot-ver mono">BRIDGE-SRS-001 v1.46 · 2026-12-13</div>
+</main>
+</div></body></html>

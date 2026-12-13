@@ -1,0 +1,197 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<title>REQ-035 구글 캘린더 일방통행 동기화 · Tia-tya Bridge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F6F3;color:#1B1B1A;font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#2452C7;text-decoration:none}a:hover{color:#163A99;text-decoration:underline}
+code,pre,.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
+.top{background:#FFFFFF;border-bottom:1px solid #E3E2DD;padding:0 24px;position:sticky;top:0;z-index:5}
+.top-in{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
+.brand{font-weight:600;color:#1B1B1A;font-size:15px}
+.menu{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.menu a{padding:6px 10px;border-radius:6px;color:#4A4A47}
+.menu a:hover{background:#F6F6F3;text-decoration:none}
+.menu a[aria-current]{background:#EEF2FC;color:#1F46AD;font-weight:500}
+.menu .sep{width:1px;height:20px;background:#E3E2DD;margin:0 6px}
+.grow{flex:1 1 120px}
+.search{display:flex;align-items:center;gap:8px;border:1px solid #D6D5CF;border-radius:8px;padding:0 10px;height:36px;background:#FFFFFF;min-width:240px;margin:0}
+.search input{border:0;outline:0;flex:1;font:inherit;background:transparent;color:#1B1B1A}
+.sr{position:absolute;left:-9999px}
+.badge{font-size:12px;color:#5C5B57;border:1px solid #D6D5CF;border-radius:6px;padding:4px 8px}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 24px 48px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.toc{flex:1 1 220px;max-width:240px;background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;padding:10px 8px 12px;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.toc .head{padding:4px 10px 8px;border-bottom:1px solid #EFEEEA}
+.toc .head b{display:block;font-weight:600}
+.toc .ver{font-size:12px;color:#5C5B57}
+.toc .grp{padding:10px 10px 2px;font-size:12px;color:#5C5B57;font-weight:500}
+.toc a{display:block;padding:5px 10px;border-radius:6px;color:#1B1B1A;font-size:13px}
+.toc a.sub{padding-left:22px;color:#4A4A47;font-size:12.5px}
+.toc a:hover{background:#F6F6F3;text-decoration:none}
+.toc .foot{padding:10px 10px 0;margin-top:8px;border-top:1px solid #EFEEEA;font-size:12px;color:#5C5B57}
+.main{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.crumb{font-size:13px;color:#5C5B57}
+.title-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+h1{margin:0;font-size:24px;font-weight:600}
+h1 .id{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:18px;color:#5C5B57}
+.lede{margin:8px 0 0;color:#3D3C39;max-width:820px}
+.card{background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;padding:16px 20px}
+.card>h2{margin:0 0 10px;font-size:16px;font-weight:600}
+h3{margin:18px 0 8px;font-size:14px;font-weight:600}
+p{margin:8px 0}
+.part{font-size:12px;font-weight:600;color:#5C5B57;letter-spacing:.04em;margin-top:8px}
+.chip{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:500;white-space:nowrap;background:#EFEEEA;color:#3D3C39}
+.chip.ok{background:#E6F4EC;color:#16653E}
+.chip.bad{background:#FDE8E4;color:#A3290F}
+.chip.warn{background:#FDF1E2;color:#8A4308}
+.chip.info{background:#EEF2FC;color:#1F46AD}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.muted{color:#6B6A66}
+.tbl{overflow-x:auto;margin:8px 0}
+table.t{width:100%;border-collapse:separate;border-spacing:0;background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;overflow:clip}
+.t th,.t td{padding:8px 10px;border-bottom:1px solid #EFEEEA;vertical-align:top;text-align:left;font-weight:400}
+.t thead th{font-size:12px;font-weight:500;color:#5C5B57;background:#FAFAF8;border-bottom:1px solid #E3E2DD}
+.t tbody tr:last-child td{border-bottom:0}
+dl.kv{display:grid;grid-template-columns:10em 1fr;gap:10px 16px;margin:0}
+dl.kv dt{font-weight:500;color:#3D3C39}
+dl.kv dd{margin:0}
+details.fold{border:1px solid #E3E2DD;border-radius:10px;margin:8px 0;background:#FFFFFF}
+details.fold>summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+details.fold>.body{padding:0 14px 12px}
+.foot-ver{font-size:12px;color:#5C5B57;padding:8px 0}
+@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}}
+
+.rid{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6A66}
+.cref{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B6A66;margin-top:4px;word-break:break-all}
+.q{color:#4A4A47;font-size:13px;border-left:3px solid #E3E2DD;padding-left:10px;margin-top:4px}
+.q.warn{border-color:#E8A653}
+.t td.no,.t th.no{color:#6B6A66;font-variant-numeric:tabular-nums;width:3.2em}
+td.idc,td.id{white-space:nowrap}
+.t tr.hl>td,.t tbody.hl>tr>td{background:#FFF8EC}
+.grp-tbl>tbody+tbody>tr:first-child>td{border-top:2px solid #E3E2DD}
+.grp-tbl td.acc>div{color:#4A4A47;font-size:13px;margin-top:4px}
+.chip.zero{opacity:.35}.chip b{margin-left:5px;font-weight:600}
+.axrow{display:grid;grid-template-columns:9.5em 1fr;gap:12px;align-items:baseline;padding:4px 0}
+.axrow>.chip{justify-self:start}
+.axchips{display:flex;flex-wrap:wrap;gap:4px}
+.warnt{color:#8A4308;font-weight:500}
+.cmds{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.chmeta{font-size:13px;color:#3D3C39;margin-top:8px}
+.kindfilter{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.kindfilter button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid #D6D5CF;border-radius:999px;background:#FFFFFF;color:#3D3C39;cursor:pointer}
+.kindfilter button.on{border-color:#2452C7;background:#EEF2FC;color:#1F46AD;font-weight:500}
+.sig{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:8px}
+.sig li{display:flex;gap:10px;align-items:baseline}
+.note{border-left:3px solid #E8A653;padding:4px 12px;margin:8px 0;background:#FFF8EC}
+.kpis{display:flex;flex-wrap:wrap;gap:10px}
+.kpi{flex:1 1 120px;border:1px solid #E3E2DD;border-radius:10px;background:#FFFFFF;padding:10px 14px}
+.kpi .k{font-size:12px;color:#5C5B57}.kpi .v{font-size:22px;font-weight:600;line-height:1.3}
+.kpi.warn{border-left:4px solid #E8A653}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.flow .step{flex:1 1 130px;border:1px solid #E3E2DD;border-radius:10px;padding:10px 12px;background:#FFFFFF}
+.flow .step .k{font-size:12px;color:#5C5B57}.flow .step .v{font-size:20px;font-weight:600}
+.flow .step .s{font-size:12.5px;color:#3D3C39}
+.flow .arr{align-self:center;color:#6B6A66}
+.toc .sgrp{padding:8px 10px 2px;font-size:12px;color:#3D3C39;font-weight:500}
+.toc a[aria-current]{background:#EEF2FC;color:#1F46AD;font-weight:500}
+.toc .dot{color:#C26A12;margin-left:4px}
+.mini{border:1px solid #E3E2DD;border-radius:10px;padding:10px 14px;margin:8px 0}
+.mini .h{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.mini .s{font-size:13px;color:#3D3C39;margin-top:4px}
+td.mk{text-align:center;white-space:nowrap;font-size:13px}
+.mk.ok{color:#16653E}.mk.bad{color:#A3290F}.mk.warn{color:#8A4308}.mk.none{color:#9A9993}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:#5C5B57}
+.hist{display:grid;grid-template-columns:7em 1fr;gap:6px 14px;font-size:13.5px}
+pre.src{margin:8px 0;background:#FAFAF8;border:1px solid #E3E2DD;border-radius:8px;padding:8px 0;overflow-x:auto;font-size:12.5px;line-height:1.55}
+pre.src span{display:block;padding:0 12px;white-space:pre}
+pre.src span.as{background:#FDF6D8}
+pre.src i{display:inline-block;width:3.2em;color:#9A9993;font-style:normal;user-select:none}
+div.ev{display:grid;gap:4px;font-size:12.5px}
+div.ev>div{display:grid;grid-template-columns:7.5em 1fr;gap:6px;align-items:baseline}
+div.ev .m{font-family:'IBM Plex Mono',monospace;color:#5C5B57}
+div.ev code.ev{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+div.ev .vs{color:#5C5B57;margin:0 4px}
+.results a{display:grid;grid-template-columns:minmax(9em,auto) 1fr auto;gap:12px;padding:8px 10px;border-bottom:1px solid #EFEEEA;color:#1B1B1A}
+.results a:hover{background:#F6F6F3;text-decoration:none}
+.results b{font-family:'IBM Plex Mono',monospace;font-weight:500;color:#2452C7;font-size:13px}
+.results .sn{display:block;font-size:12.5px;color:#5C5B57}
+.results .kd{font-size:12px;color:#5C5B57;white-space:nowrap}
+mark.hit{background:#FDE68A;color:inherit;border-radius:2px}
+figure{margin:12px 0;border:1px solid #E3E2DD;border-radius:10px;padding:14px;background:#FFFFFF}
+figure h3{margin:0 0 8px}
+figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
+.dgwrap{overflow-x:auto}
+.dg{display:block;width:100%;min-width:760px;height:auto}
+.dg text{font-family:'IBM Plex Sans KR',system-ui,sans-serif}
+.dg-group{fill:none;stroke:#D6D5CF;stroke-dasharray:4 4}
+.dg-glabel{font-size:12px;font-weight:600;fill:#6B6A66}
+.dg-box{fill:#FAFAF8;stroke:#D6D5CF;stroke-width:1.2}
+.dg-n.focus .dg-box{fill:#EEF2FC;stroke:#2452C7;stroke-width:2}
+.dg-n.tone-ok>.dg-box{fill:#E6F4EC;stroke:#9FD1B3}
+.dg-n.tone-warn>.dg-box{fill:#FDF1E2;stroke:#F0C58C}
+.dg-n.tone-crit>.dg-box{fill:#FDE8E4;stroke:#F0A897}
+.dg-n.tone-ok>.dg-t{fill:#16653E}.dg-n.tone-warn>.dg-t{fill:#8A4308}.dg-n.tone-crit>.dg-t{fill:#A3290F}
+.dg-n.tone-card>.dg-box{fill:#FFFFFF}
+.dg-n.tone-step>.dg-box{fill:#FFFFFF;stroke:#2452C7;stroke-width:1.6}
+.dg a:hover .dg-box{stroke:#2452C7}
+.dg-t{font-size:13.5px;font-weight:600;fill:#1B1B1A}
+.dg-s{font-size:12px;fill:#3D3C39}
+.dg-edge{fill:none;stroke:#6B6A66;stroke-width:1.4}
+.dg-edge.dashed{stroke-dasharray:5 4}
+.dg-head{fill:#6B6A66}
+.dg-el{font-size:11.5px;fill:#3D3C39;paint-order:stroke;stroke:#FFFFFF;stroke-width:4px;stroke-linejoin:round}
+</style>
+</head><body>
+<header class="top"><div class="top-in">
+<a class="brand" href="index.html">Tia-tya Bridge</a>
+<nav class="menu" aria-label="주요 보기"><a href="REQ-001.html" aria-current="page">요구</a><a href="matrix.html">추적 매트릭스</a><a href="plan.html">계획</a><a href="risk.html">위험</a><a href="gaps.html">결함</a><a href="eval.html">행동 평가</a><a href="versions.html">버전</a><span class="sep" aria-hidden="true"></span><a href="system.html">시스템</a><a href="docs.html">문서</a></nav>
+<div class="grow"></div>
+<form class="search" action="search.html" role="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A66" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><label class="sr" for="q">검색</label><input id="q" name="q" placeholder="REQ-001, FN-GUARD-01, GAP-08"></form>
+<span class="badge mono" title="마지막 테스트 결과 보고서 판">기준 v1.8 · 12-13</span>
+</div></header>
+<div class="wrap">
+<aside class="toc" aria-label="요구 목록"><div class="head"><b>요구 36</b><div class="ver mono">기준 156 · 테스트 290</div></div><nav><div class="grp">공통 · 요구 15</div><div class="sgrp">요청 처리</div><a class="sub" href="REQ-004.html"><span class="mono">REQ-004</span> 허용 사용자·중복 방지·차례 처리<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-005.html"><span class="mono">REQ-005</span> 대화 세션 이어가기와 리셋<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-006.html"><span class="mono">REQ-006</span> 되물음을 기억했다가 이어서 처리</a><a class="sub" href="REQ-007.html"><span class="mono">REQ-007</span> 답변 전달과 저장 문서 표시<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-008.html"><span class="mono">REQ-008</span> 모델 공급자 선택<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><div class="sgrp">쓰기 경계</div><a class="sub" href="REQ-001.html"><span class="mono">REQ-001</span> 채널별 쓰기 경계</a><a class="sub" href="REQ-002.html"><span class="mono">REQ-002</span> 폴더 트리 변경 승인</a><div class="sgrp">기록·통계</div><a class="sub" href="REQ-009.html"><span class="mono">REQ-009</span> 요청·명령·피드백 기록<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-010.html"><span class="mono">REQ-010</span> `!stats` 사용 통계</a><a class="sub" href="REQ-011.html"><span class="mono">REQ-011</span> `!improve` 개선 리포트<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><div class="sgrp">운영</div><a class="sub" href="REQ-012.html"><span class="mono">REQ-012</span> 오류를 다음 행동으로 안내</a><a class="sub" href="REQ-013.html"><span class="mono">REQ-013</span> 기동 시 예약 채널 점검</a><div class="sgrp">예약 작업</div><a class="sub" href="REQ-015.html"><span class="mono">REQ-015</span> 주간 다이제스트<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-016.html"><span class="mono">REQ-016</span> 예약 작업의 시각 규칙<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><div class="sgrp">문서 검사</div><a class="sub" href="REQ-003.html"><span class="mono">REQ-003</span> 문서 드리프트를 테스트가 잡는다</a><div class="grp">채널 · 요구 21</div><a class="sub" href="REQ-017.html"><span class="mono">REQ-017</span> #translate</a><a class="sub" href="REQ-018.html"><span class="mono">REQ-018</span> #translate</a><a class="sub" href="REQ-019.html"><span class="mono">REQ-019</span> #translate</a><a class="sub" href="REQ-020.html"><span class="mono">REQ-020</span> #translate</a><a class="sub" href="REQ-021.html"><span class="mono">REQ-021</span> #translate<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-032.html"><span class="mono">REQ-032</span> #schedule</a><a class="sub" href="REQ-033.html"><span class="mono">REQ-033</span> #schedule</a><a class="sub" href="REQ-034.html"><span class="mono">REQ-034</span> #schedule</a><a class="sub" href="REQ-035.html" aria-current="page"><span class="mono">REQ-035</span> #schedule</a><a class="sub" href="REQ-036.html"><span class="mono">REQ-036</span> #schedule</a><a class="sub" href="REQ-037.html"><span class="mono">REQ-037</span> #schedule</a><a class="sub" href="REQ-030.html"><span class="mono">REQ-030</span> #recipe</a><a class="sub" href="REQ-031.html"><span class="mono">REQ-031</span> #recipe</a><a class="sub" href="REQ-024.html"><span class="mono">REQ-024</span> #career</a><a class="sub" href="REQ-025.html"><span class="mono">REQ-025</span> #career</a><a class="sub" href="REQ-026.html"><span class="mono">REQ-026</span> #career</a><a class="sub" href="REQ-029.html"><span class="mono">REQ-029</span> #inventory</a><a class="sub" href="REQ-028.html"><span class="mono">REQ-028</span> #build</a><a class="sub" href="REQ-027.html"><span class="mono">REQ-027</span> #namecard<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-023.html"><span class="mono">REQ-023</span> #organize</a><a class="sub" href="REQ-022.html"><span class="mono">REQ-022</span> #general<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a></nav>
+<div class="foot"><span class="dot">●</span> 테스트 없는 인수 기준이 있는 요구</div></aside>
+<main class="main">
+<section id="req">
+<nav class="crumb" aria-label="위치"><a href="REQ-001.html">요구</a> › #schedule › <a href="#REQ-035">REQ-035</a></nav>
+<div class="title-row"><h1 id="REQ-035"><span class="id">REQ-035</span> 구글 캘린더 일방통행 동기화</h1><span class="chip ok">v1.8 통과</span></div>
+<div class="chips" style="margin-top:8px"><span class="chip info">#schedule</span><span class="chip">인터페이스</span><span class="chip">권장</span><span class="chip ok">구현됨</span><span class="chip ok">검토: 확인</span></div>
+<p class="lede">5분마다 일정 표와 기본 구글 캘린더의 Tia-tya 관리 이벤트를 비교해 맞춘다. 숨은 관리 표식이 없는 수동 일정은 조회·수정·삭제하지 않는다. 표에서 일정을 하나도 읽지 못하면 관리 이벤트를 지우지 않고 멈춘다.</p>
+<div class="chmeta">일반 대화 일정 등록·조회와 &#x27;약속을 잡아요&#x27; 연동(<code>!accept</code>·<code>!decline</code>·<code>!sync</code>·<code>!check</code>·<code>!busy</code>) · 모델 sonnet · 쓰기 <code>VAULT_PATH</code> · 명령 <code>!accept</code> <code>!decline</code> <code>!sync</code> <code>!check</code> <code>!busy</code> <code>!free</code> · 연동 &#x27;약속을 잡아요&#x27;(Supabase PostgREST) <a href="https://invitation-delta-ten.vercel.app/" target="_blank" rel="noopener" title="서비스">↗</a> · Google Calendar API · <a href="system-channels.html#CH-07">CH-07</a></div>
+<div class="card" style="margin-top:12px"><div class="part">이 요구에서 이어지는 것</div><div class="flow" aria-label="이 요구에서 이어지는 것"><div class="step"><div class="k">기능</div><div class="v">1</div><div class="s">이행 동작 1개</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">인수 기준</div><div class="v">6</div><div class="s">6개 모두 테스트 있음</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">결정적 테스트</div><div class="v">25</div><div class="s">v1.8 25/25 통과</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">행동 평가</div><div class="v">0</div><div class="s">걸린 위험 없음</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">결함</div><div class="v">0</div><div class="s">없음</div></div></div></div>
+</section>
+<section id="req-body" class="card"><h2>요구 문장과 규칙</h2>
+<dl class="kv">
+<dt>요구 문장</dt><dd>시스템은 <code>GCAL_*</code>이 설정되었을 때 5분마다, <code>!accept</code>·<code>!sync</code>·<code>!busy</code>·<code>!free</code> 직후와 자연어 일정 저장 직후에 표와 사용자 기본 캘린더의 Tia-tya 관리 이벤트를 비교해야 한다. 브리지는 생성 이벤트에 <code>managedBy=tiatya-schedule</code> 표식을 붙이고, 같은 표식이 있는 이벤트만 실제 집합으로 조회해야 한다. 표식 없는 수동 일정은 insert·update·delete 판정에서 제외해야 한다. 표와 관리 이벤트는 같은 날짜 창(과거 30일·미래 365일)에서 읽어야 한다. 이벤트 ID는 행에서 결정론적으로 만들어야 하며 외부 막힘 행은 외부 ID를 기준으로 유지해야 한다. 시작·종료·제목·분류 색상은 일정 표 규칙으로 정해야 한다. 기대가 0건인데 관리 이벤트가 있으면 원칙적으로 아무것도 하지 않고 알려야 하되, REQ-037 대조가 마지막 외부 막힘 행을 의도적으로 지운 경우에는 해당 관리 이벤트 삭제를 허용해야 한다. 동기화는 겹쳐 실행되지 않아야 한다. 인증 오류는 복구될 때까지 한 번만 알려야 하고, 할당량 초과는 인증 오류로 세지 않아야 한다.</dd>
+<dt>근거</dt><dd>개인 일정과 부부 공용 일정을 한 기본 캘린더에서 보되, 사용자가 직접 만든 일정은 브리지가 소유하지 않는다. 숨은 관리 표식으로 브리지 이벤트만 골라 상태 없이 diff하면 중간 실패는 다음 폴링에서 수렴하고 웹에서 취소한 약속도 정리할 수 있다. 헤드리스 서버라 기존 서비스 계정 인증은 유지한다. 2026-08-08 표 파싱 실패로 전용 캘린더 이벤트 19건이 지워진 뒤 넣은 0건 안전장치와 실행 겹침 방지도 유지한다.</dd>
+<dt>사용 예</dt><dd>표에 개인 <code>19:00 병원</code>을 넣으면 5분 안에 기본 캘린더에 라벤더 일정이 생긴다. 같은 캘린더에 사용자가 직접 만든 일정은 그대로 남는다.</dd>
+<dt>적용 범위</dt><dd>사용자 기본 구글 캘린더의 Tia-tya 관리 이벤트. 원본은 DB와 표이고 캘린더는 사본이다. 표식 없는 수동 일정과 캘린더 오류는 각각 보호되며 <code>!accept</code> 등 다른 기능에 영향을 주지 않는다.</dd>
+<dt>출처</dt><dd><div><a href="docs-sources.html#SRC-001">SRC-001</a> <code>README.md:300</code><div class="q"><b>인증은 서비스 계정</b> (OAuth 아님): 헤드리스 서버라 브라우저 동의가 불가능하고, 테스트 상태 OAuth 앱은</div></div><div><a href="docs-sources.html#SRC-001">SRC-001</a> <code>README.md:318</code><div class="q"><b>표에서 약속을 하나도 못 읽으면 동기화를 멈추고 알린다.</b> &quot;약속이 전부 없어졌다&quot;보다 &quot;표가 깨졌다&quot;가</div></div><div><a href="docs-sources.html#SRC-001">SRC-001</a> <code>README.md:320</code><div class="q"><b>동기화는 겹쳐 돌지 않는다.</b> 뒤에 온 요청은 앞이 끝난 뒤 한 번 더 돈다(합쳐서 한 번). &quot;기대에 없는</div></div></dd>
+
+<dt>도식</dt><dd><a class="dgl" href="architecture/direct-approval.sequence.html">direct 초대 승인 흐름</a><br><a class="dgl" href="architecture/group-status.lifecycle.html">초대 모임 상태 생명주기</a><br><a class="dgl" href="architecture/manual-schedule.sequence.html">Discord 일반 일정 등록 흐름</a><br><a class="dgl" href="architecture/tia-tya-runtime.architecture.html">Tia-tya 전체 런타임 구조</a></dd>
+<dt>외부 인터페이스</dt><dd><a href="system-env.html#IF-06">IF-06</a> Google Calendar API</dd>
+<dt>상태</dt><dd><span class="chip ok">구현됨</span> <span class="chip ok">문서 근거</span> <span class="chip ok">검토: 확인</span> <span class="muted">2026-12-12</span></dd>
+
+</dl>
+<h3>세부 규칙 <span class="muted">소프트웨어 요구 6</span></h3><div class="tbl"><table class="t" style="min-width:63em"><colgroup><col style="width:4em"><col style="width:10em"><col style="width:9em"><col><col><col style="width:8em"><col style="width:12em"></colgroup><thead><tr><th>No.</th><th>ID</th><th>대상</th><th>규칙</th><th>예시</th><th>인수 기준</th><th>코드 위치</th></tr></thead><tbody><tr><td class="no">1</td><td class="idc"><span id="RULE-035-1">RULE-035-1</span></td><td>비교와 반영</td><td>표와 관리 이벤트는 같은 날짜에서 만든 창으로 읽는다. 보낸 필드(제목·장소·설명·색·시작·끝)만 비교해 insert·update·delete로 나눈다. 표식 없는 수동 일정은 diff에서도 다시 제외한다. 한 건의 실패가 나머지를 막지 않도록 각각 반영한다.</td><td>구글이 붙인 부가 필드가 달라도 update로 잡지 않고, 직접 만든 일정은 remove로 잡지 않는다.</td><td><a href="#AC-035-1">AC-035-1</a></td><td><div class="cref"><span title="export function diffEvents(expected, actual) {">src/gcal-sync.js:219</span> · <span title="export function eventChanged(expected, actual) {">src/gcal-sync.js:209</span> · <span title="export function syncWindow(now = new Date(), settings = config.gcal) {">src/gcal-sync.js:171</span></div></td></tr><tr><td class="no">2</td><td class="idc"><span id="RULE-035-2">RULE-035-2</span></td><td>이벤트 모양</td><td>ID는 약속을 잡아요 행이면 모임 ID로, 그 밖의 행이면 행 내용의 해시로 만든다. 점심은 12–14시, 저녁은 18–20시다. 시작·종료가 있으면 그 범위를 쓰고, 종료가 없으면 1시간, 읽을 수 없는 자유 텍스트는 종일 일정이다. 제목은 <code>시간 약속 (참석자)</code> 형식이며 숫자 시각은 4자리 접두어로 쓴다. 색은 개인·부부 공용의 분류로 정하고, 옛 6열 행만 출처 색상으로 호환한다. 장소가 하이픈이면 생략한다.</td><td>부부 공용 <code>18:00~19:00 신길역 → 여의도</code> + <code>여행·이동</code> → 공작색 이동 이벤트.</td><td><a href="#AC-035-2">AC-035-2</a></td><td><div class="cref"><span title="export function eventIdFor(row) {">src/gcal-sync.js:21</span> · <span title="export function eventTimeFor(row) {">src/gcal-sync.js:68</span> · <span title="export function timePrefixFor(time) {">src/gcal-sync.js:122</span> · <span title="export function eventColorIdFor(rowOrSource, settings = config.gcal) {">src/gcal-sync.js:130</span></div></td></tr><tr><td class="no">3</td><td class="idc"><span id="RULE-035-3">RULE-035-3</span></td><td>0건 안전장치</td><td>기대가 0건인데 캘린더에 일정이 있으면 아무것도 지우지 않고 #schedule에 알린다. 외부 막힘 대조가 의도적으로 마지막 행을 지운 경우만 예외다.</td><td>&quot;캘린더는 그대로 뒀어요.&quot;</td><td><a href="#AC-035-3">AC-035-3</a></td><td><div class="cref"><span title="if (expected.length === 0 &amp;&amp; actual.length &gt; 0 &amp;&amp; !options.allowEmpty) {">src/gcal-sync.js:281</span></div></td></tr><tr><td class="no">4</td><td class="idc"><span id="RULE-035-4">RULE-035-4</span></td><td>겹침 방지</td><td>실행 중인 동기화가 있으면 뒤 요청은 그 동기화가 끝난 뒤 한 번 더 실행한다. 뒤 요청이 여러 개여도 한 번으로 합친다.</td><td><code>!accept</code> 직후 동기화와 5분 폴링이 겹쳐도 서로의 이벤트를 지우지 않는다.</td><td><a href="#AC-035-4">AC-035-4</a></td><td><div class="cref"><span title="export function syncCalendar(channel, options = {}) {">src/gcal-sync.js:251</span></div></td></tr><tr><td class="no">5</td><td class="idc"><span id="RULE-035-5">RULE-035-5</span></td><td>오류 알림</td><td>인증 오류(캘린더 404 포함)는 복구될 때까지 한 번만 알리고, 동기화만 멈춘다. 이벤트 404·410은 정상으로 본다. 할당량 초과(403)는 인증 오류로 보지 않는다.</td><td>&quot;⚠️ 구글 캘린더 동기화를 멈췄어요: … (고쳐지면 자동으로 재개돼요)&quot;</td><td><a href="#AC-035-5">AC-035-5</a></td><td><div class="cref"><span title="let authFailureNotified = false;">src/gcal-sync.js:231</span> · <span title="export class GcalAuthError extends Error {}">src/gcal.js:50</span></div></td></tr><tr><td class="no">6</td><td class="idc"><span id="RULE-035-6">RULE-035-6</span></td><td>수동 이벤트 보호</td><td>브리지는 생성 이벤트에 숨은 관리 표식을 붙인다. Calendar API 목록 조회와 diff에서 이 표식이 있는 이벤트만 다루고, 기본 캘린더의 수동 이벤트는 알림 없이 그대로 둔다.</td><td>기본 캘린더에 직접 만든 <code>치과</code> 일정은 Schedule.md에 없어도 삭제되지 않는다.</td><td><a href="#AC-035-6">AC-035-6</a></td><td><div class="cref"><span title="async listEvents({ timeMin, timeMax } = {}) {">src/gcal.js:117</span> · <span title="extendedProperties: { private: { managedBy: &#x27;tiatya-schedule&#x27; } }">src/gcal-sync.js:155</span></div></td></tr></tbody></table></div>
+<p class="muted"><a href="matrix.html#m-REQ-035">추적 매트릭스에서 보기</a></p>
+</section>
+<section id="req-fns" class="card"><h2>이 요구를 이행하는 기능 <span class="muted">1</span></h2>
+<div class="mini"><div class="h"><a href="FN-SCHED-04.html" class="mono">FN-SCHED-04</a><b>구글 캘린더 동기화</b><span class="chip ok">구현됨</span><span class="muted">동작 1 · <code>src/gcal-sync.js</code></span></div>
+<div class="s">표와 기본 캘린더의 Tia-tya 관리 이벤트를 비교하고, 표식 없는 수동 일정을 보호한다.</div><div class="s muted">기능에 적힌 테스트 23 · 이 요구의 기준에 걸린 테스트 25 · 그중 기능 목록에 없는 것 2</div></div>
+</section>
+<section id="req-acs" class="card"><h2>인수 기준과 테스트 <span class="muted">6</span></h2>
+<div class="tbl"><table class="t" style="min-width:49em"><colgroup><col style="width:4em"><col style="width:10em"><col><col style="width:7em"><col></colgroup><thead><tr><th>No.</th><th>ID</th><th>판정 문장</th><th>검증 방법</th><th>테스트</th></tr></thead><tbody><tr><td class="no">1</td><td class="idc"><span id="AC-035-1">AC-035-1</span></td><td>diff는 insert/update/remove를 나누고 표식 없는 수동 일정을 제외해야 한다. 보낸 필드만 비교해야 한다. 날짜 창과 순간 창은 같은 날에서 만들어야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-SCHED-gcal-diff.html">TST-SCHED-gcal-diff</a> 캘린더 동기화: 추가·갱신·삭제를 나눈다<div class="q">diffEvents는 insert/update/remove를 나눈다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-managed-delete.html">TST-SCHED-gcal-managed-delete</a> 캘린더 동기화: 관리 표식이 있는 오래된 일정만 삭제한다<div class="q">diffEvents는 표식이 있는 오래된 Tia-tya 일정만 삭제한다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-changed.html">TST-SCHED-gcal-changed</a> 캘린더 동기화: 보낸 필드만 비교한다(구글이 붙인 부가 필드는 무시)<div class="q">eventChanged는 보낸 필드만 비교한다 (구글이 붙이는 부가 필드 무시) <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-window.html">TST-SCHED-gcal-window</a> 캘린더 동기화: 날짜 창과 시각 창을 같은 날에서 만든다<div class="q">syncWindow는 날짜 창과 순간 창을 같은 날에서 만든다 <code>test/gcal.test.js</code></div></div></td></tr><tr><td class="no">2</td><td class="idc"><span id="AC-035-2">AC-035-2</span></td><td>이벤트 ID는 결정론적이어야 하고 허용 문자만 써야 한다. 외부 막힘은 내용이 바뀌어도 같은 ID여야 한다. 시각 매핑·자정 넘김·제목 접두어·참석자·장소·색은 규칙대로여야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-SCHED-gcal-id.html">TST-SCHED-gcal-id</a> 캘린더 일정 모양: 일정 ID는 결정적이고 구글이 허용하는 문자만 쓴다<div class="q">eventIdFor는 결정론적이고 구글 허용 문자만 쓴다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-busy-id.html">TST-SCHED-gcal-busy-id</a> 캘린더 일정 ID: 외부 막힘의 날짜·메모가 바뀌어도 유지된다<div class="q">외부 막힌 일정 id는 날짜·메모가 바뀌어도 유지된다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-time.html">TST-SCHED-gcal-time</a> 캘린더 일정 모양: 슬롯·시각을 시간으로 바꾸고 읽을 수 없으면 종일로 만든다<div class="q">eventTimeFor는 슬롯·시각을 매핑하고 파싱 실패는 종일 이벤트로 만든다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-midnight.html">TST-SCHED-gcal-midnight</a> 캘린더 일정 모양: 자정을 넘는 약속도 시작보다 늦게 끝난다<div class="q">자정을 넘는 약속도 시작보다 늦게 끝난다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-prefix.html">TST-SCHED-gcal-prefix</a> 캘린더 일정 제목: 숫자 시각은 4자리 접두어로 바꾸고 그 밖의 말은 그대로 둔다<div class="q">timePrefixFor는 숫자가 있는 시각을 4자리로 정규화하고 그 밖의 말은 그대로 둔다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-prefix-event.html">TST-SCHED-gcal-prefix-event</a> 캘린더 일정 제목: 시각 약속에는 0730 같은 접두어를, 시간 없는 약속에는 접두어를 붙이지 않는다<div class="q">eventFor는 시각 약속에 0730 접두어를, 시간 없는 약속에는 접두어를 붙이지 않는다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-place.html">TST-SCHED-gcal-place</a> 캘린더 일정 모양: 하이픈 장소는 빼고 관리 주체를 설명에 남긴다<div class="q">eventFor는 하이픈 장소를 생략하고 관리 주체를 설명에 남긴다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-color.html">TST-SCHED-gcal-color</a> 캘린더 일정 모양: 출처별 색과 기타 기본색을 구분한다<div class="q">eventColorIdFor는 일정 출처별 색상과 기타 기본색을 구분한다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-blueberry.html">TST-SCHED-gcal-blueberry</a> 캘린더 일정 모양: 약속을 잡아요 일정은 따로 블루베리색이다<div class="q">eventFor는 약속을 잡아요를 별도 블루베리색으로 만든다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-members.html">TST-SCHED-gcal-members</a> 캘린더 일정 모양: 참석자 이름은 불참자를 빼고 확정자를 먼저 쓴다<div class="q">memberNames는 불참자를 빼고 참석 확정자를 우선한다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-title-members.html">TST-SCHED-gcal-title-members</a> 캘린더 일정 모양: 제목에 참석자 이름을 붙인다<div class="q">eventFor는 구성원 이름을 제목에 붙인다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-members-group.html">TST-SCHED-members-group</a> 구글 캘린더: 참석자 명단을 모임별로 묶는다<div class="q">membersByGroup은 모임별로 명단을 묶는다 <code>test/invitation.test.js</code></div></div></td></tr><tr><td class="no">3</td><td class="idc"><span id="AC-035-3">AC-035-3</span></td><td>기대 일정이 0건이면 캘린더를 비우지 않고 멈춰야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-SCHED-gcal-zero.html">TST-SCHED-gcal-zero</a> 캘린더 동기화: 표에서 읽은 약속이 0건이면 캘린더를 비우지 않고 멈춘다<div class="q">기대 일정이 0건이면 캘린더를 비우지 않고 멈춘다 <code>test/gcal.test.js</code></div></div></td></tr><tr><td class="no">4</td><td class="idc"><span id="AC-035-4">AC-035-4</span></td><td>동기화는 겹쳐 실행되지 않아야 한다. 겹친 요청은 뒤따르는 한 번으로 합쳐져야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-SCHED-gcal-overlap.html">TST-SCHED-gcal-overlap</a> 캘린더 동기화: 겹쳐 돌지 않고, 겹친 요청은 뒤따르는 한 번으로 합친다<div class="q">동기화는 겹쳐 돌지 않고, 겹친 요청은 뒤따르는 한 번으로 합쳐진다 <code>test/gcal.test.js</code></div></div></td></tr><tr><td class="no">5</td><td class="idc"><span id="AC-035-5">AC-035-5</span></td><td>캘린더 404는 인증 오류로, 이벤트 404는 정상으로 보아야 한다. 할당량 초과는 인증 실패로 보지 않아야 한다. 인증 실패는 한 번만 알리고, 복구 뒤 재발하면 다시 알려야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-SCHED-gcal-404.html">TST-SCHED-gcal-404</a> 캘린더 동기화 오류: 캘린더 404는 인증 오류, 일정 404는 정상으로 가른다<div class="q">캘린더 404는 인증 오류, 이벤트 404는 정상 종료로 가른다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-403.html">TST-SCHED-gcal-403</a> 캘린더 동기화 오류: 할당량 초과(403)를 인증 실패로 보지 않는다<div class="q">할당량 초과(403)를 인증 실패로 오해하지 않는다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-auth-once.html">TST-SCHED-gcal-auth-once</a> 캘린더 동기화 오류: 인증 실패는 한 번만 알리고 복구 뒤 다시 나면 또 알린다<div class="q">인증 실패는 채널에 한 번만 알리고, 복구되면 다시 알린다 <code>test/gcal.test.js</code></div></div></td></tr><tr><td class="no">6</td><td class="idc"><span id="AC-035-6">AC-035-6</span></td><td>API 호출은 토큰을 캐시해야 한다. 목록은 시간대와 Tia-tya 관리 표식 필터를 명시해 받아야 한다. 생성 이벤트에는 같은 표식이 있어야 한다. 409면 PUT으로 갱신하고 410 삭제는 성공으로 보아야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-SCHED-gcal-token.html">TST-SCHED-gcal-token</a> 캘린더 API: 액세스 토큰을 캐시하고 만료가 가까우면 다시 받는다<div class="q">액세스 토큰은 캐시되고 만료가 다가오면 재발급된다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-tz.html">TST-SCHED-gcal-tz</a> 캘린더 API: 일정 목록을 시간대를 밝혀 요청한다<div class="q">listEvents는 timeZone을 명시해서 요청한다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-place.html">TST-SCHED-gcal-place</a> 캘린더 일정 모양: 하이픈 장소는 빼고 관리 주체를 설명에 남긴다<div class="q">eventFor는 하이픈 장소를 생략하고 관리 주체를 설명에 남긴다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-409.html">TST-SCHED-gcal-409</a> 캘린더 API: 이미 있는 일정(409)은 PUT으로 갱신한다<div class="q">upsertEvent는 이미 있으면(409) PUT으로 갱신한다 <code>test/gcal.test.js</code></div></div><div><a href="TST-SCHED-gcal-410.html">TST-SCHED-gcal-410</a> 캘린더 API: 이미 없는 일정 삭제(410)는 성공으로 본다<div class="q">deleteEvent는 이미 없는 이벤트(410)를 성공으로 본다 <code>test/gcal.test.js</code></div></div></td></tr></tbody></table></div>
+<h3 id="req-editions">버전별 결과</h3><div class="legend"><span><span class="mk ok">●</span> 연결 테스트 전부 통과</span><span><span class="mk warn">◐</span> 일부 테스트만 그 버전에 있음</span><span><span class="mk bad">✕</span> 실패한 테스트 있음</span><span><span class="mk none">–</span> 그 버전에 테스트 없음</span></div><div class="legend"><span><span class="mk warn">◆</span> 이 요구의 결함이 처음 실린 버전</span></div>
+<div class="tbl"><table class="t"><thead><tr><th>인수 기준</th><th>테스트</th><th>위험</th><th class="n">v1.0</th><th class="n">v1.1</th><th class="n">v1.2</th><th class="n">v1.3</th><th class="n">v1.4</th><th class="n">v1.5</th><th class="n">v1.6</th><th class="n">v1.7</th><th class="n">v1.8</th></tr></thead><tbody><tr><td class="idc"><a href="#AC-035-1">AC-035-1</a></td><td class="n">4</td><td><span class="muted">—</span></td><td class="mk warn" title="v1.0 · 2026-11-01">◐</td><td class="mk warn" title="v1.1 · 2026-12-09">◐</td><td class="mk warn" title="v1.2 · 2026-12-09">◐</td><td class="mk warn" title="v1.3 · 2026-12-12">◐</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc"><a href="#AC-035-2">AC-035-2</a></td><td class="n">12</td><td><span class="muted">—</span></td><td class="mk warn" title="v1.0 · 2026-11-01">◐</td><td class="mk warn" title="v1.1 · 2026-12-09">◐</td><td class="mk warn" title="v1.2 · 2026-12-09">◐</td><td class="mk warn" title="v1.3 · 2026-12-12">◐</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc"><a href="#AC-035-3">AC-035-3</a></td><td class="n">1</td><td><span class="muted">—</span></td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc"><a href="#AC-035-4">AC-035-4</a></td><td class="n">1</td><td><span class="muted">—</span></td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc"><a href="#AC-035-5">AC-035-5</a></td><td class="n">3</td><td><span class="muted">—</span></td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc"><a href="#AC-035-6">AC-035-6</a></td><td class="n">5</td><td><span class="muted">—</span></td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc">결함</td><td></td><td></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td></tr></tbody></table></div>
+<p class="muted">각 칸은 지금 기준에 걸린 테스트가 그 버전에서 어떻게 끝났는지다. 비교 기록(실제값·기대값)은 테스트 화면에 있다.</p>
+</section>
+<section id="req-history" class="card"><h2>이력</h2><div class="hist"><div class="mono">v1.0 · 11-01</div><div>테스트 23건으로 시작했다. 23건 통과.</div><div class="mono">v1.1 ~ v1.3</div><div class="muted">이 요구의 테스트 결과에 변화가 없다.</div><div class="mono">v1.4 · 12-12</div><div>테스트 23 → 25건.</div><div class="mono">v1.5 ~ v1.8</div><div class="muted">이 요구의 테스트 결과에 변화가 없다.</div></div></section>
+<section id="req-gaps" class="card"><h2>결함 <span class="muted">0</span></h2><p class="muted">없다.</p></section>
+<div class="foot-ver mono">BRIDGE-SRS-001 v1.46 · 2026-12-13</div>
+</main>
+</div></body></html>

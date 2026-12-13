@@ -1,0 +1,197 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<title>REQ-030 레시피 등록 · Tia-tya Bridge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F6F3;color:#1B1B1A;font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#2452C7;text-decoration:none}a:hover{color:#163A99;text-decoration:underline}
+code,pre,.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
+.top{background:#FFFFFF;border-bottom:1px solid #E3E2DD;padding:0 24px;position:sticky;top:0;z-index:5}
+.top-in{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
+.brand{font-weight:600;color:#1B1B1A;font-size:15px}
+.menu{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.menu a{padding:6px 10px;border-radius:6px;color:#4A4A47}
+.menu a:hover{background:#F6F6F3;text-decoration:none}
+.menu a[aria-current]{background:#EEF2FC;color:#1F46AD;font-weight:500}
+.menu .sep{width:1px;height:20px;background:#E3E2DD;margin:0 6px}
+.grow{flex:1 1 120px}
+.search{display:flex;align-items:center;gap:8px;border:1px solid #D6D5CF;border-radius:8px;padding:0 10px;height:36px;background:#FFFFFF;min-width:240px;margin:0}
+.search input{border:0;outline:0;flex:1;font:inherit;background:transparent;color:#1B1B1A}
+.sr{position:absolute;left:-9999px}
+.badge{font-size:12px;color:#5C5B57;border:1px solid #D6D5CF;border-radius:6px;padding:4px 8px}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 24px 48px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.toc{flex:1 1 220px;max-width:240px;background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;padding:10px 8px 12px;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.toc .head{padding:4px 10px 8px;border-bottom:1px solid #EFEEEA}
+.toc .head b{display:block;font-weight:600}
+.toc .ver{font-size:12px;color:#5C5B57}
+.toc .grp{padding:10px 10px 2px;font-size:12px;color:#5C5B57;font-weight:500}
+.toc a{display:block;padding:5px 10px;border-radius:6px;color:#1B1B1A;font-size:13px}
+.toc a.sub{padding-left:22px;color:#4A4A47;font-size:12.5px}
+.toc a:hover{background:#F6F6F3;text-decoration:none}
+.toc .foot{padding:10px 10px 0;margin-top:8px;border-top:1px solid #EFEEEA;font-size:12px;color:#5C5B57}
+.main{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.crumb{font-size:13px;color:#5C5B57}
+.title-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+h1{margin:0;font-size:24px;font-weight:600}
+h1 .id{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:18px;color:#5C5B57}
+.lede{margin:8px 0 0;color:#3D3C39;max-width:820px}
+.card{background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;padding:16px 20px}
+.card>h2{margin:0 0 10px;font-size:16px;font-weight:600}
+h3{margin:18px 0 8px;font-size:14px;font-weight:600}
+p{margin:8px 0}
+.part{font-size:12px;font-weight:600;color:#5C5B57;letter-spacing:.04em;margin-top:8px}
+.chip{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:500;white-space:nowrap;background:#EFEEEA;color:#3D3C39}
+.chip.ok{background:#E6F4EC;color:#16653E}
+.chip.bad{background:#FDE8E4;color:#A3290F}
+.chip.warn{background:#FDF1E2;color:#8A4308}
+.chip.info{background:#EEF2FC;color:#1F46AD}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.muted{color:#6B6A66}
+.tbl{overflow-x:auto;margin:8px 0}
+table.t{width:100%;border-collapse:separate;border-spacing:0;background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;overflow:clip}
+.t th,.t td{padding:8px 10px;border-bottom:1px solid #EFEEEA;vertical-align:top;text-align:left;font-weight:400}
+.t thead th{font-size:12px;font-weight:500;color:#5C5B57;background:#FAFAF8;border-bottom:1px solid #E3E2DD}
+.t tbody tr:last-child td{border-bottom:0}
+dl.kv{display:grid;grid-template-columns:10em 1fr;gap:10px 16px;margin:0}
+dl.kv dt{font-weight:500;color:#3D3C39}
+dl.kv dd{margin:0}
+details.fold{border:1px solid #E3E2DD;border-radius:10px;margin:8px 0;background:#FFFFFF}
+details.fold>summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+details.fold>.body{padding:0 14px 12px}
+.foot-ver{font-size:12px;color:#5C5B57;padding:8px 0}
+@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}}
+
+.rid{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6A66}
+.cref{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B6A66;margin-top:4px;word-break:break-all}
+.q{color:#4A4A47;font-size:13px;border-left:3px solid #E3E2DD;padding-left:10px;margin-top:4px}
+.q.warn{border-color:#E8A653}
+.t td.no,.t th.no{color:#6B6A66;font-variant-numeric:tabular-nums;width:3.2em}
+td.idc,td.id{white-space:nowrap}
+.t tr.hl>td,.t tbody.hl>tr>td{background:#FFF8EC}
+.grp-tbl>tbody+tbody>tr:first-child>td{border-top:2px solid #E3E2DD}
+.grp-tbl td.acc>div{color:#4A4A47;font-size:13px;margin-top:4px}
+.chip.zero{opacity:.35}.chip b{margin-left:5px;font-weight:600}
+.axrow{display:grid;grid-template-columns:9.5em 1fr;gap:12px;align-items:baseline;padding:4px 0}
+.axrow>.chip{justify-self:start}
+.axchips{display:flex;flex-wrap:wrap;gap:4px}
+.warnt{color:#8A4308;font-weight:500}
+.cmds{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.chmeta{font-size:13px;color:#3D3C39;margin-top:8px}
+.kindfilter{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.kindfilter button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid #D6D5CF;border-radius:999px;background:#FFFFFF;color:#3D3C39;cursor:pointer}
+.kindfilter button.on{border-color:#2452C7;background:#EEF2FC;color:#1F46AD;font-weight:500}
+.sig{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:8px}
+.sig li{display:flex;gap:10px;align-items:baseline}
+.note{border-left:3px solid #E8A653;padding:4px 12px;margin:8px 0;background:#FFF8EC}
+.kpis{display:flex;flex-wrap:wrap;gap:10px}
+.kpi{flex:1 1 120px;border:1px solid #E3E2DD;border-radius:10px;background:#FFFFFF;padding:10px 14px}
+.kpi .k{font-size:12px;color:#5C5B57}.kpi .v{font-size:22px;font-weight:600;line-height:1.3}
+.kpi.warn{border-left:4px solid #E8A653}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.flow .step{flex:1 1 130px;border:1px solid #E3E2DD;border-radius:10px;padding:10px 12px;background:#FFFFFF}
+.flow .step .k{font-size:12px;color:#5C5B57}.flow .step .v{font-size:20px;font-weight:600}
+.flow .step .s{font-size:12.5px;color:#3D3C39}
+.flow .arr{align-self:center;color:#6B6A66}
+.toc .sgrp{padding:8px 10px 2px;font-size:12px;color:#3D3C39;font-weight:500}
+.toc a[aria-current]{background:#EEF2FC;color:#1F46AD;font-weight:500}
+.toc .dot{color:#C26A12;margin-left:4px}
+.mini{border:1px solid #E3E2DD;border-radius:10px;padding:10px 14px;margin:8px 0}
+.mini .h{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.mini .s{font-size:13px;color:#3D3C39;margin-top:4px}
+td.mk{text-align:center;white-space:nowrap;font-size:13px}
+.mk.ok{color:#16653E}.mk.bad{color:#A3290F}.mk.warn{color:#8A4308}.mk.none{color:#9A9993}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:#5C5B57}
+.hist{display:grid;grid-template-columns:7em 1fr;gap:6px 14px;font-size:13.5px}
+pre.src{margin:8px 0;background:#FAFAF8;border:1px solid #E3E2DD;border-radius:8px;padding:8px 0;overflow-x:auto;font-size:12.5px;line-height:1.55}
+pre.src span{display:block;padding:0 12px;white-space:pre}
+pre.src span.as{background:#FDF6D8}
+pre.src i{display:inline-block;width:3.2em;color:#9A9993;font-style:normal;user-select:none}
+div.ev{display:grid;gap:4px;font-size:12.5px}
+div.ev>div{display:grid;grid-template-columns:7.5em 1fr;gap:6px;align-items:baseline}
+div.ev .m{font-family:'IBM Plex Mono',monospace;color:#5C5B57}
+div.ev code.ev{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+div.ev .vs{color:#5C5B57;margin:0 4px}
+.results a{display:grid;grid-template-columns:minmax(9em,auto) 1fr auto;gap:12px;padding:8px 10px;border-bottom:1px solid #EFEEEA;color:#1B1B1A}
+.results a:hover{background:#F6F6F3;text-decoration:none}
+.results b{font-family:'IBM Plex Mono',monospace;font-weight:500;color:#2452C7;font-size:13px}
+.results .sn{display:block;font-size:12.5px;color:#5C5B57}
+.results .kd{font-size:12px;color:#5C5B57;white-space:nowrap}
+mark.hit{background:#FDE68A;color:inherit;border-radius:2px}
+figure{margin:12px 0;border:1px solid #E3E2DD;border-radius:10px;padding:14px;background:#FFFFFF}
+figure h3{margin:0 0 8px}
+figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
+.dgwrap{overflow-x:auto}
+.dg{display:block;width:100%;min-width:760px;height:auto}
+.dg text{font-family:'IBM Plex Sans KR',system-ui,sans-serif}
+.dg-group{fill:none;stroke:#D6D5CF;stroke-dasharray:4 4}
+.dg-glabel{font-size:12px;font-weight:600;fill:#6B6A66}
+.dg-box{fill:#FAFAF8;stroke:#D6D5CF;stroke-width:1.2}
+.dg-n.focus .dg-box{fill:#EEF2FC;stroke:#2452C7;stroke-width:2}
+.dg-n.tone-ok>.dg-box{fill:#E6F4EC;stroke:#9FD1B3}
+.dg-n.tone-warn>.dg-box{fill:#FDF1E2;stroke:#F0C58C}
+.dg-n.tone-crit>.dg-box{fill:#FDE8E4;stroke:#F0A897}
+.dg-n.tone-ok>.dg-t{fill:#16653E}.dg-n.tone-warn>.dg-t{fill:#8A4308}.dg-n.tone-crit>.dg-t{fill:#A3290F}
+.dg-n.tone-card>.dg-box{fill:#FFFFFF}
+.dg-n.tone-step>.dg-box{fill:#FFFFFF;stroke:#2452C7;stroke-width:1.6}
+.dg a:hover .dg-box{stroke:#2452C7}
+.dg-t{font-size:13.5px;font-weight:600;fill:#1B1B1A}
+.dg-s{font-size:12px;fill:#3D3C39}
+.dg-edge{fill:none;stroke:#6B6A66;stroke-width:1.4}
+.dg-edge.dashed{stroke-dasharray:5 4}
+.dg-head{fill:#6B6A66}
+.dg-el{font-size:11.5px;fill:#3D3C39;paint-order:stroke;stroke:#FFFFFF;stroke-width:4px;stroke-linejoin:round}
+</style>
+</head><body>
+<header class="top"><div class="top-in">
+<a class="brand" href="index.html">Tia-tya Bridge</a>
+<nav class="menu" aria-label="주요 보기"><a href="REQ-001.html" aria-current="page">요구</a><a href="matrix.html">추적 매트릭스</a><a href="plan.html">계획</a><a href="risk.html">위험</a><a href="gaps.html">결함</a><a href="eval.html">행동 평가</a><a href="versions.html">버전</a><span class="sep" aria-hidden="true"></span><a href="system.html">시스템</a><a href="docs.html">문서</a></nav>
+<div class="grow"></div>
+<form class="search" action="search.html" role="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A66" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><label class="sr" for="q">검색</label><input id="q" name="q" placeholder="REQ-001, FN-GUARD-01, GAP-08"></form>
+<span class="badge mono" title="마지막 테스트 결과 보고서 판">기준 v1.8 · 12-13</span>
+</div></header>
+<div class="wrap">
+<aside class="toc" aria-label="요구 목록"><div class="head"><b>요구 36</b><div class="ver mono">기준 156 · 테스트 290</div></div><nav><div class="grp">공통 · 요구 15</div><div class="sgrp">요청 처리</div><a class="sub" href="REQ-004.html"><span class="mono">REQ-004</span> 허용 사용자·중복 방지·차례 처리<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-005.html"><span class="mono">REQ-005</span> 대화 세션 이어가기와 리셋<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-006.html"><span class="mono">REQ-006</span> 되물음을 기억했다가 이어서 처리</a><a class="sub" href="REQ-007.html"><span class="mono">REQ-007</span> 답변 전달과 저장 문서 표시<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-008.html"><span class="mono">REQ-008</span> 모델 공급자 선택<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><div class="sgrp">쓰기 경계</div><a class="sub" href="REQ-001.html"><span class="mono">REQ-001</span> 채널별 쓰기 경계</a><a class="sub" href="REQ-002.html"><span class="mono">REQ-002</span> 폴더 트리 변경 승인</a><div class="sgrp">기록·통계</div><a class="sub" href="REQ-009.html"><span class="mono">REQ-009</span> 요청·명령·피드백 기록<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-010.html"><span class="mono">REQ-010</span> `!stats` 사용 통계</a><a class="sub" href="REQ-011.html"><span class="mono">REQ-011</span> `!improve` 개선 리포트<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><div class="sgrp">운영</div><a class="sub" href="REQ-012.html"><span class="mono">REQ-012</span> 오류를 다음 행동으로 안내</a><a class="sub" href="REQ-013.html"><span class="mono">REQ-013</span> 기동 시 예약 채널 점검</a><div class="sgrp">예약 작업</div><a class="sub" href="REQ-015.html"><span class="mono">REQ-015</span> 주간 다이제스트<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-016.html"><span class="mono">REQ-016</span> 예약 작업의 시각 규칙<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><div class="sgrp">문서 검사</div><a class="sub" href="REQ-003.html"><span class="mono">REQ-003</span> 문서 드리프트를 테스트가 잡는다</a><div class="grp">채널 · 요구 21</div><a class="sub" href="REQ-017.html"><span class="mono">REQ-017</span> #translate</a><a class="sub" href="REQ-018.html"><span class="mono">REQ-018</span> #translate</a><a class="sub" href="REQ-019.html"><span class="mono">REQ-019</span> #translate</a><a class="sub" href="REQ-020.html"><span class="mono">REQ-020</span> #translate</a><a class="sub" href="REQ-021.html"><span class="mono">REQ-021</span> #translate<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-032.html"><span class="mono">REQ-032</span> #schedule</a><a class="sub" href="REQ-033.html"><span class="mono">REQ-033</span> #schedule</a><a class="sub" href="REQ-034.html"><span class="mono">REQ-034</span> #schedule</a><a class="sub" href="REQ-035.html"><span class="mono">REQ-035</span> #schedule</a><a class="sub" href="REQ-036.html"><span class="mono">REQ-036</span> #schedule</a><a class="sub" href="REQ-037.html"><span class="mono">REQ-037</span> #schedule</a><a class="sub" href="REQ-030.html" aria-current="page"><span class="mono">REQ-030</span> #recipe</a><a class="sub" href="REQ-031.html"><span class="mono">REQ-031</span> #recipe</a><a class="sub" href="REQ-024.html"><span class="mono">REQ-024</span> #career</a><a class="sub" href="REQ-025.html"><span class="mono">REQ-025</span> #career</a><a class="sub" href="REQ-026.html"><span class="mono">REQ-026</span> #career</a><a class="sub" href="REQ-029.html"><span class="mono">REQ-029</span> #inventory</a><a class="sub" href="REQ-028.html"><span class="mono">REQ-028</span> #build</a><a class="sub" href="REQ-027.html"><span class="mono">REQ-027</span> #namecard<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-023.html"><span class="mono">REQ-023</span> #organize</a><a class="sub" href="REQ-022.html"><span class="mono">REQ-022</span> #general<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a></nav>
+<div class="foot"><span class="dot">●</span> 테스트 없는 인수 기준이 있는 요구</div></aside>
+<main class="main">
+<section id="req">
+<nav class="crumb" aria-label="위치"><a href="REQ-001.html">요구</a> › #recipe › <a href="#REQ-030">REQ-030</a></nav>
+<div class="title-row"><h1 id="REQ-030"><span class="id">REQ-030</span> 레시피 등록</h1><span class="chip ok">v1.8 통과</span></div>
+<div class="chips" style="margin-top:8px"><span class="chip info">#recipe</span><span class="chip">기능</span><span class="chip">필수</span><span class="chip ok">구현됨</span><span class="chip ok">검토: 확인</span></div>
+<p class="lede">레시피를 보내면 요리 하나당 파일 하나로 저장한다. 영양성분을 함께 보냈으면 바로 저장한다. 영양성분이 없으면 추정치를 보여 주고 확인받은 뒤에 저장한다. 등록은 Opus로 처리하고 앞 대화를 이어받지 않는다.</p>
+<div class="chmeta">레시피 보관·조회. 지목한 레시피에만 &#x27;없는 재료&#x27; 한 줄을 붙인다(읽기 전용) · 모델 sonnet (등록은 opus로 승격) · 쓰기 <code>70-Life/Recipes/</code> · 명령 <code>레시피 목록</code> · <a href="system-channels.html#CH-06">CH-06</a></div>
+<div class="card" style="margin-top:12px"><div class="part">이 요구에서 이어지는 것</div><div class="flow" aria-label="이 요구에서 이어지는 것"><div class="step"><div class="k">기능</div><div class="v">1</div><div class="s">이행 동작 2개</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">인수 기준</div><div class="v">3</div><div class="s">3개 모두 테스트 있음</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">결정적 테스트</div><div class="v">3</div><div class="s">v1.8 3/3 통과</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">행동 평가</div><div class="v">0</div><div class="s">걸린 위험 없음</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">결함</div><div class="v">0</div><div class="s">없음</div></div></div></div>
+</section>
+<section id="req-body" class="card"><h2>요구 문장과 규칙</h2>
+<dl class="kv">
+<dt>요구 문장</dt><dd>시스템은 #recipe에서 200자 이상, 3줄 이상, 첨부가 있는 요청 중 하나에 해당하면 등록으로 보고 Opus로 올려야 한다. 사용자가 직접 붙인 <code>!opus</code>는 이 판정에 덮이지 않아야 한다. 보기 고르기 재개는 등록에서 제외해야 한다. 등록은 이어받지 않고 새 세션으로 처리해야 한다. 정책은 사용자가 적은 영양 숫자를 그대로 즉시 저장하게 해야 한다. 빠진 숫자는 1인분 추정치를 &quot;추정&quot;으로 보여 주고, 확인받기 전에는 파일을 만들지 않게 해야 한다(<code>NEEDS_INFO: recipe_confirm</code>). 확정 값과 <code>nutrition_source</code>·<code>category</code>는 frontmatter에 넣게 해야 한다. 재료명은 재고 품목 이름에 맞추고 원래 표기는 별칭으로 남기게 해야 한다. 쓰기는 <code>70-Life/Recipes/</code>에만 해야 한다.</dd>
+<dt>근거</dt><dd>추정한 숫자가 파일에 저장되면 이후 모든 조회가 그 숫자를 반복한다. 확인 절차는 모델이 만든 숫자를 잡기 위한 것이며, 사용자 데이터를 검사하기 위한 것이 아니다. 등록 한 번에 영양 추정과 재료명 맞추기 판단이 모두 들어가므로 Opus로 처리한다. 등록 판정을 키워드가 아니라 형태로 하는 이유는 &quot;레시피&quot;라는 말이 등록과 조회 양쪽에 나오기 때문이다. 이어받으면 저장한 레시피 전문이 세션에 쌓여, 요청당 cache_read가 평균 11만 토큰에 이르렀다(2026-08 68건).</dd>
+<dt>사용 예</dt><dd>영양성분 없이 김치찌개 레시피를 붙여 넣으면 &quot;1인분 추정: 420kcal … 맞나요?&quot;를 묻고, &quot;맞아&quot;라고 하면 <code>70-Life/Recipes/김치찌개.md</code>에 <code>nutrition_source: estimate</code>로 저장한다.</dd>
+<dt>적용 범위</dt><dd>#recipe의 등록 요청과 확인 답.</dd>
+<dt>출처</dt><dd><div><a href="docs-sources.html#SRC-001">SRC-001</a> <code>README.md:169</code><div class="q"><b>모델</b>: 기본은 <code>sonnet</code>이고, <b>등록</b>(200자 이상 또는 3줄 이상, 또는 첨부 있음)이면 영양성분을 적어</div></div><div><a href="docs-sources.html#SRC-001">SRC-001</a> <code>README.md:163</code><div class="q">자기 추정치로 바꾸지 않는다. 확인 절차는 모델이 지어낸 숫자를 잡으려고 있는 것이지 사용자 데이터를</div></div><div><a href="docs-sources.html#SRC-001">SRC-001</a> <code>README.md:75</code><div class="q">앞 대화가 필요 없는데, 이어받으면 저장한 레시피 전문이 세션에 계속 쌓인다(2026-08 recipe 68건의</div></div></dd>
+
+
+
+<dt>상태</dt><dd><span class="chip ok">구현됨</span> <span class="chip ok">문서 근거</span> <span class="chip ok">검토: 확인</span> <span class="muted">2026-12-09</span></dd>
+
+</dl>
+<h3>세부 규칙 <span class="muted">소프트웨어 요구 4</span></h3><div class="tbl"><table class="t" style="min-width:63em"><colgroup><col style="width:4em"><col style="width:10em"><col style="width:9em"><col><col><col style="width:8em"><col style="width:12em"></colgroup><thead><tr><th>No.</th><th>ID</th><th>대상</th><th>규칙</th><th>예시</th><th>인수 기준</th><th>코드 위치</th></tr></thead><tbody><tr><td class="no">1</td><td class="idc"><span id="RULE-030-1">RULE-030-1</span></td><td>등록 판정</td><td>첨부가 있거나, 200자 이상이거나, 비어 있지 않은 줄이 3줄 이상이면 등록으로 본다. 등록이면 Opus로 올리고 이어받지 않는다. 보기 고르기(recipe_choice) 재개는 등록으로 보지 않는다.</td><td>&quot;김치찌개 레시피 알려줘&quot;는 조회(sonnet), 붙여 넣은 레시피 본문은 등록(opus).</td><td><a href="#AC-030-1">AC-030-1</a></td><td><div class="cref"><span title="export function isRecipeSubmission(text, hasAttachment = false) {">src/agent.js:173</span> · <span title="&amp;&amp; resumedField !== &#x27;recipe_choice&#x27;">src/agent.js:850</span></div></td></tr><tr><td class="no">2</td><td class="idc"><span id="RULE-030-2">RULE-030-2</span></td><td>영양 확인</td><td>칼로리와 탄수화물·단백질·지방이 모두 있으면 그 숫자로 즉시 저장한다. 하나라도 빠지면 추정치를 보여 주고, 확인을 받기 전에는 쓰지 않는다.</td><td><code>NEEDS_INFO: recipe_confirm</code></td><td><span class="muted">—</span></td><td><div class="cref"><span title="If those numbers are already there: SAVE IMMEDIATELY.">src/agent.js:283</span> · <span title="If any of those numbers is missing: estimate the missing ones per serving">src/agent.js:284</span></div></td></tr><tr><td class="no">3</td><td class="idc"><span id="RULE-030-3">RULE-030-3</span></td><td>파일 모양</td><td>요리 하나당 파일 하나를 만든다(<code>&lt;한국어 요리 이름&gt;.md</code>, 날짜·하위 폴더 없음). frontmatter에 servings·kcal·carbs_g·protein_g·fat_g·nutrition_source·category를 넣는다. 본문은 사용자가 쓴 대로 둔다. 재료명은 재고 품목 이름에 맞추고 원래 표기는 별칭으로 남긴다.</td><td>재고에 &quot;다진마늘&quot;이 있으면 &quot;마늘 다진 것&quot;은 &quot;다진마늘&quot;로 적고 별칭으로 남긴다.</td><td><a href="#AC-030-2">AC-030-2</a></td><td><div class="cref"><span title="(2) Recipes are ONE FILE PER DISH">src/agent.js:277</span> · <span title="Ingredient names must match the 품목 names in">src/agent.js:294</span></div></td></tr><tr><td class="no">4</td><td class="idc"><span id="RULE-030-4">RULE-030-4</span></td><td>쓰기 범위</td><td>쓰기 루트는 <code>70-Life/Recipes/</code> 하나다. 이 루트는 기본 쓰기 루트보다 좁다. 재고 표는 읽기만 한다.</td><td>레시피 저장 중에 <code>Inventory.md</code>를 고치려 하면 거절된다.</td><td><a href="#AC-030-3">AC-030-3</a></td><td><div class="cref"><span title="&#x27;recipe&#x27;: [recipesPath],">src/config.js:113</span></div></td></tr></tbody></table></div>
+<p class="muted"><a href="matrix.html#m-REQ-030">추적 매트릭스에서 보기</a></p>
+</section>
+<section id="req-fns" class="card"><h2>이 요구를 이행하는 기능 <span class="muted">1</span></h2>
+<div class="mini"><div class="h"><a href="FN-RECIPE-01.html" class="mono">FN-RECIPE-01</a><b>레시피 등록 승격</b><span class="chip ok">구현됨</span><span class="muted">동작 2 · <code>src/agent.js</code></span></div>
+<div class="s">#recipe 요청이 등록 모양이면 모델을 Opus로 올리고 이어받기 없이 새 세션으로 처리한다.</div><div class="s muted">기능에 적힌 테스트 3 · 이 요구의 기준에 걸린 테스트 3 · 그중 기능 목록에 없는 것 0</div></div>
+</section>
+<section id="req-acs" class="card"><h2>인수 기준과 테스트 <span class="muted">3</span></h2>
+<div class="tbl"><table class="t" style="min-width:49em"><colgroup><col style="width:4em"><col style="width:10em"><col><col style="width:7em"><col></colgroup><thead><tr><th>No.</th><th>ID</th><th>판정 문장</th><th>검증 방법</th><th>테스트</th></tr></thead><tbody><tr><td class="no">1</td><td class="idc"><span id="AC-030-1">AC-030-1</span></td><td>붙여 넣은 레시피는 등록으로, 한 줄 조회는 조회로 판정해야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-RECIPE-submission.html">TST-RECIPE-submission</a> 레시피 등록 판정: 붙여 넣은 레시피와 한 줄 조회를 가른다<div class="q">isRecipeSubmission separates a pasted recipe from a one-line lookup <code>test/agent.test.js</code></div></div></td></tr><tr><td class="no">2</td><td class="idc"><span id="AC-030-2">AC-030-2</span></td><td>정책은 재고를 보고하지 않게 해야 한다. 재료명은 재고 표기에 맞추게 해야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-RECIPE-nostock.html">TST-RECIPE-nostock</a> 레시피 정책: 재고를 보고하지 않되 재료명은 재고 표기에 맞춘다<div class="q">recipe policy never reports stock but still normalizes ingredient names <code>test/agent.test.js</code></div></div></td></tr><tr><td class="no">3</td><td class="idc"><span id="AC-030-3">AC-030-3</span></td><td>#recipe는 재고 표에 쓸 수 없어야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-GUARD-recipe.html">TST-GUARD-recipe</a> 쓰기 경계: #recipe는 재고 표(Inventory.md)에 쓸 수 없다<div class="q">recipe channel cannot write to the inventory table <code>test/agent.test.js</code></div></div></td></tr></tbody></table></div>
+<h3 id="req-editions">버전별 결과</h3><div class="legend"><span><span class="mk ok">●</span> 연결 테스트 전부 통과</span><span><span class="mk warn">◐</span> 일부 테스트만 그 버전에 있음</span><span><span class="mk bad">✕</span> 실패한 테스트 있음</span><span><span class="mk none">–</span> 그 버전에 테스트 없음</span></div><div class="legend"><span><span class="mk warn">◆</span> 이 요구의 결함이 처음 실린 버전</span></div>
+<div class="tbl"><table class="t"><thead><tr><th>인수 기준</th><th>테스트</th><th>위험</th><th class="n">v1.0</th><th class="n">v1.1</th><th class="n">v1.2</th><th class="n">v1.3</th><th class="n">v1.4</th><th class="n">v1.5</th><th class="n">v1.6</th><th class="n">v1.7</th><th class="n">v1.8</th></tr></thead><tbody><tr><td class="idc"><a href="#AC-030-1">AC-030-1</a></td><td class="n">1</td><td><span class="muted">—</span></td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc"><a href="#AC-030-2">AC-030-2</a></td><td class="n">1</td><td><span class="muted">—</span></td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc"><a href="#AC-030-3">AC-030-3</a></td><td class="n">1</td><td><span class="muted">—</span></td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td></tr><tr><td class="idc">결함</td><td></td><td></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td></tr></tbody></table></div>
+<p class="muted">각 칸은 지금 기준에 걸린 테스트가 그 버전에서 어떻게 끝났는지다. 비교 기록(실제값·기대값)은 테스트 화면에 있다.</p>
+</section>
+<section id="req-history" class="card"><h2>이력</h2><div class="hist"><div class="mono">v1.0 · 11-01</div><div>테스트 3건으로 시작했다. 3건 통과.</div><div class="mono">v1.1 ~ v1.8</div><div class="muted">이 요구의 테스트 결과에 변화가 없다.</div></div></section>
+<section id="req-gaps" class="card"><h2>결함 <span class="muted">0</span></h2><p class="muted">없다.</p></section>
+<div class="foot-ver mono">BRIDGE-SRS-001 v1.46 · 2026-12-13</div>
+</main>
+</div></body></html>
