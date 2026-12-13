@@ -62,6 +62,16 @@ details.fold{border:1px solid #E3E2DD;border-radius:10px;margin:8px 0;background
 details.fold>summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
 details.fold>.body{padding:0 14px 12px}
 .foot-ver{font-size:12px;color:#5C5B57;padding:8px 0}
+html{scroll-padding-top:72px}
+.toc a.on,.toc a[aria-current]{background:#EEF2FC;color:#1F46AD;font-weight:500}
+@keyframes arrive{0%,45%{background-color:#EEF2FC;box-shadow:0 0 0 4px #EEF2FC,0 0 0 6px #2452C7}100%{box-shadow:0 0 0 4px rgba(238,242,252,0),0 0 0 6px rgba(36,82,199,0)}}
+@keyframes arrive-cell{0%,45%{background-color:#EEF2FC}}
+@keyframes arrive-bar{0%,45%{background-color:#EEF2FC;box-shadow:inset 3px 0 0 #2452C7}100%{box-shadow:inset 3px 0 0 rgba(36,82,199,0)}}
+.arrive{animation:arrive 1.8s ease-out;border-radius:6px}
+.card.arrive,details.arrive{border-radius:10px}
+tr.arrive{animation:none}
+tr.arrive>td{animation:arrive-cell 1.8s ease-out}
+tr.arrive>td:first-child{animation-name:arrive-bar}
 @media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}}
 
 .rid{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6A66}
@@ -161,4 +171,44 @@ figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
 <section id="dev" class="card"><h2>개발 이력</h2><div class="tbl"><table class="t" style="min-width:36.5em"><colgroup><col style="width:4em"><col style="width:12.5em"><col><col></colgroup><thead><tr><th>No.</th><th>커밋</th><th>제목</th><th>비고</th></tr></thead><tbody><tr class="f"><td class="no">1</td><td class="idc"><span id="DEV-011">DEV-011</span><div><code>d10665f</code> 2026-12-13</div></td><td>eval: GPT 회차 샌드박스를 /tmp 밖으로 (#30)</td><td>v1.45 기준판 커밋. 가드 수정(GAP-07·GAP-08)과 행동 평가 하네스 수정이 들어온 뒤의 master</td></tr><tr class="f"><td class="no">2</td><td class="idc"><span id="DEV-010">DEV-010</span><div><code>5850984</code> 2026-12-12</div></td><td>docs: 자동 머지·publish-srs 설명을 문단으로 나눈다 (#18)</td><td>v1.44 기준판 커밋. PR 테스트·자동 머지가 들어오고 일정 캘린더 변경(REQ-036·037)이 반영된 뒤의 master</td></tr><tr class="f"><td class="no">3</td><td class="idc"><span id="DEV-009">DEV-009</span><div><code>0c5b904</code> 2026-12-12</div></td><td>공개 사본에 도식 목록 페이지(architecture/index.html)를 만든다</td><td>v1.43 기준판 커밋. 아키텍처 도식이 archify 3으로 바뀌고 명세 카드와 번호로 이어진 뒤의 master</td></tr><tr class="f"><td class="no">4</td><td class="idc"><span id="DEV-008">DEV-008</span><div><code>5a4eda1</code> 2026-10-31</div></td><td>명세가 바뀌면 공개 저장소 tiatya-bridge-docs에 PR을 연다</td><td>v1.40 기준판 커밋. FN-DOCS-03이 생긴 변경</td></tr><tr class="f"><td class="no">5</td><td class="idc"><span id="DEV-007">DEV-007</span><div><code>47be8d5</code> 2026-10-17</div></td><td>docs(spec): GAP-03 해결 — 출처 인용 위치와 코드 위치 줄 내용을 빌드 검사가 본다</td><td>코드 위치가 { at, line } 형식이 되고 인용 위치 검사가 들어온 변경. v0.9 추출은 이 형식으로 쓰였다</td></tr><tr class="f"><td class="no">6</td><td class="idc"><span id="DEV-006">DEV-006</span><div><code>9bdc549</code> 2026-10-17</div></td><td>chore: dojo 프로젝트 폐기 — #study 연동 제거</td><td>v0.2 기준판 커밋. CH-08 #study와 STUDY 영역이 사라진 변경</td></tr><tr class="f"><td class="no">7</td><td class="idc"><span id="DEV-005">DEV-005</span><div><code>1ef38f7</code> 2026-10-17</div></td><td>docs(spec): TIA-SPEC-001을 사람이 읽는 순서로 개편 — 왼쪽 목차·구조 도식</td><td>규칙→판정 기준 연결(acs)과 도식 검사가 빌드 검사에 들어온 변경</td></tr><tr class="f"><td class="no">8</td><td class="idc"><span id="DEV-004">DEV-004</span><div><code>ffe9d2f</code> 2026-10-03</div></td><td>docs(spec): TIA-SPEC-001 골격 — JSON 원본 + 생성 HTML + 드리프트 검사</td><td>FN-DOCS-02가 생긴 커밋</td></tr><tr class="f"><td class="no">9</td><td class="idc"><span id="DEV-001">DEV-001</span><div><code>d3323df</code> 2026-09-05</div></td><td>feat(translate): 맞힌 표현은 대기열 맨 뒤로 — 미출제 454개가 복습 자리를 갖는다</td><td>v0.1 기준판 커밋</td></tr><tr class="f"><td class="no">10</td><td class="idc"><span id="DEV-002">DEV-002</span><div><code>0bd7f1d</code> 2026-09-05</div></td><td>feat(build): 프로젝트당 폴더 하나(README·Log·Decisions), 결정이 기본 단위</td><td>CH-09 #build의 쓰기 루트가 <code>Projects/</code>로 넓어진 변경</td></tr><tr class="f"><td class="no">11</td><td class="idc"><span id="DEV-003">DEV-003</span><div><code>23bd45a</code> 2026-09-05</div></td><td>docs(readme): dojo C 갈래 설명을 넓힌 정의에 맞춘다</td><td><span class="muted">없음</span></td></tr></tbody></table></div></section>
 <div class="foot-ver mono">BRIDGE-SRS-001 v1.47 · 2026-12-13</div>
 </main>
-</div></body></html>
+</div>
+<script>(function(){
+var bar=document.querySelector('.top');
+function gap(){return (bar?bar.offsetHeight:56)+16;}
+function pad(){document.documentElement.style.scrollPaddingTop=gap()+'px';}
+pad();window.addEventListener('resize',pad);
+function byHash(h){if(!h||h.length<2)return null;try{return document.getElementById(decodeURIComponent(h.slice(1)));}catch(e){return null;}}
+function openTo(el){for(var p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}}
+function spotOf(el){
+if(el.tagName==='DETAILS'||el.classList.contains('card'))return el;
+if(el.tagName==='SECTION')return el.querySelector('h1,h2,h3')||el;
+return el.closest('tr,li,dt,dd')||el;}
+function arrive(el,scroll){
+if(!el)return;openTo(el);
+if(scroll)el.scrollIntoView({block:'start'});
+var t=spotOf(el);t.classList.remove('arrive');void t.offsetWidth;t.classList.add('arrive');
+setTimeout(function(){t.classList.remove('arrive');},1900);}
+if(location.hash){var first=byHash(location.hash);if(first)arrive(first,!!first.closest('details:not([open])'));}
+window.addEventListener('hashchange',function(){arrive(byHash(location.hash),true);});
+document.addEventListener('click',function(ev){
+var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
+if(u.pathname===location.pathname&&u.hash&&u.hash===location.hash){ev.preventDefault();arrive(byHash(u.hash),true);}});
+var side=document.querySelector('.toc');if(!side)return;
+var links=[],targets=[];
+[].forEach.call(side.querySelectorAll('a[href]'),function(a){
+var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
+var t=u.pathname===location.pathname&&u.hash?byHash(u.hash):null;if(t){links.push(a);targets.push(t);}});
+if(!links.length)return;
+var tick=false;
+function spy(){
+tick=false;var cur=-1;
+for(var i=0;i<targets.length;i++){if(targets[i].getBoundingClientRect().top<gap()+24)cur=i;}
+for(var j=0;j<links.length;j++)links[j].classList.toggle('on',j===cur);
+if(cur>=0&&getComputedStyle(side).position==='sticky'){
+var r=links[cur].getBoundingClientRect(),sr=side.getBoundingClientRect();
+if(r.top<sr.top||r.bottom>sr.bottom)side.scrollTop+=r.top-sr.top-sr.height/2;}}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});
+spy();
+})();</script>
+</body></html>
