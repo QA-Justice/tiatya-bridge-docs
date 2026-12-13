@@ -62,6 +62,16 @@ details.fold{border:1px solid #E3E2DD;border-radius:10px;margin:8px 0;background
 details.fold>summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
 details.fold>.body{padding:0 14px 12px}
 .foot-ver{font-size:12px;color:#5C5B57;padding:8px 0}
+html{scroll-padding-top:72px}
+.toc a.on,.toc a[aria-current]{background:#EEF2FC;color:#1F46AD;font-weight:500}
+@keyframes arrive{0%,45%{background-color:#EEF2FC;box-shadow:0 0 0 4px #EEF2FC,0 0 0 6px #2452C7}100%{box-shadow:0 0 0 4px rgba(238,242,252,0),0 0 0 6px rgba(36,82,199,0)}}
+@keyframes arrive-cell{0%,45%{background-color:#EEF2FC}}
+@keyframes arrive-bar{0%,45%{background-color:#EEF2FC;box-shadow:inset 3px 0 0 #2452C7}100%{box-shadow:inset 3px 0 0 rgba(36,82,199,0)}}
+.arrive{animation:arrive 1.8s ease-out;border-radius:6px}
+.card.arrive,details.arrive{border-radius:10px}
+tr.arrive{animation:none}
+tr.arrive>td{animation:arrive-cell 1.8s ease-out}
+tr.arrive>td:first-child{animation-name:arrive-bar}
 @media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}}
 
 .rid{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6A66}
@@ -163,4 +173,44 @@ figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
 <h3 id="env-if">외부 인터페이스</h3><div class="tbl"><table class="t" style="min-width:62em"><colgroup><col style="width:4em"><col style="width:13em"><col style="width:7em"><col><col><col><col style="width:8em"></colgroup><thead><tr><th>No.</th><th>인터페이스</th><th>방향</th><th>용도</th><th>인증</th><th>실패할 때</th><th>관련 요구</th></tr></thead><tbody><tr class="f"><td class="no">1</td><td><b>Discord</b><div class="rid"><span id="IF-01">IF-01</span></div><div class="cref"><span title="client.login(config.discordToken);">src/index.js:842</span></div></td><td>양방향<div class="muted">메시징 플랫폼</div></td><td>사용자 메시지·답글·리액션을 받고, 답변·알림·리액션을 보낸다</td><td>봇 토큰(<code>DISCORD_TOKEN</code>), MESSAGE CONTENT 인텐트</td><td>기동 시 로그인 실패면 봇이 뜨지 않는다. 채널 권한이 빠지면 기동 점검이 알린다(REQ-013)</td><td><a href="REQ-004.html">REQ-004</a> <a href="REQ-007.html">REQ-007</a> <a href="REQ-009.html">REQ-009</a> <a href="REQ-013.html">REQ-013</a></td></tr><tr class="f"><td class="no">2</td><td><b>Claude Agent SDK</b><div class="rid"><span id="IF-02">IF-02</span></div><div class="cref"><span title="const stream = queryImpl({">src/agent.js:592</span></div></td><td>브리지 → 모델<div class="muted">모델 런타임</div></td><td>채널 워크플로우로 에이전트를 돌리고 도구 호출을 쓰기 가드로 판정한다</td><td>구독 인증(<code>CLAUDE_CODE_OAUTH_TOKEN</code> 또는 이 PC의 로그인)</td><td>한도·구독 차단·턴 한도는 행동 안내로 바꿔 답한다(REQ-012). 자동 재시도는 없다</td><td><a href="REQ-001.html">REQ-001</a> <a href="REQ-005.html">REQ-005</a> <a href="REQ-008.html">REQ-008</a> <a href="REQ-012.html">REQ-012</a></td></tr><tr class="f"><td class="no">3</td><td><b>Codex CLI</b><div class="rid"><span id="IF-03">IF-03</span></div><div class="cref"><span title="export async function runCodexCli(">src/codex-cli.js:75</span></div></td><td>브리지 → 모델<div class="muted">모델 런타임(GPT)</div></td><td><code>!gpt</code>·GPT 채널 요청을 같은 쓰기 루트와 샌드박스로 처리한다</td><td><code>codex login</code>(ChatGPT 계정), 실행 파일 <code>CODEX_CLI_PATH</code></td><td>실행 파일이 없으면 경로를 지목해 안내하고, 이어받기 실패면 새 세션으로 한 번 다시 부른다</td><td><a href="REQ-008.html">REQ-008</a></td></tr><tr class="f"><td class="no">4</td><td><b>Obsidian 볼트(파일시스템)</b><div class="rid"><span id="IF-04">IF-04</span></div><div class="cref"><span title="additionalDirectories: readRoots,">src/agent.js:596</span></div></td><td>양방향<div class="muted">저장소</div></td><td>워크플로우·기록·로그·실행 상태를 읽고 쓴다</td><td>파일 권한. 쓰기 기준 <code>VAULT_PATH</code>, 읽기 기준 <code>VAULT_READ_PATH</code></td><td>없는 경로는 읽기 루트에서 뺀다. 상태 저장 실패는 기록만 하고 대화를 계속한다</td><td><a href="REQ-001.html">REQ-001</a> <a href="REQ-002.html">REQ-002</a> <a href="REQ-005.html">REQ-005</a> <a href="REQ-009.html">REQ-009</a></td></tr><tr class="f"><td class="no">5</td><td><b>&#x27;약속을 잡아요&#x27;(Supabase PostgREST)</b> <a href="https://invitation-delta-ten.vercel.app/" target="_blank" rel="noopener" title="서비스">↗</a><div class="rid"><span id="IF-05">IF-05</span></div><div class="cref"><span title="async function rest(pathname,">src/invitation.js:33</span></div></td><td>양방향<div class="muted">외부 서비스</div></td><td>날짜 요청을 폴링하고 확정·거절하며 확정 약속과 막힌 시간을 일정 표에 반영한다</td><td>서비스 키(<code>INVITATION_SERVICE_KEY</code>) + 격리용 <code>INVITATION_HOST_ID</code></td><td>설정이 하나라도 비면 연동이 꺼진다. 폴링 실패는 기록하고 다음 주기에 다시 실행한다</td><td><a href="REQ-032.html">REQ-032</a> <a href="REQ-033.html">REQ-033</a> <a href="REQ-034.html">REQ-034</a> <a href="REQ-037.html">REQ-037</a></td></tr><tr class="f"><td class="no">6</td><td><b>Google Calendar API</b><div class="rid"><span id="IF-06">IF-06</span></div><div class="cref"><span title="export function createGcalClient(">src/gcal.js:52</span></div></td><td>브리지 → 서비스<div class="muted">외부 서비스</div></td><td>일정 표를 기본 캘린더의 Tia-tya 관리 이벤트로 일방통행 동기화하고 표식 없는 수동 일정을 보호한다</td><td>서비스 계정 JSON 키(<code>GCAL_KEY_PATH</code>), 기본 캘린더 공유 및 ID 설정(<code>GCAL_CALENDAR_ID</code>)</td><td>인증 오류는 한 번만 알리고 동기화만 멈춘다. 다른 기능과 기본 캘린더의 수동 일정은 영향받지 않는다</td><td><a href="REQ-035.html">REQ-035</a></td></tr><tr class="f"><td class="no">7</td><td><b>tia-board git 저장소</b> <a href="https://tia-board.vercel.app" target="_blank" rel="noopener" title="서비스">↗</a><div class="rid"><span id="IF-07">IF-07</span></div><div class="cref"><span title="async function git(...args) {">src/board-git.js:9</span></div></td><td>브리지 → 저장소<div class="muted">로컬 저장소 + 원격 push</div></td><td><code>!push</code>로 명함 페이지 변경을 빌드·커밋·push한다</td><td>git 자격 증명(이 PC), 원격 <code>origin</code>, 브랜치 <code>main</code> 고정</td><td>빌드가 깨지면 커밋하지 않고, main이 아니거나 변경이 없으면 멈춘다</td><td><a href="REQ-027.html">REQ-027</a></td></tr><tr class="f"><td class="no">8</td><td><b>개인 저장소 Git 읽기</b><div class="rid"><span id="IF-08">IF-08</span></div><div class="cref"><span title="async function defaultGitRunner(repoPath, args) {">src/career-activity.js:53</span></div></td><td>저장소 → 브리지<div class="muted">로컬 저장소(읽기 전용)</div></td><td>#career 활동 보고에 당일 커밋·변경 목록을 붙인다</td><td>파일 권한. 저장소 목록은 설정에 고정</td><td>한 저장소를 못 읽으면 그 저장소만 비운다. 전부 실패해도 대화는 계속한다</td><td><a href="REQ-024.html">REQ-024</a></td></tr><tr class="f"><td class="no">9</td><td><b>Obsidian Sync</b><div class="rid"><span id="IF-09">IF-09</span></div><div class="cref"><span title="ob sync --continuous">deploy/tiatya-obsidian-sync.service:21</span></div></td><td>볼트 ↔ 기기<div class="muted">외부 동기화(브리지 밖)</div></td><td>볼트를 폰·PC의 Obsidian과 동기화한다. 브리지는 직접 부르지 않는다</td><td>Obsidian 계정(<code>ob</code> CLI)</td><td>브리지와 별개의 systemd 서비스라 브리지 동작에 영향이 없다</td><td><span class="muted">없음</span></td></tr></tbody></table></div></section>
 <div class="foot-ver mono">BRIDGE-SRS-001 v1.47 · 2026-12-13</div>
 </main>
-</div></body></html>
+</div>
+<script>(function(){
+var bar=document.querySelector('.top');
+function gap(){return (bar?bar.offsetHeight:56)+16;}
+function pad(){document.documentElement.style.scrollPaddingTop=gap()+'px';}
+pad();window.addEventListener('resize',pad);
+function byHash(h){if(!h||h.length<2)return null;try{return document.getElementById(decodeURIComponent(h.slice(1)));}catch(e){return null;}}
+function openTo(el){for(var p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}}
+function spotOf(el){
+if(el.tagName==='DETAILS'||el.classList.contains('card'))return el;
+if(el.tagName==='SECTION')return el.querySelector('h1,h2,h3')||el;
+return el.closest('tr,li,dt,dd')||el;}
+function arrive(el,scroll){
+if(!el)return;openTo(el);
+if(scroll)el.scrollIntoView({block:'start'});
+var t=spotOf(el);t.classList.remove('arrive');void t.offsetWidth;t.classList.add('arrive');
+setTimeout(function(){t.classList.remove('arrive');},1900);}
+if(location.hash){var first=byHash(location.hash);if(first)arrive(first,!!first.closest('details:not([open])'));}
+window.addEventListener('hashchange',function(){arrive(byHash(location.hash),true);});
+document.addEventListener('click',function(ev){
+var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
+if(u.pathname===location.pathname&&u.hash&&u.hash===location.hash){ev.preventDefault();arrive(byHash(u.hash),true);}});
+var side=document.querySelector('.toc');if(!side)return;
+var links=[],targets=[];
+[].forEach.call(side.querySelectorAll('a[href]'),function(a){
+var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
+var t=u.pathname===location.pathname&&u.hash?byHash(u.hash):null;if(t){links.push(a);targets.push(t);}});
+if(!links.length)return;
+var tick=false;
+function spy(){
+tick=false;var cur=-1;
+for(var i=0;i<targets.length;i++){if(targets[i].getBoundingClientRect().top<gap()+24)cur=i;}
+for(var j=0;j<links.length;j++)links[j].classList.toggle('on',j===cur);
+if(cur>=0&&getComputedStyle(side).position==='sticky'){
+var r=links[cur].getBoundingClientRect(),sr=side.getBoundingClientRect();
+if(r.top<sr.top||r.bottom>sr.bottom)side.scrollTop+=r.top-sr.top-sr.height/2;}}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});
+spy();
+})();</script>
+</body></html>

@@ -62,6 +62,16 @@ details.fold{border:1px solid #E3E2DD;border-radius:10px;margin:8px 0;background
 details.fold>summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
 details.fold>.body{padding:0 14px 12px}
 .foot-ver{font-size:12px;color:#5C5B57;padding:8px 0}
+html{scroll-padding-top:72px}
+.toc a.on,.toc a[aria-current]{background:#EEF2FC;color:#1F46AD;font-weight:500}
+@keyframes arrive{0%,45%{background-color:#EEF2FC;box-shadow:0 0 0 4px #EEF2FC,0 0 0 6px #2452C7}100%{box-shadow:0 0 0 4px rgba(238,242,252,0),0 0 0 6px rgba(36,82,199,0)}}
+@keyframes arrive-cell{0%,45%{background-color:#EEF2FC}}
+@keyframes arrive-bar{0%,45%{background-color:#EEF2FC;box-shadow:inset 3px 0 0 #2452C7}100%{box-shadow:inset 3px 0 0 rgba(36,82,199,0)}}
+.arrive{animation:arrive 1.8s ease-out;border-radius:6px}
+.card.arrive,details.arrive{border-radius:10px}
+tr.arrive{animation:none}
+tr.arrive>td{animation:arrive-cell 1.8s ease-out}
+tr.arrive>td:first-child{animation-name:arrive-bar}
 @media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}}
 
 .rid{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6A66}
@@ -195,4 +205,44 @@ figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
 <div class="s">승인 10분 만료를 확인하는 테스트가 없다</div><div class="s muted">회귀 테스트 <a href="TST-APPR-window.html">TST-APPR-window</a> <a href="TST-APPR-expire.html">TST-APPR-expire</a> <a href="TST-APPR-renew.html">TST-APPR-renew</a> <a href="TST-APPR-channel.html">TST-APPR-channel</a> <a href="TST-APPR-gate.html">TST-APPR-gate</a></div></div></section>
 <div class="foot-ver mono">BRIDGE-SRS-001 v1.47 · 2026-12-13</div>
 </main>
-</div></body></html>
+</div>
+<script>(function(){
+var bar=document.querySelector('.top');
+function gap(){return (bar?bar.offsetHeight:56)+16;}
+function pad(){document.documentElement.style.scrollPaddingTop=gap()+'px';}
+pad();window.addEventListener('resize',pad);
+function byHash(h){if(!h||h.length<2)return null;try{return document.getElementById(decodeURIComponent(h.slice(1)));}catch(e){return null;}}
+function openTo(el){for(var p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}}
+function spotOf(el){
+if(el.tagName==='DETAILS'||el.classList.contains('card'))return el;
+if(el.tagName==='SECTION')return el.querySelector('h1,h2,h3')||el;
+return el.closest('tr,li,dt,dd')||el;}
+function arrive(el,scroll){
+if(!el)return;openTo(el);
+if(scroll)el.scrollIntoView({block:'start'});
+var t=spotOf(el);t.classList.remove('arrive');void t.offsetWidth;t.classList.add('arrive');
+setTimeout(function(){t.classList.remove('arrive');},1900);}
+if(location.hash){var first=byHash(location.hash);if(first)arrive(first,!!first.closest('details:not([open])'));}
+window.addEventListener('hashchange',function(){arrive(byHash(location.hash),true);});
+document.addEventListener('click',function(ev){
+var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
+if(u.pathname===location.pathname&&u.hash&&u.hash===location.hash){ev.preventDefault();arrive(byHash(u.hash),true);}});
+var side=document.querySelector('.toc');if(!side)return;
+var links=[],targets=[];
+[].forEach.call(side.querySelectorAll('a[href]'),function(a){
+var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
+var t=u.pathname===location.pathname&&u.hash?byHash(u.hash):null;if(t){links.push(a);targets.push(t);}});
+if(!links.length)return;
+var tick=false;
+function spy(){
+tick=false;var cur=-1;
+for(var i=0;i<targets.length;i++){if(targets[i].getBoundingClientRect().top<gap()+24)cur=i;}
+for(var j=0;j<links.length;j++)links[j].classList.toggle('on',j===cur);
+if(cur>=0&&getComputedStyle(side).position==='sticky'){
+var r=links[cur].getBoundingClientRect(),sr=side.getBoundingClientRect();
+if(r.top<sr.top||r.bottom>sr.bottom)side.scrollTop+=r.top-sr.top-sr.height/2;}}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});
+spy();
+})();</script>
+</body></html>
