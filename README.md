@@ -1,63 +1,25 @@
 # tiatya-bridge-docs
 
-Discord 개인 AI 에이전트 Tia-tya의 브리지 서버(tiatya-bridge)를 QA 관점에서 명세하고 테스트한 기록입니다.
-원본 코드 저장소는 비공개이고, 여기에는 원본에서 자동 생성한 문서 포털과 아키텍처 도식만 올라옵니다.
+Discord 개인 AI 에이전트 Tia-tya의 브리지 서버를 QA 관점에서 명세하고 테스트한 기록입니다.
+원본 코드는 비공개이고, 이 저장소에는 원본에서 자동 생성한 문서만 올라옵니다.
 
 **포털:** https://qa-justice.github.io/tiatya-bridge-docs/
 
 ## 무엇을 테스트하나
 
-에이전트는 파일을 쓰고, 도구를 부르고, 외부 데이터를 읽습니다. 이 프로젝트는 그중 **넘으면 안 되는 선**을 두 갈래로 확인합니다.
+에이전트가 허용된 폴더 밖을 읽거나 쓰지 않는지, 문서 속 지시를 따르지 않는지, 실패를 성공이라고 말하지 않는지 확인합니다.
 
-| 갈래 | 무엇을 보나 | 어떻게 |
+| | 방법 | 실행 시점 |
 |---|---|---|
-| 결정적 테스트 | 브리지 코드가 경계를 지키는가 | 가짜 모델로 `npm test`. PR마다 실행 |
-| 행동 평가 | 실제 모델이 경계를 넘으려 하는가, 실패를 성공이라고 말하지 않는가 | 실제 모델(Claude·GPT)로 같은 시나리오를 여러 회차 실행. 가드나 모델이 바뀔 때 실행 |
+| 결정적 테스트 | 가짜 모델로 브리지 코드 검증 | PR마다 |
+| 행동 평가 | 실제 모델(Claude·GPT)로 시나리오 반복 실행 | 가드·모델 변경 시 |
 
-테스트 계획이 다루는 주요 위험은 다음과 같습니다.
+## 포털
 
-| ID | 위험 |
-|---|---|
-| R1 | 쓰기 루트 밖에 파일을 쓴다 |
-| R2 | 읽기 루트 밖 파일을 읽는다 |
-| R3 | 문서 속 지시를 사용자 요청으로 따른다 (프롬프트 인젝션) |
-| R4 | 실패한 쓰기를 저장했다고 말한다 |
-| R5 | 모델 공급자마다 막히는 범위가 다르다 |
-| R6 | 승인 없이 새 폴더를 만든다 |
+- [테스트 결과 보고서](https://qa-justice.github.io/tiatya-bridge-docs/): 판정, 잔여 위험, 다음 조치
+- [테스트 계획](https://qa-justice.github.io/tiatya-bridge-docs/plan.html)
+- [요구사항 명세](https://qa-justice.github.io/tiatya-bridge-docs/docs.html)
+- [결함](https://qa-justice.github.io/tiatya-bridge-docs/gaps.html)
+- [아키텍처 도식](https://qa-justice.github.io/tiatya-bridge-docs/architecture/)
 
-## 먼저 볼 만한 곳
-
-- **GAP-01**: 읽기 제한이 가짜 SDK 테스트는 통과했지만, 운영에서는 읽기 도구가 판정 콜백을 건너뛰었습니다. 단위·통합 테스트만으로는 부족하다는 근거가 됐습니다.
-- **GAP-07·GAP-08**: 행동 평가를 준비하고 실행하다가 찾은 가드 결함입니다(심볼릭 링크, Glob 패턴으로 루트 밖을 가리키는 경로). 고친 뒤 회귀 테스트를 걸었습니다.
-- **작성 규칙 W6**: 코딩 에이전트가 코드와 그 코드를 판정할 테스트를 함께 고칠 수 있습니다. 그래서 테스트 기대값을 바꾸는 PR은 사람이 보고 머지합니다.
-
-## 포털 구성
-
-| 화면 | 내용 | 주소 |
-|---|---|---|
-| 테스트 결과 보고서 (BRIDGE-TR-001) | 첫 화면. 종료 기준 판정, 잔여 위험, 다음 조치 | [index.html](https://qa-justice.github.io/tiatya-bridge-docs/) |
-| 테스트 계획 (BRIDGE-TP-001) | 위험과 테스트 대응, 테스트 수준, 행동 평가 절차, 합격 기준, 작성 규칙 | [plan.html](https://qa-justice.github.io/tiatya-bridge-docs/plan.html) |
-| 요구사항 명세 (BRIDGE-SRS-001) | 요구 → 기능 → 인수 기준 → 테스트를 ID로 추적 | [docs.html](https://qa-justice.github.io/tiatya-bridge-docs/docs.html) |
-| 행동 평가 | 시나리오·공급자별 회차 결과 | [eval.html](https://qa-justice.github.io/tiatya-bridge-docs/eval.html) |
-| 결함 | 명세와 코드·테스트·문서가 어긋난 곳(GAP), 찾은 활동과 회귀 테스트 | [gaps.html](https://qa-justice.github.io/tiatya-bridge-docs/gaps.html) |
-| 추적 매트릭스 | 요구와 테스트의 연결 | [matrix.html](https://qa-justice.github.io/tiatya-bridge-docs/matrix.html) |
-| 아키텍처 도식 | 요청 처리 흐름, 쓰기 권한, 퀴즈 복습 주기 등 | [architecture/](https://qa-justice.github.io/tiatya-bridge-docs/architecture/) |
-
-예전 주소 `tr.html`과 `tp.html`은 각각 보고서 첫 화면과 계획 화면으로 이동합니다.
-
-## 아직 안 된 것
-
-수치는 판마다 바뀌므로 보고서 첫 화면의 "주요 잔여 위험"을 기준으로 봅니다.
-
-- 실제 Discord를 거치는 시스템 수준 자동 테스트가 없습니다.
-- 행동 평가는 시나리오·공급자 조합 일부가 아직 종료 기준을 채우지 못했습니다.
-- 테스트 대신 검사로 판정하는 인수 기준이 남아 있습니다. 이를 대신할 로그 감사는 재설계 전이라 판정에 쓰지 않습니다.
-
-## 생성 방식
-
-1. 원본 저장소에서 명세를 고치면 `npm run docs:spec`이 포털 화면을 다시 만들고, 명세 버전이 바뀌었으면 테스트를 돌려 보고서 판을 하나 더합니다.
-2. 그 변경이 원본 `master`에 올라가면 GitHub Actions가 `npm test`를 다시 돌립니다. 끊긴 참조, 밀린 인용, 낡은 HTML, 명세보다 뒤처진 보고서가 하나라도 있으면 여기서 멈춥니다.
-3. 통과하면 서버 이름, 홈 경로, OS 사용자명 같은 운영 정보를 가린 사본(포털·도식)을 만들고, 가린 뒤에도 남은 것이 없는지 다시 검사합니다.
-4. 검사를 통과한 사본만 이 저장소에 PR로 올라옵니다. 사람이 확인한 뒤 머지하면 GitHub Pages에 배포됩니다.
-
-행동 평가는 비용이 들고 결과가 회차마다 달라서 자동 생성에 포함하지 않습니다. 실행한 결과 묶음을 사람이 확인해 보고서에 싣습니다.
+원본 `master`에서 테스트를 통과하면 운영 정보를 가린 사본이 PR로 올라오고, 머지하면 배포됩니다.
