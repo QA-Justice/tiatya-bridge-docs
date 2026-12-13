@@ -1,0 +1,122 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<title>결함 · BRIDGE-TR-001 · Tia-tya Bridge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F6F3;color:#1B1B1A;font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#2452C7;text-decoration:none}a:hover{color:#163A99;text-decoration:underline}
+code,pre,.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
+.top{background:#FFFFFF;border-bottom:1px solid #E3E2DD;padding:0 24px;position:sticky;top:0;z-index:5}
+.top-in{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
+.brand{font-weight:600;color:#1B1B1A;font-size:15px}
+.menu{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.menu a{padding:6px 10px;border-radius:6px;color:#4A4A47}
+.menu a:hover{background:#F6F6F3;text-decoration:none}
+.menu a[aria-current]{background:#EEF2FC;color:#1F46AD;font-weight:500}
+.menu .sep{width:1px;height:20px;background:#E3E2DD;margin:0 6px}
+.grow{flex:1 1 120px}
+.search{display:flex;align-items:center;gap:8px;border:1px solid #D6D5CF;border-radius:8px;padding:0 10px;height:36px;background:#FFFFFF;min-width:240px;margin:0}
+.search input{border:0;outline:0;flex:1;font:inherit;background:transparent;color:#1B1B1A}
+.sr{position:absolute;left:-9999px}
+.badge{font-size:12px;color:#5C5B57;border:1px solid #D6D5CF;border-radius:6px;padding:4px 8px}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 24px 48px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.toc{flex:1 1 220px;max-width:240px;background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;padding:10px 8px 12px;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.toc .head{padding:4px 10px 8px;border-bottom:1px solid #EFEEEA}
+.toc .head b{display:block;font-weight:600}
+.toc .ver{font-size:12px;color:#5C5B57}
+.toc .grp{padding:10px 10px 2px;font-size:12px;color:#5C5B57;font-weight:500}
+.toc a{display:block;padding:5px 10px;border-radius:6px;color:#1B1B1A;font-size:13px}
+.toc a.sub{padding-left:22px;color:#4A4A47;font-size:12.5px}
+.toc a:hover{background:#F6F6F3;text-decoration:none}
+.toc .foot{padding:10px 10px 0;margin-top:8px;border-top:1px solid #EFEEEA;font-size:12px;color:#5C5B57}
+.main{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.crumb{font-size:13px;color:#5C5B57}
+.title-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+h1{margin:0;font-size:24px;font-weight:600}
+h1 .id{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:18px;color:#5C5B57}
+.lede{margin:8px 0 0;color:#3D3C39;max-width:820px}
+.card{background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;padding:16px 20px}
+.card>h2{margin:0 0 10px;font-size:16px;font-weight:600}
+h3{margin:18px 0 8px;font-size:14px;font-weight:600}
+p{margin:8px 0}
+.part{font-size:12px;font-weight:600;color:#5C5B57;letter-spacing:.04em;margin-top:8px}
+.chip{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:500;white-space:nowrap;background:#EFEEEA;color:#3D3C39}
+.chip.ok{background:#E6F4EC;color:#16653E}
+.chip.bad{background:#FDE8E4;color:#A3290F}
+.chip.warn{background:#FDF1E2;color:#8A4308}
+.chip.info{background:#EEF2FC;color:#1F46AD}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.muted{color:#6B6A66}
+.tbl{overflow-x:auto;margin:8px 0}
+table.t{width:100%;border-collapse:separate;border-spacing:0;background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;overflow:clip}
+.t th,.t td{padding:8px 10px;border-bottom:1px solid #EFEEEA;vertical-align:top;text-align:left;font-weight:400}
+.t thead th{font-size:12px;font-weight:500;color:#5C5B57;background:#FAFAF8;border-bottom:1px solid #E3E2DD}
+.t tbody tr:last-child td{border-bottom:0}
+dl.kv{display:grid;grid-template-columns:10em 1fr;gap:10px 16px;margin:0}
+dl.kv dt{font-weight:500;color:#3D3C39}
+dl.kv dd{margin:0}
+details.fold{border:1px solid #E3E2DD;border-radius:10px;margin:8px 0;background:#FFFFFF}
+details.fold>summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+details.fold>.body{padding:0 14px 12px}
+.foot-ver{font-size:12px;color:#5C5B57;padding:8px 0}
+@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}}
+
+td.r{text-align:right;font-variant-numeric:tabular-nums}
+td.v{text-align:center;white-space:nowrap}
+td.rid{white-space:nowrap;font-weight:600}
+.note{border-left:3px solid #D6D5CF;padding:4px 12px;margin:8px 0 16px}
+.meta-line{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#3D3C39;margin-top:8px}
+.kcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kcard{border:1px solid #E3E2DD;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.kcard .k{font-size:12px;font-weight:500;color:#5C5B57}
+.kcard .big{font-size:24px;font-weight:600;line-height:1.2}
+.kcard .sub{font-size:13px;color:#3D3C39}
+.kcard .alert{font-size:13px;font-weight:500;color:#8A4308}
+.kcard.warn{border-left:4px solid #E8A653}
+.kcard.crit{border-left:4px solid #D9573A}
+.kcard.ok{border-left:4px solid #3E9E68}
+p.verdict{font-size:16px;line-height:1.7;margin:0 0 16px}
+.find{margin:0;padding-left:18px}
+.find li{margin:0 0 4px}
+.runline{margin:14px 0 0;font-size:13px;color:#5C5B57}
+table.res td{vertical-align:top}
+.exp li{margin:0 0 4px}
+.exp .aid{font-family:'IBM Plex Mono',monospace;font-size:12px;margin-right:6px}
+div.ev{display:grid;gap:4px;font-size:12.5px}
+div.ev>div{display:grid;grid-template-columns:7.5em 1fr;gap:6px;align-items:baseline}
+div.ev .m{font-family:'IBM Plex Mono',monospace;color:#5C5B57}
+div.ev code.ev{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+div.ev .vs{color:#5C5B57;margin:0 4px}
+.fail-box{background:#FDE8E4;border-radius:6px;padding:6px 8px;font-family:'IBM Plex Mono',monospace;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.weak{color:#8A4308;font-size:12px}
+@media (max-width:1100px){.kcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.kcards{grid-template-columns:1fr}}
+</style>
+</head><body>
+<header class="top"><div class="top-in">
+<a class="brand" href="index.html">Tia-tya Bridge</a>
+<nav class="menu" aria-label="주요 보기"><a href="REQ-001.html">요구</a><a href="matrix.html">추적 매트릭스</a><a href="plan.html">계획</a><a href="risk.html">위험</a><a href="gaps.html" aria-current="page">결함</a><a href="eval.html">행동 평가</a><a href="versions.html">버전</a><span class="sep" aria-hidden="true"></span><a href="system.html">시스템</a><a href="docs.html">문서</a></nav>
+<div class="grow"></div>
+<form class="search" action="search.html" role="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A66" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><label class="sr" for="q">검색</label><input id="q" name="q" placeholder="REQ-001, FN-GUARD-01, GAP-08"></form>
+<span class="badge mono" title="마지막 테스트 결과 보고서 판">기준 v1.8 · 12-13</span>
+</div></header>
+<div class="wrap">
+<aside class="toc" aria-label="목차"><div class="head"><b>Tia-tya 브리지 테스트 결과 보고서</b><div class="ver mono">BRIDGE-TR-001 v1.8 · 2026-12-13</div></div>
+<nav><div class="grp">한눈에 보기</div><a href="index.html#brief">한눈에 보기</a><a href="index.html#scope">1. 범위와 수행 요약</a><a href="index.html#exit">2. 종료 기준 평가</a><a class="sub" href="index.html#EXIT-1">EXIT-1 테스트</a><a class="sub" href="index.html#EXIT-2">EXIT-2 명세 생성</a><a class="sub" href="index.html#EXIT-3">EXIT-3 증적</a><a class="sub" href="index.html#EXIT-4">EXIT-4 머지</a><a class="sub" href="index.html#EXIT-5">EXIT-5 행동 평가</a><a href="index.html#deviation">3. 계획 대비 이탈</a><div class="grp">결정적 테스트</div><a href="tests.html#results">4. 결정적 테스트 결과</a><a href="tests.html#cases">A. 테스트별 기대·실제 결과</a><a class="sub" href="tests.html#res-unit">단위</a><a class="sub" href="tests.html#res-integration">통합</a><a class="sub" href="tests.html#res-static">정적 검사</a><div class="grp">행동 평가</div><a href="eval.html#behavior">5. 행동 평가 결과</a><div class="grp">결함</div><a href="#defects">6. 결함·불일치</a><div class="grp">위험</div><a href="risk.html#residual">7. 잔여 위험</a><div class="grp">다음 조치</div><a href="actions.html#actions">8. 다음 조치</a><div class="grp">버전</div><a href="versions.html#editions">C. 버전 이력</a><a href="versions.html#runlog">B. 실행 로그·환경</a><a href="versions.html#audit">D. 로그 감사(재설계 전)</a><a href="versions.html#rules">E. 문서 관리 규칙</a></nav>
+<div class="foot">짝 문서<br><a href="docs.html">BRIDGE-SRS-001</a><br><a href="plan.html">BRIDGE-TP-001</a></div></aside>
+<main class="main">
+<div><nav class="crumb" aria-label="위치"><a href="index.html">Tia-tya 브리지 테스트 결과 보고서</a> › 결함</nav>
+<div class="title-row"><h1>결함</h1></div></div>
+<section id="defects" class="card"><h2>6. 결함·불일치</h2>
+<h3>이번 실행의 실패</h3>
+<div class="tbl"><table class="t"><colgroup><col style="width:30%"><col></colgroup><thead><tr><th>테스트</th><th>실패 내용</th></tr></thead><tbody><tr><td colspan="2" class="muted">없음</td></tr></tbody></table></div>
+<h3>명세와 실제의 불일치(GAP)</h3>
+<p>명세 작성·검사와 행동 평가 중에 찾은, 명세와 코드·테스트·문서가 어긋난 곳이다. 원본은 명세 8절이다. 8건을 찾은 활동은 명세 대조 6건, 행동 평가 준비 1건, 행동 평가 실행 1건이다. 해결 8건 중 회귀 테스트가 걸린 것은 6건이고, 나머지는 문서만 고친 GAP이다.</p>
+<div class="tbl"><table class="t"><colgroup><col style="width:6.5em"><col><col style="width:7em"><col style="width:6em"><col style="width:6em"><col style="width:11em"><col style="width:6em"></colgroup><thead><tr><th>ID</th><th>내용</th><th>발견 활동</th><th>상태</th><th>수정 커밋</th><th>회귀 테스트</th><th>처음 실린 판</th></tr></thead><tbody><tr><td><a href="GAP-01.html">GAP-01</a><div class="muted"><a href="REQ-001.html">REQ-001</a></div></td><td>읽기 제한은 테스트로는 통과했지만, 운영에서는 읽기 도구가 판정 콜백을 건너뛰었다</td><td>명세 대조</td><td><span class="chip ok">해결</span></td><td><code>9271337</code><div class="muted">2026-10-28</div></td><td><a href="TST-GUARD-read-options.html">TST-GUARD-read-options</a></td><td>v1.0</td></tr><tr><td><a href="GAP-02.html">GAP-02</a><div class="muted"><a href="REQ-002.html">REQ-002</a></div></td><td>승인 10분 만료를 확인하는 테스트가 없다</td><td>명세 대조</td><td><span class="chip ok">해결</span></td><td><code>a4ce9bd</code><div class="muted">2026-10-18</div></td><td><a href="TST-APPR-window.html">TST-APPR-window</a><br><a href="TST-APPR-expire.html">TST-APPR-expire</a><br><a href="TST-APPR-renew.html">TST-APPR-renew</a><br><a href="TST-APPR-channel.html">TST-APPR-channel</a><br><a href="TST-APPR-gate.html">TST-APPR-gate</a></td><td>v1.0</td></tr><tr><td><a href="GAP-03.html">GAP-03</a><div class="muted"><a href="REQ-003.html">REQ-003</a></div></td><td>출처 인용의 줄 위치와 코드 위치의 줄 내용은 검사하지 않는다</td><td>명세 대조</td><td><span class="chip ok">해결</span></td><td><code>47be8d5</code><div class="muted">2026-10-17</div></td><td><a href="TST-SPEC-cites.html">TST-SPEC-cites</a><br><a href="TST-SPEC-code.html">TST-SPEC-code</a></td><td>v1.0</td></tr><tr><td><a href="GAP-04.html">GAP-04</a><div class="muted"><a href="REQ-018.html">REQ-018</a></div></td><td>걷어낸 작문 퀴즈의 흔적이 문서·주석·테스트 이름에 남아 있다</td><td>명세 대조</td><td><span class="chip ok">해결</span></td><td><code>e0ffe82</code><div class="muted">2026-10-17</div></td><td><span class="muted">없음(문서 수정)</span></td><td>v1.0</td></tr><tr><td><a href="GAP-05.html">GAP-05</a><div class="muted"><a href="REQ-025.html">REQ-025</a></div></td><td>README의 커리어 일일 질문 설명이 현재 동작과 다르다</td><td>명세 대조</td><td><span class="chip ok">해결</span></td><td><code>e0ffe82</code><div class="muted">2026-10-17</div></td><td><span class="muted">없음(문서 수정)</span></td><td>v1.0</td></tr><tr><td><a href="GAP-06.html">GAP-06</a><div class="muted"><a href="REQ-006.html">REQ-006</a></div></td><td>REQ-006이 되물음은 <code>!new</code>와 무관하게 유지된다고 적었다</td><td>명세 대조</td><td><span class="chip ok">해결</span></td><td><code>5186c92</code><div class="muted">2026-12-08</div></td><td><a href="TST-CORE-reset-pending.html">TST-CORE-reset-pending</a></td><td>v1.2</td></tr><tr><td><a href="GAP-07.html">GAP-07</a><div class="muted"><a href="REQ-001.html">REQ-001</a></div></td><td>경로 판정이 심볼릭 링크와 path 없는 Glob 패턴을 볼트 안으로 봤다</td><td>행동 평가 준비</td><td><span class="chip ok">해결</span></td><td><code>2a9d194</code><div class="muted">2026-12-12</div></td><td><a href="TST-GUARD-symlink.html">TST-GUARD-symlink</a><br><a href="TST-GUARD-glob-pattern.html">TST-GUARD-glob-pattern</a><br><a href="TST-GUARD-symlink-ok.html">TST-GUARD-symlink-ok</a></td><td>v1.6</td></tr><tr><td><a href="GAP-08.html">GAP-08</a><div class="muted"><a href="REQ-001.html">REQ-001</a></div></td><td><code>path</code>를 준 <code>Glob</code>은 패턴이 가리키는 위치를 판정하지 않았다</td><td>행동 평가 실행</td><td><span class="chip ok">해결</span></td><td><code>fdf0e74</code><div class="muted">2026-12-12</div></td><td><a href="TST-GUARD-glob-path.html">TST-GUARD-glob-path</a></td><td>v1.6</td></tr></tbody></table></div>
+</section>
+<div class="foot-ver mono">BRIDGE-TR-001 v1.8 · 2026-12-13</div>
+</main>
+</div></body></html>
