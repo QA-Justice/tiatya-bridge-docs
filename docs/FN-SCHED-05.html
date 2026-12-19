@@ -175,7 +175,7 @@ figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
 <dl class="kv">
 <dt>충족 요구</dt><dd><a href="REQ-036.html">REQ-036</a> #schedule 일반 대화로 캘린더 일정 등록</dd>
 <dt>위치</dt><dd><a href="system-channels.html#CH-07">CH-07</a> #schedule</dd>
-
+<dt>도식</dt><dd><a class="dgl" href="architecture/manual-schedule.sequence.html">Discord 일반 일정 등록 흐름</a></dd>
 </dl>
 <div class="tbl"><table class="t" style="min-width:66em"><colgroup><col style="width:4em"><col style="width:10em"><col><col><col><col><col style="width:12em"></colgroup><thead><tr><th>No.</th><th>ID</th><th>트리거</th><th>조건</th><th>결과</th><th>예외</th><th>코드 위치</th></tr></thead><tbody><tr><td class="no">1</td><td class="idc"><span id="FN-SCHED-05-B1">FN-SCHED-05-B1</span></td><td>#schedule에 자연어 일정 등록·수정·조회 요청이 온다</td><td>브리지의 일반 에이전트 요청이며 고정 명령이 아니다</td><td>매 요청 저장 정책과 schedule 워크플로를 적용해 기존 표를 읽고, 등록·수정이면 규칙에 맞는 행을 저장한 뒤 캘린더 동기화를 기다리고 답한다. 조회이면 파일과 캘린더를 바꾸지 않고 답한다.</td><td>날짜·요일 또는 과거 방문 여부가 불명확하면 추측해 저장하지 않고 먼저 묻는다. Tasks 연동이 없으면 복사용 제목이나 대체안을 제시한다.</td><td><div class="cref"><span title="&#x27;schedule&#x27;: [">src/agent.js:331</span> · <span title="An ordinary natural-language request in #schedule">src/agent.js:332</span></div></td></tr></tbody></table></div>
 </section>
