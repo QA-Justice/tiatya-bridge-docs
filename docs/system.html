@@ -160,7 +160,7 @@ figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
 <nav class="menu" aria-label="주요 보기"><a href="REQ-001.html">요구</a><a href="matrix.html">추적 매트릭스</a><a href="plan.html">계획</a><a href="index.html">결과 보고서</a><span class="sep" aria-hidden="true"></span><a href="system.html" aria-current="page">시스템</a><a href="docs.html">문서</a><a href="map.html">지도</a></nav>
 <div class="grow"></div>
 <form class="search" action="search.html" role="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A66" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><label class="sr" for="q">검색</label><input id="q" name="q" placeholder="REQ-001, FN-GUARD-01, GAP-08"></form>
-<span class="badge mono" title="마지막 테스트 결과 보고서 판">기준 v1.12 · 12-13</span>
+<span class="badge mono" title="마지막 테스트 결과 보고서 판">기준 v1.13 · 12-19</span>
 </div></header>
 <div class="wrap">
 <aside class="toc" aria-label="시스템 목차"><div class="head"><b>시스템</b><div class="ver mono">채널 9 · 명령 23 · 인터페이스 9</div></div><nav><a href="system.html" aria-current="page">개요·구조</a><a class="sub" href="#brief-ch">채널</a><a class="sub" href="#brief-state">상태</a><a class="sub" href="#dg-system">브리지 시스템 구조</a><a class="sub" href="#dg-docs">명세를 고쳐야 하는 경로</a><a class="sub" href="#brief-arch">세부 도식</a><a href="system-channels.html">채널·명령</a><a class="sub" href="system-channels.html#ch-list">채널 9</a><a class="sub" href="system-channels.html#cmd-list">명령 23</a><a class="sub" href="system-channels.html#msg-list">메시지 32</a><a href="system-env.html">제품 환경</a><a class="sub" href="system-env.html#env-users">사용자 특성</a><a class="sub" href="system-env.html#env-constraints">제약</a><a class="sub" href="system-env.html#env-assumptions">가정과 의존</a><a class="sub" href="system-env.html#env-if">외부 인터페이스 9</a></nav></aside>
@@ -177,7 +177,7 @@ figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
 <h3 id="brief-arch">세부 도식</h3><p>요청 흐름, 승인, 상태 변화를 상황별로 그린 도식입니다. 요구·기능 화면의 '도식' 칸에도 링크되어 있습니다.</p>
 <div class="tbl"><table class="t" style="min-width:23em"><colgroup><col style="width:4em"><col style="width:9em"><col></colgroup><thead><tr><th>No.</th><th>종류</th><th>도식</th></tr></thead><tbody><tr><td class="no">1</td><td>구조도</td><td><a class="dgl" href="architecture/tia-tya-runtime.architecture.html">Tia-tya 전체 런타임 구조</a></td></tr><tr><td class="no">2</td><td>순서도</td><td><a class="dgl" href="architecture/direct-approval.sequence.html">direct 초대 승인 흐름</a><br><a class="dgl" href="architecture/direct-rejection.sequence.html">direct 초대 거절 흐름</a><br><a class="dgl" href="architecture/discord-request.sequence.html">Discord 에이전트 요청 처리 흐름</a><br><a class="dgl" href="architecture/manual-schedule.sequence.html">Discord 일반 일정 등록 흐름</a></td></tr><tr><td class="no">3</td><td>작업 흐름</td><td><a class="dgl" href="architecture/change-pipeline.workflow.html">변경 반영 흐름 — 수정에서 공개·운영까지</a><br><a class="dgl" href="architecture/write-permission.workflow.html">파일 쓰기 권한·새 폴더 승인·게시 분리</a></td></tr><tr><td class="no">4</td><td>상태 변화</td><td><a class="dgl" href="architecture/group-status.lifecycle.html">초대 모임 상태 생명주기</a><br><a class="dgl" href="architecture/pending-question.lifecycle.html">필수 정보 되물음과 요청 재개 생명주기</a><br><a class="dgl" href="architecture/recall-quiz.lifecycle.html">#translate 즉답 퀴즈 — 표현 하나의 복습 주기</a></td></tr></tbody></table></div>
 </section>
-<div class="foot-ver mono">BRIDGE-SRS-001 v1.50 · 2026-12-13</div>
+<div class="foot-ver mono">BRIDGE-SRS-001 v1.51 · 2026-12-19</div>
 </main>
 </div>
 <script>(function(){
