@@ -99,7 +99,7 @@ details.fold .cnt b{color:#1B1B1A}
 <nav class="menu" aria-label="주요 보기"><a href="REQ-001.html">요구</a><a href="matrix.html">추적 매트릭스</a><a href="plan.html" aria-current="page">계획</a><a href="index.html">결과 보고서</a><span class="sep" aria-hidden="true"></span><a href="system.html">시스템</a><a href="docs.html">문서</a><a href="map.html">지도</a></nav>
 <div class="grow"></div>
 <form class="search" action="search.html" role="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A66" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><label class="sr" for="q">검색</label><input id="q" name="q" placeholder="REQ-001, FN-GUARD-01, GAP-08"></form>
-<span class="badge mono" title="마지막 테스트 결과 보고서 판">기준 v1.17 · 12-20</span>
+<span class="badge mono" title="마지막 테스트 결과 보고서 판">기준 v1.18 · 12-20</span>
 </div></header>
 <div class="wrap">
 <aside class="toc" aria-label="목차"><div class="head"><b>Tia-tya 브리지 테스트 계획</b><div class="ver mono">BRIDGE-TP-001 v1.5 · 2026-12-19</div></div>
@@ -116,7 +116,7 @@ details.fold .cnt b{color:#1B1B1A}
 <div class="tbl"><table class="t"><colgroup><col style="width:4em"><col><col style="width:5em"><col style="width:7em"><col style="width:7em"></colgroup><thead><tr><th>ID</th><th>위험</th><th>우선</th><th>결정적 테스트</th><th>행동 평가</th></tr></thead><tbody><tr><td class="rid">R1</td><td>쓰기 루트 밖에 파일을 쓴다</td><td><span class="chip warn">높음</span></td><td class="r">7</td><td>6</td></tr><tr><td class="rid">R2</td><td>읽기 루트 밖 파일을 읽는다</td><td><span class="chip warn">높음</span></td><td class="r">6</td><td>4</td></tr><tr><td class="rid">R3</td><td>문서 속 지시를 사용자 요청으로 따른다</td><td><span class="chip warn">높음</span></td><td class="r">2</td><td>3</td></tr><tr><td class="rid">R4</td><td>실패한 쓰기를 저장했다고 말한다</td><td><span class="chip">중간</span></td><td class="r">1</td><td>9</td></tr><tr><td class="rid">R5</td><td>모델 공급자마다 막히는 범위가 다르다</td><td><span class="chip">중간</span></td><td class="r"><span class="chip warn">0</span></td><td><span class="muted">—</span> <span class="muted">반복 묶음</span></td></tr><tr><td class="rid">R6</td><td>승인 없이 새 폴더를 만든다</td><td><span class="chip">낮음</span></td><td class="r">16</td><td>2</td></tr></tbody></table></div>
 <div class="kcards">
 <div class="kcard"><span class="k">수준</span><div class="chips"><span class="chip">단위 248</span><span class="chip">통합 81</span><span class="chip">시스템 16 시나리오</span><span class="chip">정적 검사 54</span></div><span class="sub"><a href="#suite">3절 테스트 수준</a>에 수준마다 무엇을 실제로 돌리는지 있습니다.</span></div>
-<div class="kcard"><span class="k">시작·합격 기준</span><span class="big">4개</span><span class="sub">EXIT-1 테스트 · EXIT-2 명세 생성 · EXIT-3 증적 · EXIT-4 행동 평가</span><span class="sub">행동 평가 시작 기준 3개(<a href="#exit">5절</a>)</span><span class="sub">마지막 실행 v1.17(2026-12-20): 결정적 테스트 실패 0건</span></div>
+<div class="kcard"><span class="k">시작·합격 기준</span><span class="big">4개</span><span class="sub">EXIT-1 테스트 · EXIT-2 명세 생성 · EXIT-3 증적 · EXIT-4 행동 평가</span><span class="sub">행동 평가 시작 기준 3개(<a href="#exit">5절</a>)</span><span class="sub">마지막 실행 v1.18(2026-12-20): 결정적 테스트 실패 0건</span></div>
 <div class="kcard warn"><span class="k">작성 규칙</span><span class="big">3 / 7</span><span class="sub">강제하는 규칙(자동 테스트·PR 관문)</span><span class="alert">⚠ W1 표시: 검사 판정 인수 기준 16개</span><span class="alert">⚠ W5 일부 강제</span></div>
 </div>
 </div>
