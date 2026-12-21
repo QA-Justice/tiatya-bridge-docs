@@ -8,6 +8,9 @@
 body{margin:0;background:#F6F6F3;color:#1B1B1A;font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
 a{color:#2452C7;text-decoration:none}a:hover{color:#163A99;text-decoration:underline}
 code,pre,.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+code,.mono{overflow-wrap:break-word;word-break:keep-all}
+.rid{overflow-wrap:break-word}
+.nb,td.idc,h1 .id{overflow-wrap:normal;word-break:keep-all;white-space:nowrap}
 code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .top{background:#FFFFFF;border-bottom:1px solid #E3E2DD;padding:0 24px;position:sticky;top:0;z-index:5}
 .top-in{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
@@ -20,6 +23,8 @@ code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .grow{flex:1 1 120px}
 .search{display:flex;align-items:center;gap:8px;border:1px solid #D6D5CF;border-radius:8px;padding:0 10px;height:36px;background:#FFFFFF;min-width:240px;margin:0}
 .search input{border:0;outline:0;flex:1;font:inherit;background:transparent;color:#1B1B1A}
+.search:focus-within{border-color:#2452C7;box-shadow:0 0 0 3px #EEF2FC}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #2452C7;outline-offset:2px}
 .sr{position:absolute;left:-9999px}
 .badge{font-size:12px;color:#5C5B57;border:1px solid #D6D5CF;border-radius:6px;padding:4px 8px}
 .wrap{max-width:1400px;margin:0 auto;padding:20px 24px 48px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
@@ -31,6 +36,10 @@ code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .toc a{display:block;padding:5px 10px;border-radius:6px;color:#1B1B1A;font-size:13px}
 .toc a.sub{padding-left:22px;color:#4A4A47;font-size:12.5px}
 .toc a:hover{background:#F6F6F3;text-decoration:none}
+.toc .foot a{color:#2452C7}
+.toc-toggle{display:none;width:100%;margin:0;padding:6px 10px;border:0;border-radius:6px;background:transparent;font:inherit;font-weight:600;color:#1B1B1A;text-align:left;cursor:pointer}
+.toc-toggle::before{content:'▸';display:inline-block;width:1.2em;color:#5C5B57}
+.toc-toggle[aria-expanded=true]::before{content:'▾'}
 .toc .foot{padding:10px 10px 0;margin-top:8px;border-top:1px solid #EFEEEA;font-size:12px;color:#5C5B57}
 .main{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:16px}
 .crumb{font-size:13px;color:#5C5B57}
@@ -72,15 +81,15 @@ html{scroll-padding-top:72px}
 tr.arrive{animation:none}
 tr.arrive>td{animation:arrive-cell 1.8s ease-out}
 tr.arrive>td:first-child{animation-name:arrive-bar}
-@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}}
+@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}.toc-toggle{display:block}.toc.fold:not(.open)>:not(.toc-toggle){display:none}}
 
 .rid{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6A66}
-.cref{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B6A66;margin-top:4px;word-break:break-all}
+.cref{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B6A66;margin-top:4px}.cref span{display:block;white-space:nowrap}
 .q{color:#4A4A47;font-size:13px;border-left:3px solid #E3E2DD;padding-left:10px;margin-top:4px}
 .q.warn{border-color:#E8A653}
 .t td.no,.t th.no{color:#6B6A66;font-variant-numeric:tabular-nums;width:3.2em}
 td.idc,td.id{white-space:nowrap}
-.t tr.hl>td,.t tbody.hl>tr>td{background:#FFF8EC}
+.t tr.hl>td,.t td.hl{background:#FFF8EC}.t .dot{color:#C26A12;margin-left:4px}
 .grp-tbl>tbody+tbody>tr:first-child>td{border-top:2px solid #E3E2DD}
 .grp-tbl td.acc>div{color:#4A4A47;font-size:13px;margin-top:4px}
 .chip.zero{opacity:.35}.chip b{margin-left:5px;font-weight:600}
@@ -167,22 +176,22 @@ figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
 <main class="main">
 <header class="cover">
 <nav class="crumb" aria-label="위치">문서 › 관리 규칙</nav>
-<div class="title-row"><h1>Tia-tya 브리지 요구사항 명세 <span class="id">BRIDGE-SRS-001</span></h1><span class="chip">BRIDGE-SRS-001 v1.57 · 2026-12-20</span></div>
+<div class="title-row"><h1>Tia-tya 브리지 요구사항 명세 <span class="id">BRIDGE-SRS-001</span></h1><span class="chip">BRIDGE-SRS-001 v1.57 · <span class="nb">2026-12-20</span></span></div>
 <p class="lede">AI 에이전트가 무엇을 해도 되고 무엇을 하면 안 되는지, 그 규칙이 코드 어디서 지켜지고 어떤 테스트로 확인되는지를 따라갈 수 있게 만든 명세입니다.</p>
-<div class="chips muted" style="margin-top:8px"><span><b>기준판</b> 1880a6b (2026-12-20 커밋)</span> · <span><b>작성</b> 2026-10-03</span> · <span><b>범위</b> 이 명세는 <code>&lt;bridge&gt;</code> 저장소만 다룹니다. tia-board와 &#x27;약속을 잡아요&#x27;는 외부 시스템으로 보고, 호출 계약과 파일 경로만 적습니다. 모델의 세부 행동을 정하는 볼트 워크플로우 문서(<code>90-Meta/workflows/</code>)는 요구의 근거로만 인용합니다. 이 문서들은 따로 명세하지 않습니다.</span></div>
+<div class="chips muted" style="margin-top:8px"><span><b>기준판</b> 1880a6b (<span class="nb">2026-12-20</span> 커밋)</span> · <span><b>작성</b> <span class="nb">2026-10-03</span></span> · <span><b>범위</b> 이 명세는 <code>&lt;bridge&gt;</code> 저장소만 다룹니다. tia-board와 &#x27;약속을 잡아요&#x27;는 외부 시스템으로 보고, 호출 계약과 파일 경로만 적습니다. 모델의 세부 행동을 정하는 볼트 워크플로우 문서(<code>90-Meta/workflows/</code>)는 요구의 근거로만 인용합니다. 이 문서들은 따로 명세하지 않습니다.</span></div>
 </header>
 <section id="rules" class="card"><h2>문서 관리 규칙</h2>
 <h3 id="rules-src">원본·생성·검사</h3>
 <ul><li>원본: <code>spec/*.json</code>과 <code>scripts/gen-spec.mjs</code>가 명세의 원본입니다. 사람은 요구의 근거와 규칙의 이유만 씁니다. 숫자와 매트릭스는 생성기가 계산합니다.</li><li>생성: <code>npm run docs:spec</code>이 포털 <code>docs/portal/</code>의 명세·계획·보고서 화면과 전체 지도를 만듭니다. 화면 HTML을 직접 고치면 다음 생성에서 지워집니다.</li><li>검사: <code>npm test</code>가 끊긴 참조, 없는 테스트 이름, 밀린 출처 인용, 잘못된 코드 위치, 낡은 화면을 잡습니다. 문체 검사를 강제하는 경로의 문체 위반(<code>spec/STYLE.md</code>)도 잡습니다.</li></ul>
 <h3 id="rules-dist">배포·보관</h3>
-<ul><li>커밋: 원본과 HTML을 함께 커밋합니다(git, <code>QA-Justice/tiatya-bridge</code>). 판과 변경 이유는 커밋과 E절 변경 기록에 남깁니다.</li><li>공개: <code>master</code>에서 HTML이 바뀌면 운영 정보를 가린 사본이 <code>QA-Justice/tiatya-bridge-docs</code>에 PR로 올라갑니다. PR을 머지하면 https://qa-justice.github.io/tiatya-bridge-docs/ 에 게시됩니다(FN-DOCS-03). 원본과 다르면 원본을 따릅니다.</li><li>보관: 지난 판은 git 이력에 보관합니다. 해결한 불일치(GAP)는 지우지 않습니다. 상태만 &#x27;해결&#x27;로 바꿔 8절에 남깁니다.</li></ul>
+<ul><li>커밋: 원본과 HTML을 함께 커밋합니다(git, <code>QA-Justice/tiatya-bridge</code>). 판과 변경 이유는 커밋과 E절 변경 기록에 남깁니다.</li><li>공개: <code>master</code>에서 HTML이 바뀌면 운영 정보를 가린 사본이 <code>QA-Justice/tiatya-bridge-docs</code>에 PR로 올라갑니다. PR을 머지하면 https://qa-justice.github.io/tiatya-bridge-docs/ 에 게시됩니다(<span class="nb">FN-DOCS-03</span>). 원본과 다르면 원본을 따릅니다.</li><li>보관: 지난 판은 git 이력에 보관합니다. 해결한 불일치(GAP)는 지우지 않습니다. 상태만 &#x27;해결&#x27;로 바꿔 8절에 남깁니다.</li></ul>
 </section>
 <section id="tests" class="card"><h2>테스트</h2>
 <h3 id="test-plan">테스트 계획</h3>
 <p>테스트 범위·접근·환경·작성 규칙·실행 시점·합격 기준·수용한 위험은 <a href="plan.html">BRIDGE-TP-001 테스트 계획</a>에 있다. 요구마다 걸린 테스트는 요구 화면에, 버전별 실행 결과는 <a href="index.html">테스트 결과 보고서</a>에 있다.</p>
-<ul class="sig"><li><span class="chip ok">정상</span><span>기준판 시점 실행: 2026-12-20 <code>1880a6b</code> · 383건 중 통과 383, 실패 0</span></li></ul>
+<ul class="sig"><li><span class="chip ok">정상</span><span>기준판 시점 실행: <span class="nb">2026-12-20</span> <code>1880a6b</code> · 383건 중 통과 383, 실패 0</span></li></ul>
 </section>
-<div class="foot-ver mono">BRIDGE-SRS-001 v1.57 · 2026-12-20</div>
+<div class="foot-ver mono">BRIDGE-SRS-001 v1.57 · <span class="nb">2026-12-20</span></div>
 </main>
 </div>
 <script>(function(){
@@ -219,6 +228,11 @@ var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
 if(u.pathname===location.pathname&&u.hash&&u.hash===location.hash){ev.preventDefault();arrive(byHash(u.hash),true);return;}
 if(u.origin===location.origin&&u.pathname!==location.pathname&&!u.hash&&!(bar&&bar.contains(a)))store(u.pathname);});
 var side=document.querySelector('.toc');if(!side)return;
+var tg=document.createElement('button');tg.type='button';tg.className='toc-toggle';tg.textContent='목차';tg.setAttribute('aria-expanded','false');
+function fold(open){side.classList.toggle('open',open);tg.setAttribute('aria-expanded',open?'true':'false');}
+tg.addEventListener('click',function(){fold(!side.classList.contains('open'));});
+side.insertBefore(tg,side.firstChild);side.classList.add('fold');
+side.addEventListener('click',function(ev){if(ev.target&&ev.target.closest&&ev.target.closest('a[href]'))fold(false);});
 var links=[],targets=[];
 [].forEach.call(side.querySelectorAll('a[href]'),function(a){
 var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}

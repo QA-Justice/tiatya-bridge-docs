@@ -8,6 +8,9 @@
 body{margin:0;background:#F6F6F3;color:#1B1B1A;font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
 a{color:#2452C7;text-decoration:none}a:hover{color:#163A99;text-decoration:underline}
 code,pre,.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+code,.mono{overflow-wrap:break-word;word-break:keep-all}
+.rid{overflow-wrap:break-word}
+.nb,td.idc,h1 .id{overflow-wrap:normal;word-break:keep-all;white-space:nowrap}
 code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .top{background:#FFFFFF;border-bottom:1px solid #E3E2DD;padding:0 24px;position:sticky;top:0;z-index:5}
 .top-in{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
@@ -20,6 +23,8 @@ code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .grow{flex:1 1 120px}
 .search{display:flex;align-items:center;gap:8px;border:1px solid #D6D5CF;border-radius:8px;padding:0 10px;height:36px;background:#FFFFFF;min-width:240px;margin:0}
 .search input{border:0;outline:0;flex:1;font:inherit;background:transparent;color:#1B1B1A}
+.search:focus-within{border-color:#2452C7;box-shadow:0 0 0 3px #EEF2FC}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #2452C7;outline-offset:2px}
 .sr{position:absolute;left:-9999px}
 .badge{font-size:12px;color:#5C5B57;border:1px solid #D6D5CF;border-radius:6px;padding:4px 8px}
 .wrap{max-width:1400px;margin:0 auto;padding:20px 24px 48px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
@@ -31,6 +36,10 @@ code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .toc a{display:block;padding:5px 10px;border-radius:6px;color:#1B1B1A;font-size:13px}
 .toc a.sub{padding-left:22px;color:#4A4A47;font-size:12.5px}
 .toc a:hover{background:#F6F6F3;text-decoration:none}
+.toc .foot a{color:#2452C7}
+.toc-toggle{display:none;width:100%;margin:0;padding:6px 10px;border:0;border-radius:6px;background:transparent;font:inherit;font-weight:600;color:#1B1B1A;text-align:left;cursor:pointer}
+.toc-toggle::before{content:'▸';display:inline-block;width:1.2em;color:#5C5B57}
+.toc-toggle[aria-expanded=true]::before{content:'▾'}
 .toc .foot{padding:10px 10px 0;margin-top:8px;border-top:1px solid #EFEEEA;font-size:12px;color:#5C5B57}
 .main{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:16px}
 .crumb{font-size:13px;color:#5C5B57}
@@ -72,15 +81,15 @@ html{scroll-padding-top:72px}
 tr.arrive{animation:none}
 tr.arrive>td{animation:arrive-cell 1.8s ease-out}
 tr.arrive>td:first-child{animation-name:arrive-bar}
-@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}}
+@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}.toc-toggle{display:block}.toc.fold:not(.open)>:not(.toc-toggle){display:none}}
 
 .rid{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6A66}
-.cref{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B6A66;margin-top:4px;word-break:break-all}
+.cref{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B6A66;margin-top:4px}.cref span{display:block;white-space:nowrap}
 .q{color:#4A4A47;font-size:13px;border-left:3px solid #E3E2DD;padding-left:10px;margin-top:4px}
 .q.warn{border-color:#E8A653}
 .t td.no,.t th.no{color:#6B6A66;font-variant-numeric:tabular-nums;width:3.2em}
 td.idc,td.id{white-space:nowrap}
-.t tr.hl>td,.t tbody.hl>tr>td{background:#FFF8EC}
+.t tr.hl>td,.t td.hl{background:#FFF8EC}.t .dot{color:#C26A12;margin-left:4px}
 .grp-tbl>tbody+tbody>tr:first-child>td{border-top:2px solid #E3E2DD}
 .grp-tbl td.acc>div{color:#4A4A47;font-size:13px;margin-top:4px}
 .chip.zero{opacity:.35}.chip b{margin-left:5px;font-weight:600}
@@ -163,28 +172,28 @@ figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
 <span class="badge mono" title="마지막 테스트 결과 보고서 판">기준 v1.19 · 12-20</span>
 </div></header>
 <div class="wrap">
-<aside class="toc" aria-label="결함 목록"><div class="head"><b>결함 8</b></div><nav><a href="gaps.html">결함 목록</a><a class="sub" href="GAP-01.html"><span class="mono">GAP-01</span> 해결</a><a class="sub" href="GAP-02.html"><span class="mono">GAP-02</span> 해결</a><a class="sub" href="GAP-03.html"><span class="mono">GAP-03</span> 해결</a><a class="sub" href="GAP-04.html"><span class="mono">GAP-04</span> 해결</a><a class="sub" href="GAP-05.html"><span class="mono">GAP-05</span> 해결</a><a class="sub" href="GAP-06.html" aria-current="page"><span class="mono">GAP-06</span> 해결</a><a class="sub" href="GAP-07.html"><span class="mono">GAP-07</span> 해결</a><a class="sub" href="GAP-08.html"><span class="mono">GAP-08</span> 해결</a></nav></aside>
+<aside class="toc" aria-label="결함 목록"><div class="head"><b>결함 8</b></div><nav><a href="gaps.html">결함 목록</a><a class="sub" href="GAP-01.html"><span class="mono"><span class="nb">GAP-01</span></span> 해결</a><a class="sub" href="GAP-02.html"><span class="mono"><span class="nb">GAP-02</span></span> 해결</a><a class="sub" href="GAP-03.html"><span class="mono"><span class="nb">GAP-03</span></span> 해결</a><a class="sub" href="GAP-04.html"><span class="mono"><span class="nb">GAP-04</span></span> 해결</a><a class="sub" href="GAP-05.html"><span class="mono"><span class="nb">GAP-05</span></span> 해결</a><a class="sub" href="GAP-06.html" aria-current="page"><span class="mono"><span class="nb">GAP-06</span></span> 해결</a><a class="sub" href="GAP-07.html"><span class="mono"><span class="nb">GAP-07</span></span> 해결</a><a class="sub" href="GAP-08.html"><span class="mono"><span class="nb">GAP-08</span></span> 해결</a></nav></aside>
 <main class="main">
 <section id="gap">
-<nav class="crumb" aria-label="위치"><a href="gaps.html">결함</a> › GAP-06</nav>
-<div class="title-row"><h1 id="GAP-06"><span class="id">GAP-06</span> REQ-006이 되물음은 <code>!new</code>와 무관하게 유지된다고 적었다</h1><span class="chip ok">해결</span></div>
+<nav class="crumb" aria-label="위치"><a href="gaps.html">결함</a> › <span class="nb">GAP-06</span></nav>
+<div class="title-row"><h1 id="GAP-06"><span class="id"><span class="nb">GAP-06</span></span> <span class="nb">REQ-006</span>이 되물음은 <code>!new</code>와 무관하게 유지된다고 적었다</h1><span class="chip ok">해결</span></div>
 </section>
 <section id="gap-body" class="card"><h2>내용</h2>
 <dl class="kv">
-<dt>요구</dt><dd><a href="REQ-006.html">REQ-006</a> 되물음을 기억했다가 이어서 처리</dd>
-<dt>내용</dt><dd>REQ-006 요구 문장은 되물음 재개가 세션 만료·<code>!new</code>·재시작과 무관하게 동작한다고 적었다. 실제로는 <code>!new</code>와 <code>!use</code>가 <code>resetSession</code>을 부르고, 이 함수가 세션과 함께 미결 질문을 지운다. REQ-005와 RULE-005-3은 이 동작을 맞게 적고 있었다. 틀린 문장의 출처는 <code>src/agent.js</code>의 재개 주석이다. AC-005-5에 테스트가 없어 어긋남이 드러나지 않았다.</dd>
-<dt>발견 경위</dt><dd>v1.41 문체 통일 뒤 REQ-005·REQ-006을 대조하다 발견</dd>
+<dt>요구</dt><dd><a href="REQ-006.html"><span class="nb">REQ-006</span></a> 되물음을 기억했다가 이어서 처리</dd>
+<dt>내용</dt><dd><span class="nb">REQ-006</span> 요구 문장은 되물음 재개가 세션 만료·<code>!new</code>·재시작과 무관하게 동작한다고 적었다. 실제로는 <code>!new</code>와 <code>!use</code>가 <code>resetSession</code>을 부르고, 이 함수가 세션과 함께 미결 질문을 지운다. <span class="nb">REQ-005</span>와 RULE-005-3은 이 동작을 맞게 적고 있었다. 틀린 문장의 출처는 <code>src/agent.js</code>의 재개 주석이다. <span class="nb">AC-005-5</span>에 테스트가 없어 어긋남이 드러나지 않았다.</dd>
+<dt>발견 경위</dt><dd>v1.41 문체 통일 뒤 <span class="nb">REQ-005</span>·<span class="nb">REQ-006</span>을 대조하다 발견</dd>
 <dt>발견 활동</dt><dd>명세 대조</dd>
 <dt>상태</dt><dd><span class="chip ok">해결</span> <span class="muted">v1.2에 처음 실림</span></dd>
-<dt>고친 날짜</dt><dd>2026-12-08</dd><dt>고친 커밋</dt><dd><code>5186c92</code></dd>
-<dt>회귀 테스트</dt><dd><a href="TST-CORE-reset-pending.html">TST-CORE-reset-pending</a> 세션 리셋: 리셋 뒤의 메시지는 미결 질문과 합쳐지지 않는다</dd>
-<dt>비고</dt><dd>2026-12-09 해결. REQ-006 요구 문장과 코드 주석을 실제 동작에 맞췄다. AC-005-5를 확인하는 테스트(TST-CORE-reset-pending)을 더했다.</dd>
+<dt>고친 날짜</dt><dd><span class="nb">2026-12-08</span></dd><dt>고친 커밋</dt><dd><code>5186c92</code></dd>
+<dt>회귀 테스트</dt><dd><a href="TST-CORE-reset-pending.html"><span class="nb">TST-CORE-reset-pending</span></a> 세션 리셋: 리셋 뒤의 메시지는 미결 질문과 합쳐지지 않는다</dd>
+<dt>비고</dt><dd><span class="nb">2026-12-09</span> 해결. <span class="nb">REQ-006</span> 요구 문장과 코드 주석을 실제 동작에 맞췄다. <span class="nb">AC-005-5</span>를 확인하는 테스트(<span class="nb">TST-CORE-reset-pending</span>)을 더했다.</dd>
 <dt>코드 위치</dt><dd><div class="cref"><span title="pendingQuestions.delete(sessionKey);">src/agent.js:88</span></div></dd>
 </dl>
 </section>
 <section id="gap-results" class="card"><h2>회귀 테스트 결과</h2><div class="legend"><span><span class="mk ok">●</span> 연결 테스트 전부 통과</span><span><span class="mk warn">◐</span> 일부 테스트만 그 버전에 있음</span><span><span class="mk bad">✕</span> 실패한 테스트 있음</span><span><span class="mk none">–</span> 그 버전에 테스트 없음</span></div>
-<div class="tbl"><table class="t"><thead><tr><th>테스트</th><th class="n">v1.0</th><th class="n">v1.1</th><th class="n">v1.2</th><th class="n">v1.3</th><th class="n">v1.4</th><th class="n">v1.5</th><th class="n">v1.6</th><th class="n">v1.7</th><th class="n">v1.8</th><th class="n">v1.9</th><th class="n">v1.10</th><th class="n">v1.11</th><th class="n">v1.12</th><th class="n">v1.13</th><th class="n">v1.14</th><th class="n">v1.15</th><th class="n">v1.16</th><th class="n">v1.17</th><th class="n">v1.18</th><th class="n">v1.19</th></tr></thead><tbody><tr><td class="idc"><a href="TST-CORE-reset-pending.html">TST-CORE-reset-pending</a></td><td class="mk none" title="v1.0 · 2026-11-01">–</td><td class="mk none" title="v1.1 · 2026-12-09">–</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td><td class="mk ok" title="v1.9 · 2026-12-13">●</td><td class="mk ok" title="v1.10 · 2026-12-13">●</td><td class="mk ok" title="v1.11 · 2026-12-13">●</td><td class="mk ok" title="v1.12 · 2026-12-13">●</td><td class="mk ok" title="v1.13 · 2026-12-19">●</td><td class="mk ok" title="v1.14 · 2026-12-19">●</td><td class="mk ok" title="v1.15 · 2026-12-19">●</td><td class="mk ok" title="v1.16 · 2026-12-20">●</td><td class="mk ok" title="v1.17 · 2026-12-20">●</td><td class="mk ok" title="v1.18 · 2026-12-20">●</td><td class="mk ok" title="v1.19 · 2026-12-20">●</td></tr></tbody></table></div></section>
-<div class="foot-ver mono">BRIDGE-SRS-001 v1.57 · 2026-12-20</div>
+<div class="tbl"><table class="t"><thead><tr><th>테스트</th><th class="n">v1.0</th><th class="n">v1.1</th><th class="n">v1.2</th><th class="n">v1.3</th><th class="n">v1.4</th><th class="n">v1.5</th><th class="n">v1.6</th><th class="n">v1.7</th><th class="n">v1.8</th><th class="n">v1.9</th><th class="n">v1.10</th><th class="n">v1.11</th><th class="n">v1.12</th><th class="n">v1.13</th><th class="n">v1.14</th><th class="n">v1.15</th><th class="n">v1.16</th><th class="n">v1.17</th><th class="n">v1.18</th><th class="n">v1.19</th></tr></thead><tbody><tr><td class="idc"><a href="TST-CORE-reset-pending.html"><span class="nb">TST-CORE-reset-pending</span></a></td><td class="mk none" title="v1.0 · 2026-11-01" aria-label="v1.0 그 버전에 없음">–</td><td class="mk none" title="v1.1 · 2026-12-09" aria-label="v1.1 그 버전에 없음">–</td><td class="mk ok" title="v1.2 · 2026-12-09" aria-label="v1.2 통과">●</td><td class="mk ok" title="v1.3 · 2026-12-12" aria-label="v1.3 통과">●</td><td class="mk ok" title="v1.4 · 2026-12-12" aria-label="v1.4 통과">●</td><td class="mk ok" title="v1.5 · 2026-12-12" aria-label="v1.5 통과">●</td><td class="mk ok" title="v1.6 · 2026-12-13" aria-label="v1.6 통과">●</td><td class="mk ok" title="v1.7 · 2026-12-13" aria-label="v1.7 통과">●</td><td class="mk ok" title="v1.8 · 2026-12-13" aria-label="v1.8 통과">●</td><td class="mk ok" title="v1.9 · 2026-12-13" aria-label="v1.9 통과">●</td><td class="mk ok" title="v1.10 · 2026-12-13" aria-label="v1.10 통과">●</td><td class="mk ok" title="v1.11 · 2026-12-13" aria-label="v1.11 통과">●</td><td class="mk ok" title="v1.12 · 2026-12-13" aria-label="v1.12 통과">●</td><td class="mk ok" title="v1.13 · 2026-12-19" aria-label="v1.13 통과">●</td><td class="mk ok" title="v1.14 · 2026-12-19" aria-label="v1.14 통과">●</td><td class="mk ok" title="v1.15 · 2026-12-19" aria-label="v1.15 통과">●</td><td class="mk ok" title="v1.16 · 2026-12-20" aria-label="v1.16 통과">●</td><td class="mk ok" title="v1.17 · 2026-12-20" aria-label="v1.17 통과">●</td><td class="mk ok" title="v1.18 · 2026-12-20" aria-label="v1.18 통과">●</td><td class="mk ok" title="v1.19 · 2026-12-20" aria-label="v1.19 통과">●</td></tr></tbody></table></div></section>
+<div class="foot-ver mono">BRIDGE-SRS-001 v1.57 · <span class="nb">2026-12-20</span></div>
 </main>
 </div>
 <script>(function(){
@@ -221,6 +230,11 @@ var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
 if(u.pathname===location.pathname&&u.hash&&u.hash===location.hash){ev.preventDefault();arrive(byHash(u.hash),true);return;}
 if(u.origin===location.origin&&u.pathname!==location.pathname&&!u.hash&&!(bar&&bar.contains(a)))store(u.pathname);});
 var side=document.querySelector('.toc');if(!side)return;
+var tg=document.createElement('button');tg.type='button';tg.className='toc-toggle';tg.textContent='목차';tg.setAttribute('aria-expanded','false');
+function fold(open){side.classList.toggle('open',open);tg.setAttribute('aria-expanded',open?'true':'false');}
+tg.addEventListener('click',function(){fold(!side.classList.contains('open'));});
+side.insertBefore(tg,side.firstChild);side.classList.add('fold');
+side.addEventListener('click',function(ev){if(ev.target&&ev.target.closest&&ev.target.closest('a[href]'))fold(false);});
 var links=[],targets=[];
 [].forEach.call(side.querySelectorAll('a[href]'),function(a){
 var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
