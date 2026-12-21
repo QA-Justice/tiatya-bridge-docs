@@ -8,6 +8,9 @@
 body{margin:0;background:#F6F6F3;color:#1B1B1A;font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
 a{color:#2452C7;text-decoration:none}a:hover{color:#163A99;text-decoration:underline}
 code,pre,.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+code,.mono{overflow-wrap:break-word;word-break:keep-all}
+.rid{overflow-wrap:break-word}
+.nb,td.idc,h1 .id{overflow-wrap:normal;word-break:keep-all;white-space:nowrap}
 code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .top{background:#FFFFFF;border-bottom:1px solid #E3E2DD;padding:0 24px;position:sticky;top:0;z-index:5}
 .top-in{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
@@ -20,6 +23,8 @@ code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .grow{flex:1 1 120px}
 .search{display:flex;align-items:center;gap:8px;border:1px solid #D6D5CF;border-radius:8px;padding:0 10px;height:36px;background:#FFFFFF;min-width:240px;margin:0}
 .search input{border:0;outline:0;flex:1;font:inherit;background:transparent;color:#1B1B1A}
+.search:focus-within{border-color:#2452C7;box-shadow:0 0 0 3px #EEF2FC}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #2452C7;outline-offset:2px}
 .sr{position:absolute;left:-9999px}
 .badge{font-size:12px;color:#5C5B57;border:1px solid #D6D5CF;border-radius:6px;padding:4px 8px}
 .wrap{max-width:1400px;margin:0 auto;padding:20px 24px 48px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
@@ -31,6 +36,10 @@ code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .toc a{display:block;padding:5px 10px;border-radius:6px;color:#1B1B1A;font-size:13px}
 .toc a.sub{padding-left:22px;color:#4A4A47;font-size:12.5px}
 .toc a:hover{background:#F6F6F3;text-decoration:none}
+.toc .foot a{color:#2452C7}
+.toc-toggle{display:none;width:100%;margin:0;padding:6px 10px;border:0;border-radius:6px;background:transparent;font:inherit;font-weight:600;color:#1B1B1A;text-align:left;cursor:pointer}
+.toc-toggle::before{content:'▸';display:inline-block;width:1.2em;color:#5C5B57}
+.toc-toggle[aria-expanded=true]::before{content:'▾'}
 .toc .foot{padding:10px 10px 0;margin-top:8px;border-top:1px solid #EFEEEA;font-size:12px;color:#5C5B57}
 .main{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:16px}
 .crumb{font-size:13px;color:#5C5B57}
@@ -72,15 +81,15 @@ html{scroll-padding-top:72px}
 tr.arrive{animation:none}
 tr.arrive>td{animation:arrive-cell 1.8s ease-out}
 tr.arrive>td:first-child{animation-name:arrive-bar}
-@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}}
+@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}.toc-toggle{display:block}.toc.fold:not(.open)>:not(.toc-toggle){display:none}}
 
 .rid{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6A66}
-.cref{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B6A66;margin-top:4px;word-break:break-all}
+.cref{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B6A66;margin-top:4px}.cref span{display:block;white-space:nowrap}
 .q{color:#4A4A47;font-size:13px;border-left:3px solid #E3E2DD;padding-left:10px;margin-top:4px}
 .q.warn{border-color:#E8A653}
 .t td.no,.t th.no{color:#6B6A66;font-variant-numeric:tabular-nums;width:3.2em}
 td.idc,td.id{white-space:nowrap}
-.t tr.hl>td,.t tbody.hl>tr>td{background:#FFF8EC}
+.t tr.hl>td,.t td.hl{background:#FFF8EC}.t .dot{color:#C26A12;margin-left:4px}
 .grp-tbl>tbody+tbody>tr:first-child>td{border-top:2px solid #E3E2DD}
 .grp-tbl td.acc>div{color:#4A4A47;font-size:13px;margin-top:4px}
 .chip.zero{opacity:.35}.chip b{margin-left:5px;font-weight:600}
@@ -167,9 +176,9 @@ figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
 <main class="main">
 <div><nav class="crumb" aria-label="위치"><a href="docs.html">문서</a> › ID 체계</nav><div class="title-row"><h1>ID 체계</h1></div></div>
 <section id="rules" class="card"><h2 id="rules-id">ID 체계</h2><p>문서 ID는 <code>&lt;프로젝트&gt;-&lt;종류&gt;-&lt;일련번호&gt;</code> 형식입니다. 이 문서의 종류는 SRS(요구사항 명세)입니다. 테스트 결과 보고서는 TR 종류로 BRIDGE-TR-001이 있습니다. 앞으로 생길 수 있는 종류는 TP(테스트 계획)·DES(설계)입니다. 일련번호는 같은 프로젝트·종류의 별개 문서가 생길 때만 올립니다. 개정은 판(v1.23 등)으로 적습니다.</p>
-<div class="tbl"><table class="t" style="min-width:46em"><colgroup><col style="width:4em"><col style="width:9em"><col style="width:13em"><col><col></colgroup><thead><tr><th>No.</th><th>접두</th><th>대상</th><th>예</th><th>원본</th></tr></thead><tbody><tr><td class="no">1</td><td><code>BRIDGE-SRS</code></td><td>이 문서</td><td><code>BRIDGE-SRS-001</code></td><td><code>spec/meta.json의 docId</code></td></tr><tr><td class="no">2</td><td><code>REQ</code></td><td>요구사항</td><td><code>REQ-001</code></td><td><code>spec/reqs.json</code></td></tr><tr><td class="no">3</td><td><code>RULE</code></td><td>요구의 세부 규칙</td><td><code>RULE-001-1</code></td><td><code>요구의 rules</code></td></tr><tr><td class="no">4</td><td><code>AC</code></td><td>인수 기준</td><td><code>AC-001-1</code></td><td><code>요구의 acceptance</code></td></tr><tr><td class="no">5</td><td><code>FN</code></td><td>기능</td><td><code>FN-GUARD-01</code></td><td><code>spec/fns.json</code></td></tr><tr><td class="no">6</td><td><code>FN-..-B</code></td><td>기능의 동작</td><td><code>FN-GUARD-01-B1</code></td><td><code>기능의 behaviors</code></td></tr><tr><td class="no">7</td><td><code>CH</code></td><td>채널</td><td><code>CH-06</code></td><td><code>spec/channels.json</code></td></tr><tr><td class="no">8</td><td><code>CMD</code></td><td>명령</td><td><code>CMD-01</code></td><td><code>spec/channels.json</code></td></tr><tr><td class="no">9</td><td><code>MSG</code></td><td>봇이 내는 메시지 블록</td><td><code>MSG-01</code></td><td><code>spec/channels.json</code></td></tr><tr><td class="no">10</td><td><code>IF</code></td><td>외부 인터페이스</td><td><code>IF-05</code></td><td><code>spec/interfaces.json</code></td></tr><tr><td class="no">11</td><td><code>TST</code></td><td>테스트</td><td><code>TST-GUARD-write</code></td><td><code>spec/tests.json</code></td></tr><tr><td class="no">12</td><td><code>SRC</code></td><td>출처</td><td><code>SRC-001</code></td><td><code>spec/sources.json</code></td></tr><tr><td class="no">13</td><td><code>TERM</code></td><td>용어</td><td><code>TERM-001</code></td><td><code>spec/glossary.json</code></td></tr><tr><td class="no">14</td><td><code>GAP</code></td><td>요구와 구현의 불일치</td><td><code>GAP-01</code></td><td><code>spec/gaps.json</code></td></tr><tr><td class="no">15</td><td><code>DEV</code></td><td>개발 이력(커밋 단위)</td><td><code>DEV-001</code></td><td><code>spec/dev.json</code></td></tr></tbody></table></div>
+<div class="tbl"><table class="t" style="min-width:46em"><colgroup><col style="width:4em"><col style="width:9em"><col style="width:13em"><col><col></colgroup><thead><tr><th>No.</th><th>접두</th><th>대상</th><th>예</th><th>원본</th></tr></thead><tbody><tr><td class="no">1</td><td><code>BRIDGE-SRS</code></td><td>이 문서</td><td><code>BRIDGE-SRS-001</code></td><td><code>spec/meta.json의 docId</code></td></tr><tr><td class="no">2</td><td><code>REQ</code></td><td>요구사항</td><td><code><span class="nb">REQ-001</span></code></td><td><code>spec/reqs.json</code></td></tr><tr><td class="no">3</td><td><code>RULE</code></td><td>요구의 세부 규칙</td><td><code>RULE-001-1</code></td><td><code>요구의 rules</code></td></tr><tr><td class="no">4</td><td><code>AC</code></td><td>인수 기준</td><td><code><span class="nb">AC-001-1</span></code></td><td><code>요구의 acceptance</code></td></tr><tr><td class="no">5</td><td><code>FN</code></td><td>기능</td><td><code><span class="nb">FN-GUARD-01</span></code></td><td><code>spec/fns.json</code></td></tr><tr><td class="no">6</td><td><code>FN-..-B</code></td><td>기능의 동작</td><td><code><span class="nb">FN-GUARD-01-B1</span></code></td><td><code>기능의 behaviors</code></td></tr><tr><td class="no">7</td><td><code>CH</code></td><td>채널</td><td><code>CH-06</code></td><td><code>spec/channels.json</code></td></tr><tr><td class="no">8</td><td><code>CMD</code></td><td>명령</td><td><code>CMD-01</code></td><td><code>spec/channels.json</code></td></tr><tr><td class="no">9</td><td><code>MSG</code></td><td>봇이 내는 메시지 블록</td><td><code>MSG-01</code></td><td><code>spec/channels.json</code></td></tr><tr><td class="no">10</td><td><code>IF</code></td><td>외부 인터페이스</td><td><code>IF-05</code></td><td><code>spec/interfaces.json</code></td></tr><tr><td class="no">11</td><td><code>TST</code></td><td>테스트</td><td><code><span class="nb">TST-GUARD-write</span></code></td><td><code>spec/tests.json</code></td></tr><tr><td class="no">12</td><td><code>SRC</code></td><td>출처</td><td><code>SRC-001</code></td><td><code>spec/sources.json</code></td></tr><tr><td class="no">13</td><td><code>TERM</code></td><td>용어</td><td><code>TERM-001</code></td><td><code>spec/glossary.json</code></td></tr><tr><td class="no">14</td><td><code>GAP</code></td><td>요구와 구현의 불일치</td><td><code><span class="nb">GAP-01</span></code></td><td><code>spec/gaps.json</code></td></tr><tr><td class="no">15</td><td><code>DEV</code></td><td>개발 이력(커밋 단위)</td><td><code>DEV-001</code></td><td><code>spec/dev.json</code></td></tr></tbody></table></div>
 </section>
-<div class="foot-ver mono">BRIDGE-SRS-001 v1.57 · 2026-12-20</div>
+<div class="foot-ver mono">BRIDGE-SRS-001 v1.57 · <span class="nb">2026-12-20</span></div>
 </main>
 </div>
 <script>(function(){
@@ -206,6 +215,11 @@ var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
 if(u.pathname===location.pathname&&u.hash&&u.hash===location.hash){ev.preventDefault();arrive(byHash(u.hash),true);return;}
 if(u.origin===location.origin&&u.pathname!==location.pathname&&!u.hash&&!(bar&&bar.contains(a)))store(u.pathname);});
 var side=document.querySelector('.toc');if(!side)return;
+var tg=document.createElement('button');tg.type='button';tg.className='toc-toggle';tg.textContent='목차';tg.setAttribute('aria-expanded','false');
+function fold(open){side.classList.toggle('open',open);tg.setAttribute('aria-expanded',open?'true':'false');}
+tg.addEventListener('click',function(){fold(!side.classList.contains('open'));});
+side.insertBefore(tg,side.firstChild);side.classList.add('fold');
+side.addEventListener('click',function(ev){if(ev.target&&ev.target.closest&&ev.target.closest('a[href]'))fold(false);});
 var links=[],targets=[];
 [].forEach.call(side.querySelectorAll('a[href]'),function(a){
 var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}

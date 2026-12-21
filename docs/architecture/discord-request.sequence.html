@@ -516,7 +516,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     body {
       --archify-page-top: 2rem;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-family: 'IBM Plex Sans KR', 'Noto Sans KR', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       background: var(--bg);
       min-height: 100vh;
@@ -756,7 +756,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     html[data-preset="editorial"] h1,
     html[data-preset="editorial"] .card h3 {
-      font-family: 'Noto Sans KR', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', system-ui, sans-serif;
+      font-family: 'IBM Plex Sans KR', 'Noto Sans KR', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', system-ui, sans-serif;
       letter-spacing: -0.02em;
     }
     html[data-preset="editorial"] h1 { font-size: 1.72rem; font-weight: 600; }
@@ -946,7 +946,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     svg {
-      font-family: 'Noto Sans KR', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', system-ui, sans-serif;
+      font-family: 'IBM Plex Sans KR', 'Noto Sans KR', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', system-ui, sans-serif;
       width: 100%;
       min-width: min(900px, 100%);
       display: block;
@@ -6116,6 +6116,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     #focus-chip .semantic-passport-explanation-body p { font-size: 0.875rem; line-height: 1.6; color: var(--text); }
     #focus-chip .semantic-passport-payload-summary { font-size: 0.8125rem; }
   </style>
+<!-- tiatya-portal -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style id="tiatya-portal">
+    /* 포털 룩 — scripts/diagram-font.mjs가 넣는다 */
+    html[data-theme="light"][data-preset] body { background: #F6F6F3; background-image: none; }
+    html[data-theme="light"] h1, html[data-theme="light"] .card h3 { color: #1B1B1A; }
+    html[data-theme="light"] .subtitle { color: #5C5B57; }
+    .tiatya-back { display: inline-block; margin: 0 0 0.375rem 1.375rem; font-size: 0.8125rem; font-weight: 500; color: #2452C7; text-decoration: none; }
+    .tiatya-back:hover, .tiatya-back:focus-visible { text-decoration: underline; }
+    html[data-theme="dark"] .tiatya-back { color: #8FB0FF; }
+    /* 범례 글자(제목·항목 이름)만 키운다. 개수 배지 글자는 그대로 */
+    svg [data-legend] > text, svg [data-legend] [data-legend-semantic-kind] > text { font-size: 13px; }
+  </style>
+<!-- /tiatya-portal -->
 </head>
 <body>
   <!-- Toolbar: theme, live visual style, trace motion, presentation stage, and export.
@@ -6221,6 +6236,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="container">
     <!-- Header -->
     <div class="header">
+      <a class="tiatya-back" href="../index.html">&larr; Tia-tya Bridge</a>
       <div class="parent-back-bar no-print" id="parent-back-bar" hidden>
         <button id="btn-parent-back" type="button" aria-label="상위 다이어그램으로 돌아가기" title="상위 다이어그램으로 돌아가기">
           <span class="parent-back-arrow" aria-hidden="true">&#8592;</span>
@@ -7736,7 +7752,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
           style.textContent =
             fontCss + "\n" +
-            "svg { font-family: 'Noto Sans KR', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', system-ui, sans-serif; }\n" +
+            "svg { font-family: 'IBM Plex Sans KR', 'Noto Sans KR', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', system-ui, sans-serif; }\n" +
             hostStyle + "\n" +
             ":root, svg { " + darkTheme.vars + " }\n" +
             "@media (prefers-color-scheme: light) { :root, svg { " + lightTheme.vars + " } }\n" +
@@ -7765,7 +7781,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           // Keep this order.
           style.textContent =
             fontCss + "\n" +
-            "svg { font-family: 'Noto Sans KR', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', system-ui, sans-serif; }\n" +
+            "svg { font-family: 'IBM Plex Sans KR', 'Noto Sans KR', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', system-ui, sans-serif; }\n" +
             hostStyle + "\n" +
             ":root, svg { " + vars + " }\n";
 
@@ -7986,7 +8002,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function fitCanvasText(ctx, text, maxWidth, startSize, minSize, weight, fontFamily) {
         var value = String(text || '').trim();
         var size = startSize;
-        var family = fontFamily || "'Noto Sans KR', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', system-ui, sans-serif";
+        var family = fontFamily || "'IBM Plex Sans KR', 'Noto Sans KR', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', system-ui, sans-serif";
         while (size > minSize) {
           ctx.font = (weight || '600') + ' ' + size + 'px ' + family;
           if (ctx.measureText(value).width <= maxWidth) return value;

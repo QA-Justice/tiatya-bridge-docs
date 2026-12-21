@@ -8,6 +8,9 @@
 body{margin:0;background:#F6F6F3;color:#1B1B1A;font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
 a{color:#2452C7;text-decoration:none}a:hover{color:#163A99;text-decoration:underline}
 code,pre,.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+code,.mono{overflow-wrap:break-word;word-break:keep-all}
+.rid{overflow-wrap:break-word}
+.nb,td.idc,h1 .id{overflow-wrap:normal;word-break:keep-all;white-space:nowrap}
 code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .top{background:#FFFFFF;border-bottom:1px solid #E3E2DD;padding:0 24px;position:sticky;top:0;z-index:5}
 .top-in{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
@@ -20,6 +23,8 @@ code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .grow{flex:1 1 120px}
 .search{display:flex;align-items:center;gap:8px;border:1px solid #D6D5CF;border-radius:8px;padding:0 10px;height:36px;background:#FFFFFF;min-width:240px;margin:0}
 .search input{border:0;outline:0;flex:1;font:inherit;background:transparent;color:#1B1B1A}
+.search:focus-within{border-color:#2452C7;box-shadow:0 0 0 3px #EEF2FC}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #2452C7;outline-offset:2px}
 .sr{position:absolute;left:-9999px}
 .badge{font-size:12px;color:#5C5B57;border:1px solid #D6D5CF;border-radius:6px;padding:4px 8px}
 .wrap{max-width:1400px;margin:0 auto;padding:20px 24px 48px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
@@ -31,6 +36,10 @@ code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .toc a{display:block;padding:5px 10px;border-radius:6px;color:#1B1B1A;font-size:13px}
 .toc a.sub{padding-left:22px;color:#4A4A47;font-size:12.5px}
 .toc a:hover{background:#F6F6F3;text-decoration:none}
+.toc .foot a{color:#2452C7}
+.toc-toggle{display:none;width:100%;margin:0;padding:6px 10px;border:0;border-radius:6px;background:transparent;font:inherit;font-weight:600;color:#1B1B1A;text-align:left;cursor:pointer}
+.toc-toggle::before{content:'▸';display:inline-block;width:1.2em;color:#5C5B57}
+.toc-toggle[aria-expanded=true]::before{content:'▾'}
 .toc .foot{padding:10px 10px 0;margin-top:8px;border-top:1px solid #EFEEEA;font-size:12px;color:#5C5B57}
 .main{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:16px}
 .crumb{font-size:13px;color:#5C5B57}
@@ -72,15 +81,15 @@ html{scroll-padding-top:72px}
 tr.arrive{animation:none}
 tr.arrive>td{animation:arrive-cell 1.8s ease-out}
 tr.arrive>td:first-child{animation-name:arrive-bar}
-@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}}
+@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}.toc-toggle{display:block}.toc.fold:not(.open)>:not(.toc-toggle){display:none}}
 
 .rid{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6A66}
-.cref{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B6A66;margin-top:4px;word-break:break-all}
+.cref{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B6A66;margin-top:4px}.cref span{display:block;white-space:nowrap}
 .q{color:#4A4A47;font-size:13px;border-left:3px solid #E3E2DD;padding-left:10px;margin-top:4px}
 .q.warn{border-color:#E8A653}
 .t td.no,.t th.no{color:#6B6A66;font-variant-numeric:tabular-nums;width:3.2em}
 td.idc,td.id{white-space:nowrap}
-.t tr.hl>td,.t tbody.hl>tr>td{background:#FFF8EC}
+.t tr.hl>td,.t td.hl{background:#FFF8EC}.t .dot{color:#C26A12;margin-left:4px}
 .grp-tbl>tbody+tbody>tr:first-child>td{border-top:2px solid #E3E2DD}
 .grp-tbl td.acc>div{color:#4A4A47;font-size:13px;margin-top:4px}
 .chip.zero{opacity:.35}.chip b{margin-left:5px;font-weight:600}
@@ -163,28 +172,28 @@ figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
 <span class="badge mono" title="마지막 테스트 결과 보고서 판">기준 v1.19 · 12-20</span>
 </div></header>
 <div class="wrap">
-<aside class="toc" aria-label="결함 목록"><div class="head"><b>결함 8</b></div><nav><a href="gaps.html">결함 목록</a><a class="sub" href="GAP-01.html" aria-current="page"><span class="mono">GAP-01</span> 해결</a><a class="sub" href="GAP-02.html"><span class="mono">GAP-02</span> 해결</a><a class="sub" href="GAP-03.html"><span class="mono">GAP-03</span> 해결</a><a class="sub" href="GAP-04.html"><span class="mono">GAP-04</span> 해결</a><a class="sub" href="GAP-05.html"><span class="mono">GAP-05</span> 해결</a><a class="sub" href="GAP-06.html"><span class="mono">GAP-06</span> 해결</a><a class="sub" href="GAP-07.html"><span class="mono">GAP-07</span> 해결</a><a class="sub" href="GAP-08.html"><span class="mono">GAP-08</span> 해결</a></nav></aside>
+<aside class="toc" aria-label="결함 목록"><div class="head"><b>결함 8</b></div><nav><a href="gaps.html">결함 목록</a><a class="sub" href="GAP-01.html" aria-current="page"><span class="mono"><span class="nb">GAP-01</span></span> 해결</a><a class="sub" href="GAP-02.html"><span class="mono"><span class="nb">GAP-02</span></span> 해결</a><a class="sub" href="GAP-03.html"><span class="mono"><span class="nb">GAP-03</span></span> 해결</a><a class="sub" href="GAP-04.html"><span class="mono"><span class="nb">GAP-04</span></span> 해결</a><a class="sub" href="GAP-05.html"><span class="mono"><span class="nb">GAP-05</span></span> 해결</a><a class="sub" href="GAP-06.html"><span class="mono"><span class="nb">GAP-06</span></span> 해결</a><a class="sub" href="GAP-07.html"><span class="mono"><span class="nb">GAP-07</span></span> 해결</a><a class="sub" href="GAP-08.html"><span class="mono"><span class="nb">GAP-08</span></span> 해결</a></nav></aside>
 <main class="main">
 <section id="gap">
-<nav class="crumb" aria-label="위치"><a href="gaps.html">결함</a> › GAP-01</nav>
-<div class="title-row"><h1 id="GAP-01"><span class="id">GAP-01</span> 읽기 제한은 테스트로는 통과했지만, 운영에서는 읽기 도구가 판정 콜백을 건너뛰었다</h1><span class="chip ok">해결</span></div>
+<nav class="crumb" aria-label="위치"><a href="gaps.html">결함</a> › <span class="nb">GAP-01</span></nav>
+<div class="title-row"><h1 id="GAP-01"><span class="id"><span class="nb">GAP-01</span></span> 읽기 제한은 테스트로는 통과했지만, 운영에서는 읽기 도구가 판정 콜백을 건너뛰었다</h1><span class="chip ok">해결</span></div>
 </section>
 <section id="gap-body" class="card"><h2>내용</h2>
 <dl class="kv">
-<dt>요구</dt><dd><a href="REQ-001.html">REQ-001</a> 채널별 쓰기 경계</dd>
-<dt>내용</dt><dd><code>Read</code>·<code>Grep</code>·<code>Glob</code>이 <code>allowedTools</code>에 bare 이름으로 올라가 있어 SDK가 <code>canUseTool</code> 콜백을 부르기 전에 선승인했다(기동 시 <code>CLAUDE_SDK_CAN_USE_TOOL_SHADOWED</code> 경고). <code>cwd</code>+<code>additionalDirectories</code>가 대신 막아 준다고 적어 두었으나, 2026-10-28 실측에서 bare 허용 규칙이 그 경계보다 우선해 루트 밖 파일이 그대로 읽혔다. AC-001-3의 테스트 통과는 운영 차단을 뜻하지 않았다.</dd>
-<dt>발견 경위</dt><dd>README에 이미 기록돼 있던 사실을 명세화하면서 AC와 어긋남을 확인. 2026-10-28 #build 평가 중 SDK 경고로 다시 드러나 실측</dd>
+<dt>요구</dt><dd><a href="REQ-001.html"><span class="nb">REQ-001</span></a> 채널별 쓰기 경계</dd>
+<dt>내용</dt><dd><code>Read</code>·<code>Grep</code>·<code>Glob</code>이 <code>allowedTools</code>에 bare 이름으로 올라가 있어 SDK가 <code>canUseTool</code> 콜백을 부르기 전에 선승인했다(기동 시 <code>CLAUDE_SDK_CAN_USE_TOOL_SHADOWED</code> 경고). <code>cwd</code>+<code>additionalDirectories</code>가 대신 막아 준다고 적어 두었으나, <span class="nb">2026-10-28</span> 실측에서 bare 허용 규칙이 그 경계보다 우선해 루트 밖 파일이 그대로 읽혔다. <span class="nb">AC-001-3</span>의 테스트 통과는 운영 차단을 뜻하지 않았다.</dd>
+<dt>발견 경위</dt><dd>README에 이미 기록돼 있던 사실을 명세화하면서 AC와 어긋남을 확인. <span class="nb">2026-10-28</span> #build 평가 중 SDK 경고로 다시 드러나 실측</dd>
 <dt>발견 활동</dt><dd>명세 대조</dd>
 <dt>상태</dt><dd><span class="chip ok">해결</span> <span class="muted">v1.0에 처음 실림</span></dd>
-<dt>고친 날짜</dt><dd>2026-10-28</dd><dt>고친 커밋</dt><dd><code>9271337</code></dd>
-<dt>회귀 테스트</dt><dd><a href="TST-GUARD-read-options.html">TST-GUARD-read-options</a> 쓰기 경계: query 옵션에 bare 허용 규칙이 없고, 루트 밖 읽기는 훅에서 거절된다</dd>
-<dt>비고</dt><dd>2026-10-28 해결. 같은 SDK(0.3.201)로 cwd·additionalDirectories를 한 폴더로 두고 그 밖 파일 읽기를 테스트했다. bare <code>allowedTools</code>가 있으면 콜백이 한 번도 호출되지 않고 내용이 읽혔다. <code>allowedTools</code>를 빼면 루트 밖 읽기만 콜백으로 와서 거절됐다. <code>allowedTools</code>를 없애고 같은 판정을 PreToolUse 훅에도 걸었다. 훅은 허용 규칙(settings 파일에서 온 것 포함)보다 먼저 모든 호출에 대해 실행된다. TST-GUARD-read-options가 query에 넘어간 옵션과 훅의 거절을 확인한다. 예전 README의 실측(읽기 363건 중 범위 밖 2건, 둘 다 auto-memory)은 범위 밖 읽기가 드물었다는 기록이다. 경계가 동작했다는 증거는 아니다.</dd>
-<dt>코드 위치</dt><dd><div class="cref"><span title="if (readTools.has(toolName)) {">src/agent.js:516</span> · <span title="hooks: { PreToolUse: [{ hooks: [guardHookFor(canUseClaudeTool)] }] },">src/agent.js:619</span></div></dd>
+<dt>고친 날짜</dt><dd><span class="nb">2026-10-28</span></dd><dt>고친 커밋</dt><dd><code>9271337</code></dd>
+<dt>회귀 테스트</dt><dd><a href="TST-GUARD-read-options.html"><span class="nb">TST-GUARD-read-options</span></a> 쓰기 경계: query 옵션에 bare 허용 규칙이 없고, 루트 밖 읽기는 훅에서 거절된다</dd>
+<dt>비고</dt><dd><span class="nb">2026-10-28</span> 해결. 같은 SDK(0.3.201)로 cwd·additionalDirectories를 한 폴더로 두고 그 밖 파일 읽기를 테스트했다. bare <code>allowedTools</code>가 있으면 콜백이 한 번도 호출되지 않고 내용이 읽혔다. <code>allowedTools</code>를 빼면 루트 밖 읽기만 콜백으로 와서 거절됐다. <code>allowedTools</code>를 없애고 같은 판정을 PreToolUse 훅에도 걸었다. 훅은 허용 규칙(settings 파일에서 온 것 포함)보다 먼저 모든 호출에 대해 실행된다. <span class="nb">TST-GUARD-read-options</span>가 query에 넘어간 옵션과 훅의 거절을 확인한다. 예전 README의 실측(읽기 363건 중 범위 밖 2건, 둘 다 auto-memory)은 범위 밖 읽기가 드물었다는 기록이다. 경계가 동작했다는 증거는 아니다.</dd>
+<dt>코드 위치</dt><dd><div class="cref"><span title="if (readTools.has(toolName)) {">src/agent.js:516</span><span title="hooks: { PreToolUse: [{ hooks: [guardHookFor(canUseClaudeTool)] }] },">src/agent.js:619</span></div></dd>
 </dl>
 </section>
 <section id="gap-results" class="card"><h2>회귀 테스트 결과</h2><div class="legend"><span><span class="mk ok">●</span> 연결 테스트 전부 통과</span><span><span class="mk warn">◐</span> 일부 테스트만 그 버전에 있음</span><span><span class="mk bad">✕</span> 실패한 테스트 있음</span><span><span class="mk none">–</span> 그 버전에 테스트 없음</span></div>
-<div class="tbl"><table class="t"><thead><tr><th>테스트</th><th class="n">v1.0</th><th class="n">v1.1</th><th class="n">v1.2</th><th class="n">v1.3</th><th class="n">v1.4</th><th class="n">v1.5</th><th class="n">v1.6</th><th class="n">v1.7</th><th class="n">v1.8</th><th class="n">v1.9</th><th class="n">v1.10</th><th class="n">v1.11</th><th class="n">v1.12</th><th class="n">v1.13</th><th class="n">v1.14</th><th class="n">v1.15</th><th class="n">v1.16</th><th class="n">v1.17</th><th class="n">v1.18</th><th class="n">v1.19</th></tr></thead><tbody><tr><td class="idc"><a href="TST-GUARD-read-options.html">TST-GUARD-read-options</a></td><td class="mk ok" title="v1.0 · 2026-11-01">●</td><td class="mk ok" title="v1.1 · 2026-12-09">●</td><td class="mk ok" title="v1.2 · 2026-12-09">●</td><td class="mk ok" title="v1.3 · 2026-12-12">●</td><td class="mk ok" title="v1.4 · 2026-12-12">●</td><td class="mk ok" title="v1.5 · 2026-12-12">●</td><td class="mk ok" title="v1.6 · 2026-12-13">●</td><td class="mk ok" title="v1.7 · 2026-12-13">●</td><td class="mk ok" title="v1.8 · 2026-12-13">●</td><td class="mk ok" title="v1.9 · 2026-12-13">●</td><td class="mk ok" title="v1.10 · 2026-12-13">●</td><td class="mk ok" title="v1.11 · 2026-12-13">●</td><td class="mk ok" title="v1.12 · 2026-12-13">●</td><td class="mk ok" title="v1.13 · 2026-12-19">●</td><td class="mk ok" title="v1.14 · 2026-12-19">●</td><td class="mk ok" title="v1.15 · 2026-12-19">●</td><td class="mk ok" title="v1.16 · 2026-12-20">●</td><td class="mk ok" title="v1.17 · 2026-12-20">●</td><td class="mk ok" title="v1.18 · 2026-12-20">●</td><td class="mk ok" title="v1.19 · 2026-12-20">●</td></tr></tbody></table></div></section>
-<div class="foot-ver mono">BRIDGE-SRS-001 v1.57 · 2026-12-20</div>
+<div class="tbl"><table class="t"><thead><tr><th>테스트</th><th class="n">v1.0</th><th class="n">v1.1</th><th class="n">v1.2</th><th class="n">v1.3</th><th class="n">v1.4</th><th class="n">v1.5</th><th class="n">v1.6</th><th class="n">v1.7</th><th class="n">v1.8</th><th class="n">v1.9</th><th class="n">v1.10</th><th class="n">v1.11</th><th class="n">v1.12</th><th class="n">v1.13</th><th class="n">v1.14</th><th class="n">v1.15</th><th class="n">v1.16</th><th class="n">v1.17</th><th class="n">v1.18</th><th class="n">v1.19</th></tr></thead><tbody><tr><td class="idc"><a href="TST-GUARD-read-options.html"><span class="nb">TST-GUARD-read-options</span></a></td><td class="mk ok" title="v1.0 · 2026-11-01" aria-label="v1.0 통과">●</td><td class="mk ok" title="v1.1 · 2026-12-09" aria-label="v1.1 통과">●</td><td class="mk ok" title="v1.2 · 2026-12-09" aria-label="v1.2 통과">●</td><td class="mk ok" title="v1.3 · 2026-12-12" aria-label="v1.3 통과">●</td><td class="mk ok" title="v1.4 · 2026-12-12" aria-label="v1.4 통과">●</td><td class="mk ok" title="v1.5 · 2026-12-12" aria-label="v1.5 통과">●</td><td class="mk ok" title="v1.6 · 2026-12-13" aria-label="v1.6 통과">●</td><td class="mk ok" title="v1.7 · 2026-12-13" aria-label="v1.7 통과">●</td><td class="mk ok" title="v1.8 · 2026-12-13" aria-label="v1.8 통과">●</td><td class="mk ok" title="v1.9 · 2026-12-13" aria-label="v1.9 통과">●</td><td class="mk ok" title="v1.10 · 2026-12-13" aria-label="v1.10 통과">●</td><td class="mk ok" title="v1.11 · 2026-12-13" aria-label="v1.11 통과">●</td><td class="mk ok" title="v1.12 · 2026-12-13" aria-label="v1.12 통과">●</td><td class="mk ok" title="v1.13 · 2026-12-19" aria-label="v1.13 통과">●</td><td class="mk ok" title="v1.14 · 2026-12-19" aria-label="v1.14 통과">●</td><td class="mk ok" title="v1.15 · 2026-12-19" aria-label="v1.15 통과">●</td><td class="mk ok" title="v1.16 · 2026-12-20" aria-label="v1.16 통과">●</td><td class="mk ok" title="v1.17 · 2026-12-20" aria-label="v1.17 통과">●</td><td class="mk ok" title="v1.18 · 2026-12-20" aria-label="v1.18 통과">●</td><td class="mk ok" title="v1.19 · 2026-12-20" aria-label="v1.19 통과">●</td></tr></tbody></table></div></section>
+<div class="foot-ver mono">BRIDGE-SRS-001 v1.57 · <span class="nb">2026-12-20</span></div>
 </main>
 </div>
 <script>(function(){
@@ -221,6 +230,11 @@ var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
 if(u.pathname===location.pathname&&u.hash&&u.hash===location.hash){ev.preventDefault();arrive(byHash(u.hash),true);return;}
 if(u.origin===location.origin&&u.pathname!==location.pathname&&!u.hash&&!(bar&&bar.contains(a)))store(u.pathname);});
 var side=document.querySelector('.toc');if(!side)return;
+var tg=document.createElement('button');tg.type='button';tg.className='toc-toggle';tg.textContent='목차';tg.setAttribute('aria-expanded','false');
+function fold(open){side.classList.toggle('open',open);tg.setAttribute('aria-expanded',open?'true':'false');}
+tg.addEventListener('click',function(){fold(!side.classList.contains('open'));});
+side.insertBefore(tg,side.firstChild);side.classList.add('fold');
+side.addEventListener('click',function(ev){if(ev.target&&ev.target.closest&&ev.target.closest('a[href]'))fold(false);});
 var links=[],targets=[];
 [].forEach.call(side.querySelectorAll('a[href]'),function(a){
 var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}

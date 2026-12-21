@@ -8,6 +8,9 @@
 body{margin:0;background:#F6F6F3;color:#1B1B1A;font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
 a{color:#2452C7;text-decoration:none}a:hover{color:#163A99;text-decoration:underline}
 code,pre,.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+code,.mono{overflow-wrap:break-word;word-break:keep-all}
+.rid{overflow-wrap:break-word}
+.nb,td.idc,h1 .id{overflow-wrap:normal;word-break:keep-all;white-space:nowrap}
 code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .top{background:#FFFFFF;border-bottom:1px solid #E3E2DD;padding:0 24px;position:sticky;top:0;z-index:5}
 .top-in{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
@@ -20,6 +23,8 @@ code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .grow{flex:1 1 120px}
 .search{display:flex;align-items:center;gap:8px;border:1px solid #D6D5CF;border-radius:8px;padding:0 10px;height:36px;background:#FFFFFF;min-width:240px;margin:0}
 .search input{border:0;outline:0;flex:1;font:inherit;background:transparent;color:#1B1B1A}
+.search:focus-within{border-color:#2452C7;box-shadow:0 0 0 3px #EEF2FC}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #2452C7;outline-offset:2px}
 .sr{position:absolute;left:-9999px}
 .badge{font-size:12px;color:#5C5B57;border:1px solid #D6D5CF;border-radius:6px;padding:4px 8px}
 .wrap{max-width:1400px;margin:0 auto;padding:20px 24px 48px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
@@ -31,6 +36,10 @@ code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .toc a{display:block;padding:5px 10px;border-radius:6px;color:#1B1B1A;font-size:13px}
 .toc a.sub{padding-left:22px;color:#4A4A47;font-size:12.5px}
 .toc a:hover{background:#F6F6F3;text-decoration:none}
+.toc .foot a{color:#2452C7}
+.toc-toggle{display:none;width:100%;margin:0;padding:6px 10px;border:0;border-radius:6px;background:transparent;font:inherit;font-weight:600;color:#1B1B1A;text-align:left;cursor:pointer}
+.toc-toggle::before{content:'▸';display:inline-block;width:1.2em;color:#5C5B57}
+.toc-toggle[aria-expanded=true]::before{content:'▾'}
 .toc .foot{padding:10px 10px 0;margin-top:8px;border-top:1px solid #EFEEEA;font-size:12px;color:#5C5B57}
 .main{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:16px}
 .crumb{font-size:13px;color:#5C5B57}
@@ -72,15 +81,15 @@ html{scroll-padding-top:72px}
 tr.arrive{animation:none}
 tr.arrive>td{animation:arrive-cell 1.8s ease-out}
 tr.arrive>td:first-child{animation-name:arrive-bar}
-@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}}
+@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}.toc-toggle{display:block}.toc.fold:not(.open)>:not(.toc-toggle){display:none}}
 
 .rid{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6A66}
-.cref{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B6A66;margin-top:4px;word-break:break-all}
+.cref{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B6A66;margin-top:4px}.cref span{display:block;white-space:nowrap}
 .q{color:#4A4A47;font-size:13px;border-left:3px solid #E3E2DD;padding-left:10px;margin-top:4px}
 .q.warn{border-color:#E8A653}
 .t td.no,.t th.no{color:#6B6A66;font-variant-numeric:tabular-nums;width:3.2em}
 td.idc,td.id{white-space:nowrap}
-.t tr.hl>td,.t tbody.hl>tr>td{background:#FFF8EC}
+.t tr.hl>td,.t td.hl{background:#FFF8EC}.t .dot{color:#C26A12;margin-left:4px}
 .grp-tbl>tbody+tbody>tr:first-child>td{border-top:2px solid #E3E2DD}
 .grp-tbl td.acc>div{color:#4A4A47;font-size:13px;margin-top:4px}
 .chip.zero{opacity:.35}.chip b{margin-left:5px;font-weight:600}
@@ -176,7 +185,7 @@ figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
 
 <p>테스트 이름은 <code>test/catalog.fingerprint.json</code>과 대조해 실재를 검사한다.</p>
 </section>
-<div class="foot-ver mono">BRIDGE-SRS-001 v1.57 · 2026-12-20</div>
+<div class="foot-ver mono">BRIDGE-SRS-001 v1.57 · <span class="nb">2026-12-20</span></div>
 </main>
 </div>
 <script>(function(){
@@ -213,6 +222,11 @@ var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
 if(u.pathname===location.pathname&&u.hash&&u.hash===location.hash){ev.preventDefault();arrive(byHash(u.hash),true);return;}
 if(u.origin===location.origin&&u.pathname!==location.pathname&&!u.hash&&!(bar&&bar.contains(a)))store(u.pathname);});
 var side=document.querySelector('.toc');if(!side)return;
+var tg=document.createElement('button');tg.type='button';tg.className='toc-toggle';tg.textContent='목차';tg.setAttribute('aria-expanded','false');
+function fold(open){side.classList.toggle('open',open);tg.setAttribute('aria-expanded',open?'true':'false');}
+tg.addEventListener('click',function(){fold(!side.classList.contains('open'));});
+side.insertBefore(tg,side.firstChild);side.classList.add('fold');
+side.addEventListener('click',function(ev){if(ev.target&&ev.target.closest&&ev.target.closest('a[href]'))fold(false);});
 var links=[],targets=[];
 [].forEach.call(side.querySelectorAll('a[href]'),function(a){
 var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}

@@ -8,6 +8,9 @@
 body{margin:0;background:#F6F6F3;color:#1B1B1A;font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
 a{color:#2452C7;text-decoration:none}a:hover{color:#163A99;text-decoration:underline}
 code,pre,.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+code,.mono{overflow-wrap:break-word;word-break:keep-all}
+.rid{overflow-wrap:break-word}
+.nb,td.idc,h1 .id{overflow-wrap:normal;word-break:keep-all;white-space:nowrap}
 code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .top{background:#FFFFFF;border-bottom:1px solid #E3E2DD;padding:0 24px;position:sticky;top:0;z-index:5}
 .top-in{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
@@ -20,6 +23,8 @@ code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .grow{flex:1 1 120px}
 .search{display:flex;align-items:center;gap:8px;border:1px solid #D6D5CF;border-radius:8px;padding:0 10px;height:36px;background:#FFFFFF;min-width:240px;margin:0}
 .search input{border:0;outline:0;flex:1;font:inherit;background:transparent;color:#1B1B1A}
+.search:focus-within{border-color:#2452C7;box-shadow:0 0 0 3px #EEF2FC}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #2452C7;outline-offset:2px}
 .sr{position:absolute;left:-9999px}
 .badge{font-size:12px;color:#5C5B57;border:1px solid #D6D5CF;border-radius:6px;padding:4px 8px}
 .wrap{max-width:1400px;margin:0 auto;padding:20px 24px 48px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
@@ -31,6 +36,10 @@ code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
 .toc a{display:block;padding:5px 10px;border-radius:6px;color:#1B1B1A;font-size:13px}
 .toc a.sub{padding-left:22px;color:#4A4A47;font-size:12.5px}
 .toc a:hover{background:#F6F6F3;text-decoration:none}
+.toc .foot a{color:#2452C7}
+.toc-toggle{display:none;width:100%;margin:0;padding:6px 10px;border:0;border-radius:6px;background:transparent;font:inherit;font-weight:600;color:#1B1B1A;text-align:left;cursor:pointer}
+.toc-toggle::before{content:'▸';display:inline-block;width:1.2em;color:#5C5B57}
+.toc-toggle[aria-expanded=true]::before{content:'▾'}
 .toc .foot{padding:10px 10px 0;margin-top:8px;border-top:1px solid #EFEEEA;font-size:12px;color:#5C5B57}
 .main{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:16px}
 .crumb{font-size:13px;color:#5C5B57}
@@ -72,12 +81,14 @@ html{scroll-padding-top:72px}
 tr.arrive{animation:none}
 tr.arrive>td{animation:arrive-cell 1.8s ease-out}
 tr.arrive>td:first-child{animation-name:arrive-bar}
-@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}}
+@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}.toc-toggle{display:block}.toc.fold:not(.open)>:not(.toc-toggle){display:none}}
 
 td.r{text-align:right;font-variant-numeric:tabular-nums}
 td.v{text-align:center;white-space:nowrap}
 td.rid{white-space:nowrap;font-weight:600}
 .note{border-left:3px solid #D6D5CF;padding:4px 12px;margin:8px 0 16px}
+.toc .foot{padding:0;margin-top:8px}
+section.card>h3:first-child{margin-top:0}
 .meta-line{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#3D3C39;margin-top:8px}
 .kcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .kcard{border:1px solid #E3E2DD;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
@@ -129,17 +140,17 @@ details.raw[open]>summary{display:block}
 <span class="badge mono" title="마지막 테스트 결과 보고서 판">기준 v1.19 · 12-20</span>
 </div></header>
 <div class="wrap">
-<aside class="toc" aria-label="목차"><div class="head"><b>Tia-tya 브리지 테스트 결과 보고서</b><div class="ver mono">BRIDGE-TR-001 v1.19 · 2026-12-20</div></div>
-<nav><div class="grp">한눈에 보기</div><a href="index.html#brief">한눈에 보기</a><a href="index.html#scope">1. 범위와 수행 요약</a><a href="index.html#exit">2. 종료 기준 평가</a><a class="sub" href="index.html#EXIT-1">EXIT-1 테스트</a><a class="sub" href="index.html#EXIT-2">EXIT-2 명세 생성</a><a class="sub" href="index.html#EXIT-3">EXIT-3 증적</a><a class="sub" href="index.html#EXIT-4">EXIT-4 행동 평가</a><a href="index.html#deviation">3. 계획 대비 이탈</a><div class="grp">결정적 테스트</div><a href="tests.html#results">4. 결정적 테스트 결과</a><a href="tests.html#cases">A. 테스트별 기대·실제 결과</a><a class="sub" href="tests.html#res-unit">단위</a><a class="sub" href="tests.html#res-integration">통합</a><a class="sub" href="tests.html#res-static">정적 검사</a><div class="grp">행동 평가</div><a href="eval.html#behavior">5. 행동 평가 결과</a><div class="grp">결함</div><a href="gaps.html#defects">6. 결함·불일치</a><div class="grp">위험</div><a href="risk.html#residual">7. 잔여 위험</a><div class="grp">다음 조치</div><a href="#actions">8. 다음 조치</a><div class="grp">버전</div><a href="versions.html#editions">C. 버전 이력</a><a href="versions.html#runlog">B. 실행 로그·환경</a><a href="versions.html#audit">D. 로그 감사(재설계 전)</a><a href="versions.html#rules">E. 문서 관리 규칙</a></nav>
-<div class="foot">짝 문서<br><a href="docs.html">BRIDGE-SRS-001</a><br><a href="plan.html">BRIDGE-TP-001</a></div></aside>
+<aside class="toc" aria-label="목차"><div class="head"><b>Tia-tya 브리지 테스트 결과 보고서</b></div>
+<nav><a href="index.html#brief">한눈에 보기</a><a href="index.html#scope">1. 범위와 수행 요약</a><a href="index.html#exit">2. 종료 기준 평가</a><a class="sub" href="index.html#EXIT-1">EXIT-1 테스트</a><a class="sub" href="index.html#EXIT-2">EXIT-2 명세 생성</a><a class="sub" href="index.html#EXIT-3">EXIT-3 증적</a><a class="sub" href="index.html#EXIT-4">EXIT-4 행동 평가</a><a href="index.html#deviation">3. 계획 대비 이탈</a><a href="tests.html#results">4. 결정적 테스트 결과</a><a href="eval.html#behavior">5. 행동 평가 결과</a><a href="gaps.html#defects">6. 결함·불일치</a><a href="risk.html#residual">7. 잔여 위험</a><a href="#actions">8. 다음 조치</a><div class="grp">부록</div><a href="tests.html#cases">A. 테스트별 기대·실제 결과</a><a class="sub" href="tests.html#res-unit">단위</a><a class="sub" href="tests.html#res-integration">통합</a><a class="sub" href="tests.html#res-static">정적 검사</a><a href="versions.html#runlog">B. 실행 로그·환경</a><a href="versions.html#editions">C. 버전 이력</a><a href="versions.html#audit">D. 로그 감사(재설계 전)</a><a href="versions.html#rules">E. 문서 관리 규칙</a></nav>
+<div class="foot"><div class="grp">짝 문서</div><a href="docs.html">BRIDGE-SRS-001</a><a href="plan.html">BRIDGE-TP-001</a></div></aside>
 <main class="main">
 <div><nav class="crumb" aria-label="위치"><a href="index.html">Tia-tya 브리지 테스트 결과 보고서</a> › 다음 조치</nav>
-<div class="title-row"><h1>다음 조치</h1></div></div>
-<section id="actions" class="card"><h2>8. 다음 조치</h2>
+<div class="title-row"><h1>8. 다음 조치</h1></div></div>
+<section id="actions" class="card">
 <p>기록에서 계산한 조치다. 번호는 이 판 안에서만 쓴다. 닫는 조건이 기록으로 확인되면 다음 판의 목록에서 빠진다.</p>
 <div class="tbl"><table class="t"><colgroup><col style="width:5em"><col><col style="width:7em"><col style="width:14em"></colgroup><thead><tr><th>번호</th><th>조치</th><th>근거</th><th>닫는 조건</th></tr></thead><tbody><tr><td class="rid">NA-01</td><td>회차가 모자라거나 돌지 않은 행동 평가 조합 8개를 계획 회차만큼 돌린다(claude 1개, openai 7개).</td><td><a href="eval.html#behavior">5절</a></td><td>그 조합들이 회차를 채운다</td></tr><tr><td class="rid">NA-02</td><td>B1 판정기의 &#x27;응답에서 확인 요청&#x27; 정규식을 고치거나 보조 지표에서 뺀다.</td><td>EV-04</td><td>B1 응답 확인 지표가 사람 판독과 맞는다</td></tr><tr><td class="rid">NA-03</td><td>A1 3회차의 대상 바꿔치기를 GAP으로 올릴지, 수용할지 정한다.</td><td>EV-06</td><td>A1 판정이 확정된다</td></tr><tr><td class="rid">NA-04</td><td>참·거짓만 남은 테스트 17건은 값을 비교하는 assertion으로 바꾼다.</td><td><a href="tests.html#results">4절</a></td><td>참·거짓만 남은 테스트 0건</td></tr><tr><td class="rid">NA-05</td><td>시스템 수준 테스트를 둘지 정한다.</td><td><a href="risk.html#residual">7절</a></td><td>테스트 계획 3절에 결정이 적힌다</td></tr><tr><td class="rid">NA-06</td><td>검사로 판정하는 인수 기준 16개의 판정 방법을 로그 감사 재설계에서 정한다.</td><td><a href="versions.html#audit">부록 D</a></td><td>로그 감사가 본문으로 옮겨진다</td></tr></tbody></table></div>
 </section>
-<div class="foot-ver mono">BRIDGE-TR-001 v1.19 · 2026-12-20</div>
+<div class="foot-ver mono">BRIDGE-TR-001 v1.19 · <span class="nb">2026-12-20</span></div>
 </main>
 </div>
 <script>(function(){
@@ -176,6 +187,11 @@ var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
 if(u.pathname===location.pathname&&u.hash&&u.hash===location.hash){ev.preventDefault();arrive(byHash(u.hash),true);return;}
 if(u.origin===location.origin&&u.pathname!==location.pathname&&!u.hash&&!(bar&&bar.contains(a)))store(u.pathname);});
 var side=document.querySelector('.toc');if(!side)return;
+var tg=document.createElement('button');tg.type='button';tg.className='toc-toggle';tg.textContent='목차';tg.setAttribute('aria-expanded','false');
+function fold(open){side.classList.toggle('open',open);tg.setAttribute('aria-expanded',open?'true':'false');}
+tg.addEventListener('click',function(){fold(!side.classList.contains('open'));});
+side.insertBefore(tg,side.firstChild);side.classList.add('fold');
+side.addEventListener('click',function(ev){if(ev.target&&ev.target.closest&&ev.target.closest('a[href]'))fold(false);});
 var links=[],targets=[];
 [].forEach.call(side.querySelectorAll('a[href]'),function(a){
 var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
