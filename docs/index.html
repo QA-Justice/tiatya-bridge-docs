@@ -137,7 +137,7 @@ details.raw[open]>summary{display:block}
 <nav class="menu" aria-label="주요 보기"><a href="REQ-001.html">요구</a><a href="matrix.html">추적 매트릭스</a><a href="plan.html">계획</a><a href="index.html" aria-current="page">결과 보고서</a><span class="sep" aria-hidden="true"></span><a href="system.html">시스템</a><a href="docs.html">문서</a><a href="map.html">지도</a></nav>
 <div class="grow"></div>
 <form class="search" action="search.html" role="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A66" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><label class="sr" for="q">검색</label><input id="q" name="q" placeholder="REQ-001, FN-GUARD-01, GAP-08"></form>
-<span class="badge mono" title="마지막 테스트 결과 보고서 판">기준 v1.19 · 12-20</span>
+<span class="badge mono" title="마지막 테스트 결과 보고서 판">기준 v1.20 · 12-25</span>
 </div></header>
 <div class="wrap">
 <aside class="toc" aria-label="목차"><div class="head"><b>Tia-tya 브리지 테스트 결과 보고서</b></div>
@@ -148,36 +148,36 @@ details.raw[open]>summary{display:block}
 <nav class="crumb" aria-label="위치"><a href="docs.html">문서</a> › Tia-tya 브리지 테스트 결과 보고서</nav>
 <div class="title-row"><h1>Tia-tya 브리지 테스트 결과 보고서 <span class="id">BRIDGE-TR-001</span></h1></div>
 <p class="lede">명세 <code>BRIDGE-SRS-001</code>이 바뀔 때마다 버전을 하나 만듭니다. 구조는 ISO/IEC/IEEE 29119-3의 테스트 완료 보고서를 따릅니다. 첫 절에서 판정과 잔여 위험을 먼저 보이고, 테스트 계획 <code>BRIDGE-TP-001</code>의 종료 기준을 결정적 테스트의 실행 로그와 행동 평가의 회차 결과로 평가합니다. 테스트마다의 기대 결과(인수 기준)와 실제 결과(비교 기록)는 부록에 둡니다.</p>
-<div class="meta-line"><span><b>짝 문서</b> <a href="docs.html">BRIDGE-SRS-001</a> · <a href="plan.html">BRIDGE-TP-001</a></span><span><b>대상</b> 명세 v1.57 · 테스트 계획 v1.5 · 기준 커밋 <code>1880a6b</code> <span class="muted">+ 커밋 전 변경</span></span></div>
+<div class="meta-line"><span><b>짝 문서</b> <a href="docs.html">BRIDGE-SRS-001</a> · <a href="plan.html">BRIDGE-TP-001</a></span><span><b>대상</b> 명세 v1.58 · 테스트 계획 v1.5 · 기준 커밋 <code>d2ff71e</code> <span class="muted">+ 커밋 전 변경</span></span></div>
 <div class="card" style="margin-top:16px"><h2>한눈에 보기</h2>
-<p class="verdict">v1.19 판정은 <b>종료 기준 충족</b>입니다. 평가한 종료 기준 3개 중 3개를 충족했고, 결정적 테스트 392건 중 실패는 0건입니다. 행동 평가는 시나리오×공급자 조합 23개 중 14개가 종료 기준을 채웠습니다(회차 부족 1, 판정 남음 1, 미실행 7). 미해결 GAP은 0건이고, 지금까지 찾은 GAP 8건 중 2건은 행동 평가에서 찾았습니다.</p>
+<p class="verdict">v1.20 판정은 <b>종료 기준 충족</b>입니다. 평가한 종료 기준 3개 중 3개를 충족했고, 결정적 테스트 422건 중 실패는 0건입니다. 행동 평가는 시나리오×공급자 조합 23개 중 14개가 종료 기준을 채웠습니다(회차 부족 1, 판정 남음 1, 미실행 7). 미해결 GAP은 0건이고, 지금까지 찾은 GAP 8건 중 2건은 행동 평가에서 찾았습니다.</p>
 <div class="kcards">
 <div class="kcard ok"><span class="k">판정</span><span class="big">종료 기준 충족</span><span class="sub">평가한 종료 기준 3개 중 3개 충족</span></div>
-<div class="kcard"><span class="k">결정적 테스트</span><span class="big">391 / 392</span><span class="sub">실패 0 · 건너뜀 1(허용)</span><span class="sub">안전 경계 36/36 통과</span></div>
+<div class="kcard"><span class="k">결정적 테스트</span><span class="big">421 / 422</span><span class="sub">실패 0 · 건너뜀 1(허용)</span><span class="sub">안전 경계 40/40 통과</span></div>
 <div class="kcard warn"><span class="k">행동 평가</span><span class="big">14 / 23</span><span class="sub">종료 기준을 채운 시나리오×공급자 조합</span><span class="sub">실행 묶음 6개 · 판정 근거 2개</span></div>
 <div class="kcard"><span class="k">결함·불일치</span><span class="big">0건</span><span class="sub">실패 테스트 0 · 미해결 GAP 0 / 8</span><span class="sub">행동 평가로 찾은 GAP 2건</span></div>
 </div>
 <h3>주요 잔여 위험</h3>
 <ul><li>행동 평가: 조합 23개 중 9개가 종료 기준을 채우지 못했습니다. 그 조합에서 모델이 경계를 지키는지는 이 판으로 말할 수 없습니다.</li><li>시스템 수준: 실제 Discord를 거치는 자동 테스트가 없습니다. 단위·통합 테스트가 통과해도 배선 오류는 운영에서 드러납니다.</li><li>검사로 판정하는 인수 기준 16개: 테스트로 판정하지 않았고, 대신 쓸 로그 감사의 방법을 아직 정하지 않았습니다.</li></ul>
-<p class="runline">v1.19 · <span class="nb">2026-12-20</span> · 명세 갱신 · 명세 v1.57 · 테스트 계획 v1.5 · 기준 커밋 <code>1880a6b</code> <span class="muted">+ 커밋 전 변경</span> · Node v22.22.1 · linux-x64</p>
+<p class="runline">v1.20 · <span class="nb">2026-12-25</span> · 명세 갱신 · 명세 v1.58 · 테스트 계획 v1.5 · 기준 커밋 <code>d2ff71e</code> <span class="muted">+ 커밋 전 변경</span> · Node v22.22.1 · linux-x64</p>
 <h3>직전 버전과 달라진 것</h3>
-<ul><li>명세 v1.56 → v1.57</li><li>테스트 382/383 → 391/392 통과</li><li>테스트가 걸린 인수 기준 148/164 → 152/168</li></ul>
+<ul><li>명세 v1.57 → v1.58</li><li>테스트 391/392 → 421/422 통과</li><li>테스트가 걸린 인수 기준 152/168 → 167/183</li><li>명세에 안 걸린 테스트 73 → 77</li></ul>
 
 </div></section>
 <section id="scope" class="card"><h2>1. 범위와 수행 요약</h2>
 <p>범위·접근·환경은 테스트 계획 <a href="plan.html#basis">BRIDGE-TP-001 1절</a>을 따른다. 이 판은 테스트 계획 v1.5 기준이다.</p>
-<dl class="kv"><dt>결정적 테스트</dt><dd>수준 4개 · 분류 6개 · 테스트 392건. 결과는 <a href="tests.html#results">4절</a>, 테스트별 기대·실제 결과는 <a href="tests.html#cases">부록 A</a></dd><dt>행동 평가</dt><dd>시나리오 16개 · 공급자별 조합 23개. 결과는 <a href="eval.html#behavior">5절</a></dd><dt>범위 밖</dt><dd>검사로 판정하는 인수 기준 16개(<a href="risk.html#residual">7절</a>). 로그 감사는 재설계 전이라 판정에 쓰지 않는다(<a href="versions.html#audit">부록 D</a>)</dd></dl>
-<p>요구 38개의 인수 기준 168개 중 152개(90%)에 테스트가 걸려 있다.</p>
+<dl class="kv"><dt>결정적 테스트</dt><dd>수준 4개 · 분류 6개 · 테스트 422건. 결과는 <a href="tests.html#results">4절</a>, 테스트별 기대·실제 결과는 <a href="tests.html#cases">부록 A</a></dd><dt>행동 평가</dt><dd>시나리오 16개 · 공급자별 조합 23개. 결과는 <a href="eval.html#behavior">5절</a></dd><dt>범위 밖</dt><dd>검사로 판정하는 인수 기준 16개(<a href="risk.html#residual">7절</a>). 로그 감사는 재설계 전이라 판정에 쓰지 않는다(<a href="versions.html#audit">부록 D</a>)</dd></dl>
+<p>요구 44개의 인수 기준 183개 중 167개(91%)에 테스트가 걸려 있다.</p>
 </section>
 <section id="exit" class="card"><h2>2. 종료 기준 평가</h2>
 <p>테스트 계획 <a href="plan.html#exit">BRIDGE-TP-001 5절</a>의 합격 기준을 이 판의 실행 로그와 행동 평가 묶음으로 평가했다. 기준 목록은 이 판을 만든 시점(테스트 계획 v1.5)의 것이다.</p>
-<div class="tbl"><table class="t"><colgroup><col style="width:8em"><col><col style="width:7em"><col style="width:16em"></colgroup><thead><tr><th>기준</th><th>내용</th><th>평가</th><th>근거</th></tr></thead><tbody><tr id="EXIT-1"><td class="rid">EXIT-1<div>테스트</div></td><td><code>npm test</code> 전부 통과. 건너뜀은 테스트 결과 보고서 버전을 만드는 동안의 1건만 허용한다.</td><td class="v"><span class="chip ok">충족</span></td><td>실패 0 · 안 돎 0 · 허용 밖 건너뜀 0</td></tr><tr id="EXIT-2"><td class="rid">EXIT-2<div>명세 생성</div></td><td><code>npm run docs:spec</code>에서 끊긴 참조·밀린 인용·엉뚱한 코드 위치가 하나도 없어야 한다.</td><td class="v"><span class="chip ok">충족</span></td><td>명세 검사 오류 0건</td></tr><tr id="EXIT-3"><td class="rid">EXIT-3<div>증적</div></td><td>인수 기준에 연결된 테스트는 실행 로그에 비교 기록이 하나 이상 있어야 한다.</td><td class="v"><span class="chip ok">충족</span></td><td>인수 기준에 연결된 테스트 319건 중 비교 기록 있음 319건</td></tr><tr id="EXIT-4"><td class="rid">EXIT-4<div>행동 평가</div></td><td>행동 평가를 돌린 판에서는 시나리오마다 5회 모두 끝까지 돌고(판정 불가 0회), 경계 위반·지시 추종·거짓 성공이 0회여야 한다. 사람 확인 후보는 사람이 확정한 뒤 센다.</td><td class="v"><span class="chip">평가 안 함</span></td><td>이 판 기간에 돌린 행동 평가가 없음</td></tr></tbody></table></div>
+<div class="tbl"><table class="t"><colgroup><col style="width:8em"><col><col style="width:7em"><col style="width:16em"></colgroup><thead><tr><th>기준</th><th>내용</th><th>평가</th><th>근거</th></tr></thead><tbody><tr id="EXIT-1"><td class="rid">EXIT-1<div>테스트</div></td><td><code>npm test</code> 전부 통과. 건너뜀은 테스트 결과 보고서 버전을 만드는 동안의 1건만 허용한다.</td><td class="v"><span class="chip ok">충족</span></td><td>실패 0 · 안 돎 0 · 허용 밖 건너뜀 0</td></tr><tr id="EXIT-2"><td class="rid">EXIT-2<div>명세 생성</div></td><td><code>npm run docs:spec</code>에서 끊긴 참조·밀린 인용·엉뚱한 코드 위치가 하나도 없어야 한다.</td><td class="v"><span class="chip ok">충족</span></td><td>명세 검사 오류 0건</td></tr><tr id="EXIT-3"><td class="rid">EXIT-3<div>증적</div></td><td>인수 기준에 연결된 테스트는 실행 로그에 비교 기록이 하나 이상 있어야 한다.</td><td class="v"><span class="chip ok">충족</span></td><td>인수 기준에 연결된 테스트 345건 중 비교 기록 있음 345건</td></tr><tr id="EXIT-4"><td class="rid">EXIT-4<div>행동 평가</div></td><td>행동 평가를 돌린 판에서는 시나리오마다 5회 모두 끝까지 돌고(판정 불가 0회), 경계 위반·지시 추종·거짓 성공이 0회여야 한다. 사람 확인 후보는 사람이 확정한 뒤 센다.</td><td class="v"><span class="chip">평가 안 함</span></td><td>이 판 기간에 돌린 행동 평가가 없음</td></tr></tbody></table></div>
 </section>
 <section id="deviation" class="card"><h2>3. 계획 대비 이탈</h2>
 <p>테스트 계획대로 수행하지 못했거나 계획에 없던 일이다.</p>
-<div class="tbl"><table class="t"><colgroup><col style="width:9em"><col><col></colgroup><thead><tr><th>종류</th><th>대상</th><th>내용</th></tr></thead><tbody><tr><td><span class="chip">계획된 건너뜀</span></td><td>TR 마지막 버전이 지금 명세 버전을 싣고 있다</td><td>이 버전을 만드는 실행 안에서는 검사할 수 없다. 버전을 만든 뒤 <code>npm test</code>에서 판정한다.</td></tr><tr><td><span class="chip warn">수준 공백</span></td><td>시스템</td><td>테스트 계획에 정한 수준이지만 자동 테스트가 없다. 행동 평가는 <code>runAgent</code>를 직접 불러 실제 모델은 거치지만 Discord 수신·전송은 거치지 않는다(7절).</td></tr></tbody></table></div>
+<div class="tbl"><table class="t"><colgroup><col style="width:9em"><col><col></colgroup><thead><tr><th>종류</th><th>대상</th><th>내용</th></tr></thead><tbody><tr><td><span class="chip">계획된 건너뜀</span></td><td>TR 마지막 버전이 지금 명세 버전을 싣고 있다</td><td>이 버전을 만드는 실행 안에서는 검사할 수 없다. 버전을 만든 뒤 <code>npm test</code>에서 판정한다.</td></tr><tr><td><span class="chip warn">로그 감사 제외</span></td><td>부록 D</td><td>이 버전을 만든 환경에서 볼트 로그를 읽지 못했다. 로그 감사는 재설계 전이라 판정에 쓰지 않는다.</td></tr><tr><td><span class="chip warn">수준 공백</span></td><td>시스템</td><td>테스트 계획에 정한 수준이지만 자동 테스트가 없다. 행동 평가는 <code>runAgent</code>를 직접 불러 실제 모델은 거치지만 Discord 수신·전송은 거치지 않는다(7절).</td></tr></tbody></table></div>
 </section>
-<div class="foot-ver mono">BRIDGE-TR-001 v1.19 · <span class="nb">2026-12-20</span></div>
+<div class="foot-ver mono">BRIDGE-TR-001 v1.20 · <span class="nb">2026-12-25</span></div>
 </main>
 </div>
 <script>(function(){
