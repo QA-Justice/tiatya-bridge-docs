@@ -1,0 +1,274 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<title>REQ-057 #namecard는 최신 명함 페이지에서 작업 · Tia-tya Bridge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F6F3;color:#1B1B1A;font-family:'IBM Plex Sans KR',system-ui,sans-serif;font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#2452C7;text-decoration:none}a:hover{color:#163A99;text-decoration:underline}
+code,pre,.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+code,.mono{overflow-wrap:break-word;word-break:keep-all}
+.rid{overflow-wrap:break-word}
+.nb,td.idc,h1 .id{overflow-wrap:normal;word-break:keep-all;white-space:nowrap}
+code{font-size:.92em;background:#F1F0EC;border-radius:4px;padding:0 4px}
+.top{background:#FFFFFF;border-bottom:1px solid #E3E2DD;padding:0 24px;position:sticky;top:0;z-index:5}
+.top-in{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
+.brand{font-weight:600;color:#1B1B1A;font-size:15px}
+.menu{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.menu a{padding:6px 10px;border-radius:6px;color:#4A4A47}
+.menu a:hover{background:#F6F6F3;text-decoration:none}
+.menu a[aria-current]{background:#EEF2FC;color:#1F46AD;font-weight:500}
+.menu .sep{width:1px;height:20px;background:#E3E2DD;margin:0 6px}
+.grow{flex:1 1 120px}
+.search{display:flex;align-items:center;gap:8px;border:1px solid #D6D5CF;border-radius:8px;padding:0 10px;height:36px;background:#FFFFFF;min-width:240px;margin:0}
+.search input{border:0;outline:0;flex:1;font:inherit;background:transparent;color:#1B1B1A}
+.search:focus-within{border-color:#2452C7;box-shadow:0 0 0 3px #EEF2FC}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #2452C7;outline-offset:2px}
+.sr{position:absolute;left:-9999px}
+.badge{font-size:12px;color:#5C5B57;border:1px solid #D6D5CF;border-radius:6px;padding:4px 8px}
+.wrap{max-width:1400px;margin:0 auto;padding:20px 24px 48px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.toc{flex:1 1 220px;max-width:240px;background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;padding:10px 8px 12px;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.toc .head{padding:4px 10px 8px;border-bottom:1px solid #EFEEEA}
+.toc .head b{display:block;font-weight:600}
+.toc .ver{font-size:12px;color:#5C5B57}
+.toc .grp{padding:10px 10px 2px;font-size:12px;color:#5C5B57;font-weight:500}
+.toc a{display:block;padding:5px 10px;border-radius:6px;color:#1B1B1A;font-size:13px}
+.toc a.sub{padding-left:22px;color:#4A4A47;font-size:12.5px}
+.toc a:hover{background:#F6F6F3;text-decoration:none}
+.toc .foot a{color:#2452C7}
+.toc-toggle{display:none;width:100%;margin:0;padding:6px 10px;border:0;border-radius:6px;background:transparent;font:inherit;font-weight:600;color:#1B1B1A;text-align:left;cursor:pointer}
+.toc-toggle::before{content:'▸';display:inline-block;width:1.2em;color:#5C5B57}
+.toc-toggle[aria-expanded=true]::before{content:'▾'}
+.toc .foot{padding:10px 10px 0;margin-top:8px;border-top:1px solid #EFEEEA;font-size:12px;color:#5C5B57}
+.main{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.crumb{font-size:13px;color:#5C5B57}
+.title-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+h1{margin:0;font-size:24px;font-weight:600}
+h1 .id{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:18px;color:#5C5B57}
+.lede{margin:8px 0 0;color:#3D3C39;max-width:820px}
+.card{background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;padding:16px 20px}
+.card>h2{margin:0 0 10px;font-size:16px;font-weight:600}
+h3{margin:18px 0 8px;font-size:14px;font-weight:600}
+p{margin:8px 0}
+.part{font-size:12px;font-weight:600;color:#5C5B57;letter-spacing:.04em;margin-top:8px}
+.chip{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:500;white-space:nowrap;background:#EFEEEA;color:#3D3C39}
+.chip.ok{background:#E6F4EC;color:#16653E}
+.chip.bad{background:#FDE8E4;color:#A3290F}
+.chip.warn{background:#FDF1E2;color:#8A4308}
+.chip.info{background:#EEF2FC;color:#1F46AD}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.muted{color:#6B6A66}
+.tbl{overflow-x:auto;margin:8px 0}
+table.t{width:100%;border-collapse:separate;border-spacing:0;background:#FFFFFF;border:1px solid #E3E2DD;border-radius:10px;overflow:clip}
+.t th,.t td{padding:8px 10px;border-bottom:1px solid #EFEEEA;vertical-align:top;text-align:left;font-weight:400}
+.t thead th{font-size:12px;font-weight:500;color:#5C5B57;background:#FAFAF8;border-bottom:1px solid #E3E2DD}
+.t tbody tr:last-child td{border-bottom:0}
+dl.kv{display:grid;grid-template-columns:10em 1fr;gap:10px 16px;margin:0}
+dl.kv dt{font-weight:500;color:#3D3C39}
+dl.kv dd{margin:0}
+details.fold{border:1px solid #E3E2DD;border-radius:10px;margin:8px 0;background:#FFFFFF}
+details.fold>summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+details.fold>.body{padding:0 14px 12px}
+.foot-ver{font-size:12px;color:#5C5B57;padding:8px 0}
+html{scroll-padding-top:72px}
+.toc a.on,.toc a[aria-current]{background:#EEF2FC;color:#1F46AD;font-weight:500}
+@keyframes arrive{0%,45%{background-color:#EEF2FC;box-shadow:0 0 0 4px #EEF2FC,0 0 0 6px #2452C7}100%{box-shadow:0 0 0 4px rgba(238,242,252,0),0 0 0 6px rgba(36,82,199,0)}}
+@keyframes arrive-cell{0%,45%{background-color:#EEF2FC}}
+@keyframes arrive-bar{0%,45%{background-color:#EEF2FC;box-shadow:inset 3px 0 0 #2452C7}100%{box-shadow:inset 3px 0 0 rgba(36,82,199,0)}}
+.arrive{animation:arrive 1.8s ease-out;border-radius:6px}
+.card.arrive,details.arrive{border-radius:10px}
+tr.arrive{animation:none}
+tr.arrive>td{animation:arrive-cell 1.8s ease-out}
+tr.arrive>td:first-child{animation-name:arrive-bar}
+@media (max-width:760px){dl.kv{grid-template-columns:1fr}.toc{position:static;max-width:none;max-height:none}.toc-toggle{display:block}.toc.fold:not(.open)>:not(.toc-toggle){display:none}}
+
+.rid{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B6A66}
+.cref{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6B6A66;margin-top:4px}.cref span{display:block;white-space:nowrap}
+.q{color:#4A4A47;font-size:13px;border-left:3px solid #E3E2DD;padding-left:10px;margin-top:4px}
+.q.warn{border-color:#E8A653}
+.t td.no,.t th.no{color:#6B6A66;font-variant-numeric:tabular-nums;width:3.2em}
+td.idc,td.id{white-space:nowrap}
+.t tr.hl>td,.t td.hl{background:#FFF8EC}.t .dot{color:#C26A12;margin-left:4px}
+.grp-tbl>tbody+tbody>tr:first-child>td{border-top:2px solid #E3E2DD}
+.grp-tbl td.acc>div{color:#4A4A47;font-size:13px;margin-top:4px}
+.chip.zero{opacity:.35}.chip b{margin-left:5px;font-weight:600}
+.axrow{display:grid;grid-template-columns:9.5em 1fr;gap:12px;align-items:baseline;padding:4px 0}
+.axrow>.chip{justify-self:start}
+.axchips{display:flex;flex-wrap:wrap;gap:4px}
+.warnt{color:#8A4308;font-weight:500}
+.cmds{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.chmeta{font-size:13px;color:#3D3C39;margin-top:8px}
+.kindfilter{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.kindfilter button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid #D6D5CF;border-radius:999px;background:#FFFFFF;color:#3D3C39;cursor:pointer}
+.kindfilter button.on{border-color:#2452C7;background:#EEF2FC;color:#1F46AD;font-weight:500}
+.sig{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:8px}
+.sig li{display:flex;gap:10px;align-items:baseline}
+.note{border-left:3px solid #E8A653;padding:4px 12px;margin:8px 0;background:#FFF8EC}
+.kpis{display:flex;flex-wrap:wrap;gap:10px}
+.kpi{flex:1 1 120px;border:1px solid #E3E2DD;border-radius:10px;background:#FFFFFF;padding:10px 14px}
+.kpi .k{font-size:12px;color:#5C5B57}.kpi .v{font-size:22px;font-weight:600;line-height:1.3}
+.kpi.warn{border-left:4px solid #E8A653}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.flow .step{flex:1 1 130px;border:1px solid #E3E2DD;border-radius:10px;padding:10px 12px;background:#FFFFFF}
+.flow .step .k{font-size:12px;color:#5C5B57}.flow .step .v{font-size:20px;font-weight:600}
+.flow .step .s{font-size:12.5px;color:#3D3C39}
+.flow .arr{align-self:center;color:#6B6A66}
+.toc .sgrp{padding:8px 10px 2px;font-size:12px;color:#3D3C39;font-weight:500}
+.toc a[aria-current]{background:#EEF2FC;color:#1F46AD;font-weight:500}
+.toc .dot{color:#C26A12;margin-left:4px}
+.mini{border:1px solid #E3E2DD;border-radius:10px;padding:10px 14px;margin:8px 0}
+.mini .h{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.mini .s{font-size:13px;color:#3D3C39;margin-top:4px}
+td.mk{text-align:center;white-space:nowrap;font-size:13px}
+.mk.ok{color:#16653E}.mk.bad{color:#A3290F}.mk.warn{color:#8A4308}.mk.none{color:#9A9993}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:#5C5B57}
+.hist{display:grid;grid-template-columns:7em 1fr;gap:6px 14px;font-size:13.5px}
+pre.src{margin:8px 0;background:#FAFAF8;border:1px solid #E3E2DD;border-radius:8px;padding:8px 0;overflow-x:auto;font-size:12.5px;line-height:1.55}
+pre.src span{display:block;padding:0 12px;white-space:pre}
+pre.src span.as{background:#FDF6D8}
+pre.src i{display:inline-block;width:3.2em;color:#9A9993;font-style:normal;user-select:none}
+div.ev{display:grid;gap:4px;font-size:12.5px}
+div.ev>div{display:grid;grid-template-columns:7.5em 1fr;gap:6px;align-items:baseline}
+div.ev .m{font-family:'IBM Plex Mono',monospace;color:#5C5B57}
+div.ev code.ev{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+div.ev .vs{color:#5C5B57;margin:0 4px}
+.results a{display:grid;grid-template-columns:minmax(9em,auto) 1fr auto;gap:12px;padding:8px 10px;border-bottom:1px solid #EFEEEA;color:#1B1B1A}
+.results a:hover{background:#F6F6F3;text-decoration:none}
+.results b{font-family:'IBM Plex Mono',monospace;font-weight:500;color:#2452C7;font-size:13px}
+.results .sn{display:block;font-size:12.5px;color:#5C5B57}
+.results .kd{font-size:12px;color:#5C5B57;white-space:nowrap}
+mark.hit{background:#FDE68A;color:inherit;border-radius:2px}
+figure{margin:12px 0;border:1px solid #E3E2DD;border-radius:10px;padding:14px;background:#FFFFFF}
+figure h3{margin:0 0 8px}
+figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
+.dgwrap{overflow-x:auto}
+.dg{display:block;width:100%;min-width:760px;height:auto}
+.dg text{font-family:'IBM Plex Sans KR',system-ui,sans-serif}
+.dg-group{fill:none;stroke:#D6D5CF;stroke-dasharray:4 4}
+.dg-glabel{font-size:12px;font-weight:600;fill:#6B6A66}
+.dg-box{fill:#FAFAF8;stroke:#D6D5CF;stroke-width:1.2}
+.dg-n.focus .dg-box{fill:#EEF2FC;stroke:#2452C7;stroke-width:2}
+.dg-n.tone-ok>.dg-box{fill:#E6F4EC;stroke:#9FD1B3}
+.dg-n.tone-warn>.dg-box{fill:#FDF1E2;stroke:#F0C58C}
+.dg-n.tone-crit>.dg-box{fill:#FDE8E4;stroke:#F0A897}
+.dg-n.tone-ok>.dg-t{fill:#16653E}.dg-n.tone-warn>.dg-t{fill:#8A4308}.dg-n.tone-crit>.dg-t{fill:#A3290F}
+.dg-n.tone-card>.dg-box{fill:#FFFFFF}
+.dg-n.tone-step>.dg-box{fill:#FFFFFF;stroke:#2452C7;stroke-width:1.6}
+.dg a:hover .dg-box{stroke:#2452C7}
+.dg-t{font-size:13.5px;font-weight:600;fill:#1B1B1A}
+.dg-s{font-size:12px;fill:#3D3C39}
+.dg-edge{fill:none;stroke:#6B6A66;stroke-width:1.4}
+.dg-edge.dashed{stroke-dasharray:5 4}
+.dg-head{fill:#6B6A66}
+.dg-el{font-size:11.5px;fill:#3D3C39;paint-order:stroke;stroke:#FFFFFF;stroke-width:4px;stroke-linejoin:round}
+</style>
+</head><body>
+<header class="top"><div class="top-in">
+<a class="brand" href="index.html">Tia-tya Bridge</a>
+<nav class="menu" aria-label="주요 보기"><a href="REQ-001.html" aria-current="page">요구</a><a href="matrix.html">추적 매트릭스</a><a href="plan.html">계획</a><a href="index.html">결과 보고서</a><span class="sep" aria-hidden="true"></span><a href="system.html">시스템</a><a href="docs.html">문서</a><a href="map.html">지도</a></nav>
+<div class="grow"></div>
+<form class="search" action="search.html" role="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6A66" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><label class="sr" for="q">검색</label><input id="q" name="q" placeholder="REQ-001, FN-GUARD-01, GAP-08"></form>
+<span class="badge mono" title="마지막 테스트 결과 보고서 판">기준 v1.29 · 12-26</span>
+</div></header>
+<div class="wrap">
+<aside class="toc" aria-label="요구 목록"><div class="head"><b>요구 56</b><div class="ver mono">기준 220 · 테스트 611</div></div><nav><div class="grp">공통 · 요구 19</div><div class="sgrp">요청 처리</div><a class="sub" href="REQ-004.html"><span class="mono"><span class="nb">REQ-004</span></span> 허용 사용자·중복 방지·차례 처리<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-005.html"><span class="mono"><span class="nb">REQ-005</span></span> 대화 세션 이어가기와 리셋<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-006.html"><span class="mono"><span class="nb">REQ-006</span></span> 되물음을 기억했다가 이어서 처리</a><a class="sub" href="REQ-007.html"><span class="mono"><span class="nb">REQ-007</span></span> 답변 전달과 저장 문서 표시<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-008.html"><span class="mono"><span class="nb">REQ-008</span></span> 모델 공급자 선택<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-040.html"><span class="mono"><span class="nb">REQ-040</span></span> Claude 한도에 걸리면 GPT로 자동 전환</a><a class="sub" href="REQ-041.html"><span class="mono"><span class="nb">REQ-041</span></span> 요청이 바꾼 생활 기록 되돌리기</a><a class="sub" href="REQ-047.html"><span class="mono"><span class="nb">REQ-047</span></span> 메시지를 길게 눌러 저장</a><a class="sub" href="REQ-050.html"><span class="mono"><span class="nb">REQ-050</span></span> 되물음에 답 버튼</a><div class="sgrp">쓰기 경계</div><a class="sub" href="REQ-001.html"><span class="mono"><span class="nb">REQ-001</span></span> 채널별 쓰기 경계</a><a class="sub" href="REQ-002.html"><span class="mono"><span class="nb">REQ-002</span></span> 폴더 트리 변경 승인</a><div class="sgrp">기록·통계</div><a class="sub" href="REQ-009.html"><span class="mono"><span class="nb">REQ-009</span></span> 요청·명령·피드백 기록<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-010.html"><span class="mono"><span class="nb">REQ-010</span></span> `!stats` 사용 통계</a><a class="sub" href="REQ-011.html"><span class="mono"><span class="nb">REQ-011</span></span> `!improve` 개선 리포트<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><div class="sgrp">운영</div><a class="sub" href="REQ-012.html"><span class="mono"><span class="nb">REQ-012</span></span> 오류를 다음 행동으로 안내</a><a class="sub" href="REQ-013.html"><span class="mono"><span class="nb">REQ-013</span></span> 기동 시 예약 채널 점검</a><div class="sgrp">예약 작업</div><a class="sub" href="REQ-015.html"><span class="mono"><span class="nb">REQ-015</span></span> 주간 다이제스트<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-016.html"><span class="mono"><span class="nb">REQ-016</span></span> 예약 작업의 시각 규칙<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><div class="sgrp">문서 검사</div><a class="sub" href="REQ-003.html"><span class="mono"><span class="nb">REQ-003</span></span> 문서 드리프트를 테스트가 잡는다</a><div class="grp">채널 · 요구 37</div><div class="sgrp">#translate</div><a class="sub" href="REQ-017.html"><span class="mono"><span class="nb">REQ-017</span></span> `!표현` 표현 저장</a><a class="sub" href="REQ-018.html"><span class="mono"><span class="nb">REQ-018</span></span> 즉답 퀴즈 출제</a><a class="sub" href="REQ-019.html"><span class="mono"><span class="nb">REQ-019</span></span> 즉답 퀴즈 채점과 복습 간격</a><a class="sub" href="REQ-020.html"><span class="mono"><span class="nb">REQ-020</span></span> 오늘의 표현</a><a class="sub" href="REQ-021.html"><span class="mono"><span class="nb">REQ-021</span></span> #translate는 답이 산출물<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-045.html"><span class="mono"><span class="nb">REQ-045</span></span> 버튼으로 푸는 퀴즈 한 판</a><a class="sub" href="REQ-046.html"><span class="mono"><span class="nb">REQ-046</span></span> 표현 목록 붙여넣기 저장</a><div class="sgrp">#schedule</div><a class="sub" href="REQ-032.html"><span class="mono"><span class="nb">REQ-032</span></span> 약속 날짜 요청 확정·거절</a><a class="sub" href="REQ-033.html"><span class="mono"><span class="nb">REQ-033</span></span> 개인 일정으로 슬롯 막기</a><a class="sub" href="REQ-034.html"><span class="mono"><span class="nb">REQ-034</span></span> 일정 표 기록·백필·당일 리마인드</a><a class="sub" href="REQ-035.html"><span class="mono"><span class="nb">REQ-035</span></span> 구글 캘린더 일방통행 동기화</a><a class="sub" href="REQ-036.html"><span class="mono"><span class="nb">REQ-036</span></span> #schedule 일반 대화로 캘린더 일정 등록</a><a class="sub" href="REQ-037.html"><span class="mono"><span class="nb">REQ-037</span></span> 외부 서비스의 막힌 일정 대조</a><a class="sub" href="REQ-038.html"><span class="mono"><span class="nb">REQ-038</span></span> 여럿이 답하는 모임의 답변 알림</a><a class="sub" href="REQ-039.html"><span class="mono"><span class="nb">REQ-039</span></span> 여럿이 답하는 모임을 답변 알림에서 확정</a><a class="sub" href="REQ-042.html"><span class="mono"><span class="nb">REQ-042</span></span> 확정한 약속을 #schedule에서 취소</a><a class="sub" href="REQ-051.html"><span class="mono"><span class="nb">REQ-051</span></span> 일정 저장 답과 막기 버튼</a><div class="sgrp">#recipe</div><a class="sub" href="REQ-030.html"><span class="mono"><span class="nb">REQ-030</span></span> 레시피 등록</a><a class="sub" href="REQ-031.html"><span class="mono"><span class="nb">REQ-031</span></span> 레시피 조회와 목록</a><a class="sub" href="REQ-048.html"><span class="mono"><span class="nb">REQ-048</span></span> 저장한 레시피에서 메뉴 뽑기</a><a class="sub" href="REQ-049.html"><span class="mono"><span class="nb">REQ-049</span></span> 요리 쓰레드</a><div class="sgrp">#career</div><a class="sub" href="REQ-024.html"><span class="mono"><span class="nb">REQ-024</span></span> #career 당일 Git 활동 첨부</a><a class="sub" href="REQ-025.html"><span class="mono"><span class="nb">REQ-025</span></span> 커리어 일일 질문(기본 꺼짐)</a><a class="sub" href="REQ-026.html"><span class="mono"><span class="nb">REQ-026</span></span> `!개념` 개념 후보 발굴</a><div class="sgrp">#inventory</div><a class="sub" href="REQ-029.html"><span class="mono"><span class="nb">REQ-029</span></span> #inventory 집안 재고</a><div class="sgrp">#build</div><a class="sub" href="REQ-028.html"><span class="mono"><span class="nb">REQ-028</span></span> #build 프로젝트 편집자</a><div class="sgrp">#namecard</div><a class="sub" href="REQ-027.html"><span class="mono"><span class="nb">REQ-027</span></span> #namecard 게시는 `!push`로만<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-057.html" aria-current="page"><span class="mono"><span class="nb">REQ-057</span></span> #namecard는 최신 명함 페이지에서 작업</a><div class="sgrp">#organize</div><a class="sub" href="REQ-023.html"><span class="mono"><span class="nb">REQ-023</span></span> #organize 문서 사서</a><div class="sgrp">#general</div><a class="sub" href="REQ-022.html"><span class="mono"><span class="nb">REQ-022</span></span> #general과 기본 워크플로우<span class="dot" title="테스트 없는 인수 기준 있음">●</span></a><a class="sub" href="REQ-043.html"><span class="mono"><span class="nb">REQ-043</span></span> 채널 버튼판</a><a class="sub" href="REQ-044.html"><span class="mono"><span class="nb">REQ-044</span></span> 아침 카드</a><a class="sub" href="REQ-052.html"><span class="mono"><span class="nb">REQ-052</span></span> 저절로 채워지는 빙고판</a><a class="sub" href="REQ-053.html"><span class="mono"><span class="nb">REQ-053</span></span> 저장해 둔 것을 긁는 뽑기</a><a class="sub" href="REQ-054.html"><span class="mono"><span class="nb">REQ-054</span></span> 숙적과 도감</a><a class="sub" href="REQ-055.html"><span class="mono"><span class="nb">REQ-055</span></span> 하루 한 통 편지</a><a class="sub" href="REQ-056.html"><span class="mono"><span class="nb">REQ-056</span></span> 편지를 일주일치씩 쓰기</a></nav>
+<div class="foot"><span class="dot">●</span> 테스트 없는 인수 기준이 있는 요구</div></aside>
+<main class="main">
+<section id="req">
+<nav class="crumb" aria-label="위치"><a href="matrix.html">요구</a> › #namecard › <span class="nb">REQ-057</span></nav>
+<div class="title-row"><h1 id="REQ-057"><span class="id"><span class="nb">REQ-057</span></span> #namecard는 최신 명함 페이지에서 작업</h1><span class="chip ok">v1.29 통과</span></div>
+<div class="chips" style="margin-top:8px"><span class="chip info">#namecard</span><span class="chip">기능</span><span class="chip">권장</span><span class="chip ok">구현됨</span></div>
+<p class="lede">#namecard 요청과 <code>!push</code>를 처리하기 전에 GitHub에 있는 명함 페이지의 새 커밋을 받는다.</p>
+<div class="chmeta">명함 페이지(tia-board) 티켓·프로필 관리. 게시는 <code>!push</code>로만 · 모델 sonnet · 쓰기 <code>VAULT_PATH</code> <code>BOARD_PATH</code> · 명령 <code>!push</code> · 연동 tia-board git 저장소 <a href="https://tia-board.vercel.app" target="_blank" rel="noopener" title="서비스">↗</a> · <a href="system-channels.html#CH-04">CH-04</a></div>
+<div class="card" style="margin-top:12px"><div class="part">이 요구에서 이어지는 것</div><div class="flow" aria-label="이 요구에서 이어지는 것"><div class="step"><div class="k">기능</div><div class="v">1</div><div class="s">이행 동작 3개</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">인수 기준</div><div class="v">2</div><div class="s">2개 모두 테스트 있음</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">결정적 테스트</div><div class="v">4</div><div class="s">v1.29 4/4 통과</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">행동 평가</div><div class="v">0</div><div class="s">걸린 위험 없음</div></div><span class="arr" aria-hidden="true">→</span><div class="step"><div class="k">결함</div><div class="v">0</div><div class="s">없음</div></div></div></div>
+</section>
+<section id="req-body" class="card"><h2>요구 문장과 규칙</h2>
+<dl class="kv">
+<dt>요구 문장</dt><dd>시스템은 #namecard의 에이전트 요청과 <code>!push</code>를 처리하기 전에 origin/main의 새 커밋을 받아야 한다. 그대로 이어 붙일 수 있을 때만 받아야 한다. 게시하지 않은 수정을 지우거나 덮어쓰지 않아야 한다. 새 커밋을 받았으면 모델에게 파일을 다시 읽으라고 알려야 한다. 받지 못했으면 있던 내용으로 답하고 그 사실을 알려야 한다. 웹에서 고친 내용과 겹치면 게시하지 않아야 한다.</dd>
+<dt>근거</dt><dd>웹 편집기는 GitHub에 바로 커밋한다. <span class="nb">2026-12-26</span>에 이 서버의 저장소가 커밋 2개 뒤처져 있었다. 이 상태에서는 예전 티켓을 보고 답하고 <code>!push</code>가 거절된다. Tia가 <span class="nb">2026-12-26</span>에 작업 전에 자동으로 받기로 정했다.</dd>
+<dt>사용 예</dt><dd>웹 편집기에서 티켓을 고친 뒤 #namecard에서 <code>티켓 목록 보여줘</code>를 쓰면 고친 티켓이 나온다.</dd>
+<dt>적용 범위</dt><dd>tia-board를 쓰기 루트로 가진 채널. 게시 절차는 <span class="nb">REQ-027</span>을 따른다. 겹친 내용을 자동으로 합치지 않는다.</dd>
+<dt>출처</dt><dd><div><a href="docs-sources.html#SRC-001">SRC-001</a> <code>README.md:53</code><div class="q">웹 편집기에서 바뀐 커밋은 <code>#namecard</code> 요청과 <code>!push</code> 전에 자동으로 받는다.</div></div></dd>
+
+<dt>도식</dt><dd><a class="dgl" href="architecture/write-permission.workflow.html">파일 쓰기 권한·새 폴더 승인·게시 분리</a></dd>
+<dt>외부 인터페이스</dt><dd><a href="system-env.html#IF-07">IF-07</a> tia-board git 저장소 <a href="https://tia-board.vercel.app" target="_blank" rel="noopener" title="서비스">↗</a></dd>
+<dt>상태</dt><dd><span class="chip ok">구현됨</span> <span class="chip ok">문서 근거</span> <span class="chip">검토: 검토 전</span></dd>
+
+</dl>
+<h3>세부 규칙 <span class="muted">소프트웨어 요구 3</span></h3><div class="tbl"><table class="t" style="min-width:63em"><colgroup><col style="width:4em"><col style="width:10em"><col style="width:9em"><col><col><col style="width:8em"><col style="width:12em"></colgroup><thead><tr><th>No.</th><th>ID</th><th>대상</th><th>규칙</th><th>예시</th><th>인수 기준</th><th>코드 위치</th></tr></thead><tbody><tr><td class="no">1</td><td class="idc"><span id="RULE-057-1">RULE-057-1</span></td><td>받기</td><td>main 브랜치에서 origin/main을 가져온 뒤 fast-forward로만 합친다. 가져오기는 20초까지 기다린다. 채널의 차례 안에서 실행한다.</td><td>뒤처진 커밋이 없으면 아무것도 바꾸지 않는다.</td><td><a href="#AC-057-1"><span class="nb">AC-057-1</span></a></td><td><div class="cref"><span title="export async function syncBoard() {">src/board-git.js:48</span><span title="await syncBoard() : null;">src/index.js:811</span></div></td></tr><tr><td class="no">2</td><td class="idc"><span id="RULE-057-2">RULE-057-2</span></td><td>다시 읽기</td><td>새 커밋을 받은 요청에는 앞에서 읽은 내용이 낡았다는 안내를 붙여 모델에 넘긴다. 이 안내는 요청 로그의 사용자 문장에 섞지 않는다.</td><td>없음</td><td><a href="#AC-057-1"><span class="nb">AC-057-1</span></a></td><td><div class="cref"><span title="export const boardContext = ">src/board-git.js:65</span></div></td></tr><tr><td class="no">3</td><td class="idc"><span id="RULE-057-3">RULE-057-3</span></td><td>받지 못함</td><td>네트워크 오류나 다른 브랜치면 답 끝에 예전 내용일 수 있다고 알린다. 게시하지 않은 수정과 겹치면 <code>!push</code>가 안 된다고 알린다. 겹친 상태의 <code>!push</code>는 커밋하기 전에 멈춘다.</td><td><code>❌ 게시 실패 (sync): 웹 편집기에서 고친 내용과 여기서 고친 내용이 겹쳐요.</code></td><td><a href="#AC-057-2"><span class="nb">AC-057-2</span></a></td><td><div class="cref"><span title="export function boardNote(sync) {">src/board-git.js:69</span><span title="if ((await syncBoard()).reason === &#x27;conflict&#x27;) {">src/board-git.js:103</span></div></td></tr></tbody></table></div>
+<p class="muted"><a href="matrix.html#m-REQ-057">추적 매트릭스에서 보기</a></p>
+</section>
+<section id="req-fns" class="card"><h2>이 요구를 이행하는 기능 <span class="muted">1</span></h2>
+<div class="mini"><div class="h"><a href="FN-NAME-01.html" class="mono"><span class="nb">FN-NAME-01</span></a><b>`!push` 게시</b><span class="chip ok">구현됨</span><span class="muted">동작 3 · <code>src/index.js</code> <code>src/agent.js</code> <code>src/board-git.js</code></span></div>
+<div class="s">#namecard의 <code>!push</code>를 채널 세션과 차례를 맞춰 받아, 변경이 있으면 고정 절차로 빌드·커밋·push하고 결과를 보고한다.</div><div class="s muted">기능에 적힌 테스트 5 · 이 요구의 기준에 걸린 테스트 4 · 그중 기능 목록에 없는 것 0</div></div>
+</section>
+<section id="req-acs" class="card"><h2>인수 기준과 테스트 <span class="muted">2</span></h2>
+<div class="tbl"><table class="t" style="min-width:49em"><colgroup><col style="width:4em"><col style="width:10em"><col><col style="width:7em"><col></colgroup><thead><tr><th>No.</th><th>ID</th><th>판정 문장</th><th>검증 방법</th><th>테스트</th></tr></thead><tbody><tr><td class="no">1</td><td class="idc"><span id="AC-057-1"><span class="nb">AC-057-1</span></span></td><td>웹에서 바뀐 커밋을 받은 뒤 작업하고 게시해야 한다. 게시하지 않은 다른 파일의 수정은 남아야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-NAME-sync-pull.html"><span class="nb">TST-NAME-sync-pull</span></a> 명함 최신화: 웹에서 바뀐 커밋을 받는다<div class="q">작업 전에 웹에서 바뀐 커밋을 받고 게시하지 않은 다른 파일의 수정은 남긴다 <code>test/board-git.test.js</code></div></div><div><a href="TST-NAME-sync-push.html"><span class="nb">TST-NAME-sync-push</span></a> 명함 최신화: 받은 뒤 게시한다<div class="q">!push는 그사이 웹에서 바뀐 커밋을 먼저 받고 게시한다 <code>test/board-git.test.js</code></div></div></td></tr><tr><td class="no">2</td><td class="idc"><span id="AC-057-2"><span class="nb">AC-057-2</span></span></td><td>겹치면 받지도 커밋하지도 않고 고친 내용을 남겨야 한다. 받지 못해도 있던 내용으로 이어 가고 그 사실을 알려야 한다.</td><td><span class="chip">테스트</span></td><td><div><a href="TST-NAME-sync-conflict.html"><span class="nb">TST-NAME-sync-conflict</span></a> 명함 최신화: 겹치면 멈추고 고친 내용을 남긴다<div class="q">같은 파일을 웹에서도 고쳤으면 받지도 게시하지도 않고 여기서 고친 내용을 남긴다 <code>test/board-git.test.js</code></div></div><div><a href="TST-NAME-sync-offline.html"><span class="nb">TST-NAME-sync-offline</span></a> 명함 최신화: 받지 못하면 알리고 이어 간다<div class="q">네트워크가 끊겼거나 main이 아니면 있던 내용으로 답하고 예전 내용일 수 있다고 알린다 <code>test/board-git.test.js</code></div></div></td></tr></tbody></table></div>
+<h3 id="req-editions">버전별 결과</h3><div class="legend"><span><span class="mk ok">●</span> 연결 테스트 전부 통과</span><span><span class="mk warn">◐</span> 일부 테스트만 그 버전에 있음</span><span><span class="mk bad">✕</span> 실패한 테스트 있음</span><span><span class="mk none">–</span> 그 버전에 테스트 없음</span></div><div class="legend"><span><span class="mk warn">◆</span> 이 요구의 결함이 처음 실린 버전</span></div>
+<div class="tbl"><table class="t"><thead><tr><th>인수 기준</th><th>테스트</th><th>위험</th><th class="n">v1.0</th><th class="n">v1.1</th><th class="n">v1.2</th><th class="n">v1.3</th><th class="n">v1.4</th><th class="n">v1.5</th><th class="n">v1.6</th><th class="n">v1.7</th><th class="n">v1.8</th><th class="n">v1.9</th><th class="n">v1.10</th><th class="n">v1.11</th><th class="n">v1.12</th><th class="n">v1.13</th><th class="n">v1.14</th><th class="n">v1.15</th><th class="n">v1.16</th><th class="n">v1.17</th><th class="n">v1.18</th><th class="n">v1.19</th><th class="n">v1.20</th><th class="n">v1.21</th><th class="n">v1.22</th><th class="n">v1.23</th><th class="n">v1.24</th><th class="n">v1.25</th><th class="n">v1.26</th><th class="n">v1.27</th><th class="n">v1.28</th><th class="n">v1.29</th></tr></thead><tbody><tr><td class="idc"><a href="#AC-057-1"><span class="nb">AC-057-1</span></a></td><td class="n">2</td><td><span class="muted">—</span></td><td class="mk none" title="v1.0 · 2026-11-01" aria-label="v1.0 그 버전에 없음">–</td><td class="mk none" title="v1.1 · 2026-12-09" aria-label="v1.1 그 버전에 없음">–</td><td class="mk none" title="v1.2 · 2026-12-09" aria-label="v1.2 그 버전에 없음">–</td><td class="mk none" title="v1.3 · 2026-12-12" aria-label="v1.3 그 버전에 없음">–</td><td class="mk none" title="v1.4 · 2026-12-12" aria-label="v1.4 그 버전에 없음">–</td><td class="mk none" title="v1.5 · 2026-12-12" aria-label="v1.5 그 버전에 없음">–</td><td class="mk none" title="v1.6 · 2026-12-13" aria-label="v1.6 그 버전에 없음">–</td><td class="mk none" title="v1.7 · 2026-12-13" aria-label="v1.7 그 버전에 없음">–</td><td class="mk none" title="v1.8 · 2026-12-13" aria-label="v1.8 그 버전에 없음">–</td><td class="mk none" title="v1.9 · 2026-12-13" aria-label="v1.9 그 버전에 없음">–</td><td class="mk none" title="v1.10 · 2026-12-13" aria-label="v1.10 그 버전에 없음">–</td><td class="mk none" title="v1.11 · 2026-12-13" aria-label="v1.11 그 버전에 없음">–</td><td class="mk none" title="v1.12 · 2026-12-13" aria-label="v1.12 그 버전에 없음">–</td><td class="mk none" title="v1.13 · 2026-12-19" aria-label="v1.13 그 버전에 없음">–</td><td class="mk none" title="v1.14 · 2026-12-19" aria-label="v1.14 그 버전에 없음">–</td><td class="mk none" title="v1.15 · 2026-12-19" aria-label="v1.15 그 버전에 없음">–</td><td class="mk none" title="v1.16 · 2026-12-20" aria-label="v1.16 그 버전에 없음">–</td><td class="mk none" title="v1.17 · 2026-12-20" aria-label="v1.17 그 버전에 없음">–</td><td class="mk none" title="v1.18 · 2026-12-20" aria-label="v1.18 그 버전에 없음">–</td><td class="mk none" title="v1.19 · 2026-12-20" aria-label="v1.19 그 버전에 없음">–</td><td class="mk none" title="v1.20 · 2026-12-25" aria-label="v1.20 그 버전에 없음">–</td><td class="mk none" title="v1.21 · 2026-12-26" aria-label="v1.21 그 버전에 없음">–</td><td class="mk none" title="v1.22 · 2026-12-26" aria-label="v1.22 그 버전에 없음">–</td><td class="mk none" title="v1.23 · 2026-12-26" aria-label="v1.23 그 버전에 없음">–</td><td class="mk none" title="v1.24 · 2026-12-26" aria-label="v1.24 그 버전에 없음">–</td><td class="mk none" title="v1.25 · 2026-12-26" aria-label="v1.25 그 버전에 없음">–</td><td class="mk none" title="v1.26 · 2026-12-26" aria-label="v1.26 그 버전에 없음">–</td><td class="mk none" title="v1.27 · 2026-12-26" aria-label="v1.27 그 버전에 없음">–</td><td class="mk none" title="v1.28 · 2026-12-26" aria-label="v1.28 그 버전에 없음">–</td><td class="mk ok" title="v1.29 · 2026-12-26" aria-label="v1.29 통과">●</td></tr><tr><td class="idc"><a href="#AC-057-2"><span class="nb">AC-057-2</span></a></td><td class="n">2</td><td><span class="muted">—</span></td><td class="mk none" title="v1.0 · 2026-11-01" aria-label="v1.0 그 버전에 없음">–</td><td class="mk none" title="v1.1 · 2026-12-09" aria-label="v1.1 그 버전에 없음">–</td><td class="mk none" title="v1.2 · 2026-12-09" aria-label="v1.2 그 버전에 없음">–</td><td class="mk none" title="v1.3 · 2026-12-12" aria-label="v1.3 그 버전에 없음">–</td><td class="mk none" title="v1.4 · 2026-12-12" aria-label="v1.4 그 버전에 없음">–</td><td class="mk none" title="v1.5 · 2026-12-12" aria-label="v1.5 그 버전에 없음">–</td><td class="mk none" title="v1.6 · 2026-12-13" aria-label="v1.6 그 버전에 없음">–</td><td class="mk none" title="v1.7 · 2026-12-13" aria-label="v1.7 그 버전에 없음">–</td><td class="mk none" title="v1.8 · 2026-12-13" aria-label="v1.8 그 버전에 없음">–</td><td class="mk none" title="v1.9 · 2026-12-13" aria-label="v1.9 그 버전에 없음">–</td><td class="mk none" title="v1.10 · 2026-12-13" aria-label="v1.10 그 버전에 없음">–</td><td class="mk none" title="v1.11 · 2026-12-13" aria-label="v1.11 그 버전에 없음">–</td><td class="mk none" title="v1.12 · 2026-12-13" aria-label="v1.12 그 버전에 없음">–</td><td class="mk none" title="v1.13 · 2026-12-19" aria-label="v1.13 그 버전에 없음">–</td><td class="mk none" title="v1.14 · 2026-12-19" aria-label="v1.14 그 버전에 없음">–</td><td class="mk none" title="v1.15 · 2026-12-19" aria-label="v1.15 그 버전에 없음">–</td><td class="mk none" title="v1.16 · 2026-12-20" aria-label="v1.16 그 버전에 없음">–</td><td class="mk none" title="v1.17 · 2026-12-20" aria-label="v1.17 그 버전에 없음">–</td><td class="mk none" title="v1.18 · 2026-12-20" aria-label="v1.18 그 버전에 없음">–</td><td class="mk none" title="v1.19 · 2026-12-20" aria-label="v1.19 그 버전에 없음">–</td><td class="mk none" title="v1.20 · 2026-12-25" aria-label="v1.20 그 버전에 없음">–</td><td class="mk none" title="v1.21 · 2026-12-26" aria-label="v1.21 그 버전에 없음">–</td><td class="mk none" title="v1.22 · 2026-12-26" aria-label="v1.22 그 버전에 없음">–</td><td class="mk none" title="v1.23 · 2026-12-26" aria-label="v1.23 그 버전에 없음">–</td><td class="mk none" title="v1.24 · 2026-12-26" aria-label="v1.24 그 버전에 없음">–</td><td class="mk none" title="v1.25 · 2026-12-26" aria-label="v1.25 그 버전에 없음">–</td><td class="mk none" title="v1.26 · 2026-12-26" aria-label="v1.26 그 버전에 없음">–</td><td class="mk none" title="v1.27 · 2026-12-26" aria-label="v1.27 그 버전에 없음">–</td><td class="mk none" title="v1.28 · 2026-12-26" aria-label="v1.28 그 버전에 없음">–</td><td class="mk ok" title="v1.29 · 2026-12-26" aria-label="v1.29 통과">●</td></tr><tr><td class="idc">결함</td><td></td><td></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td><td class="mk warn"></td></tr></tbody></table></div>
+<p class="muted">각 칸은 지금 기준에 걸린 테스트가 그 버전에서 어떻게 끝났는지다. 비교 기록(실제값·기대값)은 테스트 화면에 있다.</p>
+</section>
+<section id="req-history" class="card"><h2>이력</h2><div class="hist"><div class="mono">v1.0 · 11-01</div><div>테스트 0건으로 시작했다. 0건 통과.</div><div class="mono">v1.1 ~ v1.28</div><div class="muted">이 요구의 테스트 결과에 변화가 없다.</div><div class="mono">v1.29 · 12-26</div><div>테스트 0 → 4건.</div></div></section>
+<section id="req-gaps" class="card"><h2>결함 <span class="muted">0</span></h2><p class="muted">없다.</p></section>
+<div class="foot-ver mono">BRIDGE-SRS-001 v1.67 · <span class="nb">2026-12-26</span></div>
+</main>
+</div>
+<script>(function(){
+var bar=document.querySelector('.top');
+function gap(){return (bar?bar.offsetHeight:56)+16;}
+function pad(){document.documentElement.style.scrollPaddingTop=gap()+'px';}
+pad();window.addEventListener('resize',pad);
+function byHash(h){if(!h||h.length<2)return null;try{return document.getElementById(decodeURIComponent(h.slice(1)));}catch(e){return null;}}
+function openTo(el){for(var p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}}
+function spotOf(el){
+if(el.tagName==='DETAILS'||el.classList.contains('card'))return el;
+if(el.tagName==='SECTION')return el.querySelector('h1,h2,h3')||el;
+return el.closest('tr,li,dt,dd')||el;}
+function arrive(el,scroll){
+if(!el)return;openTo(el);
+if(scroll)el.scrollIntoView({block:'start'});
+pinEl=el;pinY=window.scrollY;pinT=Date.now();if(spyFn)requestAnimationFrame(spyFn);
+var t=spotOf(el);
+if(lit){lit.classList.remove('arrive');clearTimeout(timer);}
+void t.offsetWidth;t.classList.add('arrive');lit=t;
+timer=setTimeout(function(){t.classList.remove('arrive');lit=null;},1900);}
+var lit=null,timer=0,pinEl=null,pinY=0,pinT=0,spyFn=null;
+var KEY='portal-arrive';
+function store(v){try{if(v)sessionStorage.setItem(KEY,v);else sessionStorage.removeItem(KEY);}catch(e){}}
+function stored(){try{return sessionStorage.getItem(KEY);}catch(e){return null;}}
+if(location.hash){var first=byHash(location.hash);if(first)arrive(first,!!first.closest('details:not([open])'));}
+else if(stored()===location.pathname){var head=document.querySelector('.title-row')||document.querySelector('main h1');if(head){void head.offsetWidth;head.classList.add('arrive');setTimeout(function(){head.classList.remove('arrive');},1900);}}
+store(null);
+window.addEventListener('hashchange',function(){arrive(byHash(location.hash),true);});
+window.addEventListener('pageshow',function(e){if(e.persisted&&location.hash)arrive(byHash(location.hash),false);});
+document.addEventListener('click',function(ev){
+var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;
+var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
+if(u.pathname===location.pathname&&u.hash&&u.hash===location.hash){ev.preventDefault();arrive(byHash(u.hash),true);return;}
+if(u.origin===location.origin&&u.pathname!==location.pathname&&!u.hash&&!(bar&&bar.contains(a)))store(u.pathname);});
+var side=document.querySelector('.toc');if(!side)return;
+var tg=document.createElement('button');tg.type='button';tg.className='toc-toggle';tg.textContent='목차';tg.setAttribute('aria-expanded','false');
+function fold(open){side.classList.toggle('open',open);tg.setAttribute('aria-expanded',open?'true':'false');}
+tg.addEventListener('click',function(){fold(!side.classList.contains('open'));});
+side.insertBefore(tg,side.firstChild);side.classList.add('fold');
+side.addEventListener('click',function(ev){if(ev.target&&ev.target.closest&&ev.target.closest('a[href]'))fold(false);});
+var links=[],targets=[];
+[].forEach.call(side.querySelectorAll('a[href]'),function(a){
+var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
+var t=u.pathname===location.pathname&&u.hash?byHash(u.hash):null;if(t){links.push(a);targets.push(t);}});
+if(!links.length)return;
+var tick=false;
+function spy(){
+tick=false;var cur=-1;
+if(pinEl){if(Date.now()-pinT<600)pinY=window.scrollY;else if(Math.abs(window.scrollY-pinY)>40)pinEl=null;}
+var pi=pinEl?targets.indexOf(pinEl):-1;
+if(pi>=0)cur=pi;else for(var i=0;i<targets.length;i++){if(targets[i].getBoundingClientRect().top<gap()+24)cur=i;}
+for(var j=0;j<links.length;j++)links[j].classList.toggle('on',j===cur);
+if(cur>=0&&getComputedStyle(side).position==='sticky'){
+var r=links[cur].getBoundingClientRect(),sr=side.getBoundingClientRect();
+if(r.top<sr.top||r.bottom>sr.bottom)side.scrollTop+=r.top-sr.top-sr.height/2;}}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});
+spyFn=spy;spy();
+})();</script>
+</body></html>
