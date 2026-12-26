@@ -184,7 +184,7 @@ figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
 <dl class="kv">
 <dt>충족 요구</dt><dd><a href="REQ-056.html"><span class="nb">REQ-056</span></a> 편지를 일주일치씩 쓰기</dd>
 <dt>위치</dt><dd><a href="system-channels.html#MSG-49">MSG-49</a> 편지</dd>
-
+<dt>도식</dt><dd><a class="dgl" href="architecture/tia-tya-runtime.architecture.html">Tia-tya 전체 런타임 구조</a></dd>
 </dl>
 <div class="tbl"><table class="t" style="min-width:66em"><colgroup><col style="width:4em"><col style="width:10em"><col><col><col><col><col style="width:12em"></colgroup><thead><tr><th>No.</th><th>ID</th><th>트리거</th><th>조건</th><th>결과</th><th>예외</th><th>코드 위치</th></tr></thead><tbody><tr><td class="no">1</td><td class="idc"><span id="FN-GEN-08-B1"><span class="nb">FN-GEN-08-B1</span></span></td><td>1분 폴링이 05:00~07:00(KST)에 실행된다</td><td>재고가 두 통보다 적고 오늘 쓰지 않았다</td><td>모델을 한 번 불러 규칙에 맞는 편지를 재고에 넣는다.</td><td>쓰지 못하면 로그를 남기고 미리 적어 둔 편지를 보낸다.</td><td><div class="cref"><span title="export async function writeLettersIfDue(">src/letter-writer.js:167</span></div></td></tr></tbody></table></div>
 </section>
