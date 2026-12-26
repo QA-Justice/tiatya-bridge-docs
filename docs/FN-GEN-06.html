@@ -184,7 +184,7 @@ figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
 <dl class="kv">
 <dt>충족 요구</dt><dd><a href="REQ-054.html"><span class="nb">REQ-054</span></a> 숙적과 도감</dd>
 <dt>위치</dt><dd><a href="system-channels.html#MSG-48">MSG-48</a> 도감</dd>
-
+<dt>도식</dt><dd><a class="dgl" href="architecture/recall-quiz.lifecycle.html">#translate 즉답 퀴즈 — 표현 하나의 복습 주기</a></dd>
 </dl>
 <div class="tbl"><table class="t" style="min-width:66em"><colgroup><col style="width:4em"><col style="width:10em"><col><col><col><col><col style="width:12em"></colgroup><thead><tr><th>No.</th><th>ID</th><th>트리거</th><th>조건</th><th>결과</th><th>예외</th><th>코드 위치</th></tr></thead><tbody><tr><td class="no">1</td><td class="idc"><span id="FN-GEN-06-B1"><span class="nb">FN-GEN-06-B1</span></span></td><td>버튼 퀴즈에 답한다</td><td>숙적이거나 틀렸다</td><td>하트를 기록하고 결과 문구를 보인다.</td><td>하루에 두 번 맞히면 하트를 줄이지 않는다.</td><td><div class="cref"><span title="export function fightNemesis(">src/nemesis.js:63</span></div></td></tr><tr><td class="no">2</td><td class="idc"><span id="FN-GEN-06-B2"><span class="nb">FN-GEN-06-B2</span></span></td><td>도감 버튼을 누른다</td><td>없음</td><td>네 기록과 최근에 얻은 것을 보인다(MSG-48).</td><td>얻은 것이 없으면 안내한다.</td><td><div class="cref"><span title="export async function dexText(">src/dex.js:55</span></div></td></tr></tbody></table></div>
 </section>

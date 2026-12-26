@@ -184,7 +184,7 @@ figcaption{font-size:13px;color:#5C5B57;margin-top:8px}
 <dl class="kv">
 <dt>충족 요구</dt><dd><a href="REQ-051.html"><span class="nb">REQ-051</span></a> 일정 저장 답과 막기 버튼</dd>
 <dt>위치</dt><dd><a href="system-channels.html#MSG-45">MSG-45</a> 일정 상태 줄과 막기</dd>
-
+<dt>도식</dt><dd><a class="dgl" href="architecture/discord-request.sequence.html">Discord 에이전트 요청 처리 흐름</a><br><a class="dgl" href="architecture/manual-schedule.sequence.html">Discord 일반 일정 등록 흐름</a></dd>
 </dl>
 <div class="tbl"><table class="t" style="min-width:66em"><colgroup><col style="width:4em"><col style="width:10em"><col><col><col><col><col style="width:12em"></colgroup><thead><tr><th>No.</th><th>ID</th><th>트리거</th><th>조건</th><th>결과</th><th>예외</th><th>코드 위치</th></tr></thead><tbody><tr><td class="no">1</td><td class="idc"><span id="FN-SCHED-10-B1"><span class="nb">FN-SCHED-10-B1</span></span></td><td>에이전트가 일정표를 저장한다</td><td>#schedule 요청이다</td><td>상태 줄과 막기 버튼을 붙인다(MSG-45).</td><td>약속 연동이 꺼져 있으면 버튼을 붙이지 않는다.</td><td><div class="cref"><span title="export function statusLine(calendar) {">src/schedule-reply.js:12</span></div></td></tr><tr><td class="no">2</td><td class="idc"><span id="FN-SCHED-10-B2"><span class="nb">FN-SCHED-10-B2</span></span></td><td>막기 버튼을 누른다</td><td>아직 막지 않았고 되돌리지 않았다</td><td>서비스에서 막고 일정표와 캘린더를 맞춘다.</td><td>실패하면 버튼을 남기고 이유를 알린다.</td><td><div class="cref"><span title="async function handleBlock(">src/interactions.js:315</span></div></td></tr></tbody></table></div>
 </section>
